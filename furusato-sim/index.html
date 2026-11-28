@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ふるさと納税 かんたん上限シミュレーター｜自己負担2,000円で収まる寄付額の目安</title>
+<meta name="description" content="年収と家族構成を入れるだけ。ふるさと納税で自己負担2,000円に収まる寄付上限の目安をすぐ計算。年内の締切までのカウントダウン付き。">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+    --line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+    --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+  header .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+  header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+  .countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+  .countdown .days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+  section{margin:30px 0}
+  h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field .hint{font-size:12px;color:var(--muted);font-weight:400}
+  .field input[type=number]{width:100%;padding:12px 14px;font-size:17px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;font-variant-numeric:tabular-nums}
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .radio-row{display:flex;gap:10px;flex-wrap:wrap}
+  .radio-row label{flex:1;min-width:130px;text-align:center;padding:10px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;font-weight:600;font-size:15px;background:#fff}
+  .radio-row input{display:none}
+  .radio-row label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.calc{width:100%;padding:15px;background:var(--accent);color:#fff;border:none;border-radius:10px;
+    font-size:17px;font-weight:800;cursor:pointer;letter-spacing:.05em}
+  button.calc:hover{background:var(--accent-dark)}
+  .result{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+  .result.show{display:block}
+  .result .amount{font-size:38px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums;line-height:1.2}
+  .result .amount small{font-size:16px;color:var(--ink);font-weight:700}
+  .result dl{margin-top:12px;font-size:14px}
+  .result dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .result dt{color:var(--muted)} .result dd{font-weight:700;font-variant-numeric:tabular-nums}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-top:14px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+  .cta:hover{opacity:.88}
+  .cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+  ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  .pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ふるさと納税 かんたん上限シミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">FURUSATO SIMULATOR</div>
+    <h1>ふるさと納税<br>かんたん上限シミュレーター</h1>
+    <p class="lead">年収と家族構成を入れるだけ。自己負担2,000円で収まる寄付額の「目安」がすぐ分かります。</p>
+  </header>
+
+  <div class="countdown">
+    <div>
+      <div class="label">今年の寄付の締切（12月31日）まで</div>
+      <div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+    </div>
+    <div style="font-size:13px;opacity:.85">年内に寄付した分が<br>今年の控除対象です</div>
+  </div>
+
+  <section>
+    <h2>上限額を計算する</h2>
+    <div class="card">
+      <div class="field">
+        <label for="income">年収（給与収入）<span class="hint"> ※額面・税込の金額</span></label>
+        <input type="number" id="income" inputmode="numeric" placeholder="例：500" min="0" max="10000">
+        <div class="hint" style="margin-top:4px">単位：万円</div>
+      </div>
+      <div class="field">
+        <label>配偶者（控除の対象になる配偶者）</label>
+        <div class="radio-row">
+          <label><input type="radio" name="spouse" value="0" checked>いない</label>
+          <label><input type="radio" name="spouse" value="1">いる</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="deps">扶養家族の人数<span class="hint"> ※配偶者以外・16歳以上</span></label>
+        <input type="number" id="deps" inputmode="numeric" value="0" min="0" max="10">
+      </div>
+      <div class="field">
+        <label for="donated">今年すでに寄付した額<span class="hint"> ※任意・円</span></label>
+        <input type="number" id="donated" inputmode="numeric" placeholder="例：30000" min="0">
+      </div>
+      <div class="field">
+        <label>住宅ローン控除</label>
+        <div class="radio-row">
+          <label><input type="radio" name="loan" value="0" checked>なし</label>
+          <label><input type="radio" name="loan" value="1">あり</label>
+        </div>
+      </div>
+      <button class="calc" id="calcBtn">上限の目安を計算する</button>
+
+      <div class="result" id="result">
+        <div style="font-size:14px;font-weight:700">自己負担2,000円で収まる寄付上限の目安</div>
+        <div class="amount"><span id="limit">0</span><small> 円</small></div>
+        <dl>
+          <div><dt>あと寄付できる目安</dt><dd id="remaining">-</dd></div>
+          <div><dt>適用した所得税率（目安）</dt><dd id="taxrate">-</dd></div>
+        </dl>
+        <div class="warn" id="loanWarn" style="display:none">
+          住宅ローン控除を受けている場合、ふるさと納税の控除枠が目減りし、この目安より上限が低くなることがあります。正確な額は勤務先や税理士への確認をおすすめします。
+        </div>
+        <a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2F" target="_blank" rel="nofollow noopener">
+          楽天ふるさと納税で返礼品を探す
+          <small>楽天ポイントも貯まる公式ポータルへ</small>
+        </a>
+        <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ふるさと納税の仕組み（3ステップ）</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>寄付する</strong>：好きな自治体に寄付すると、返礼品（寄付額の3割相当まで）が届きます。</li>
+        <li><strong>手続きする</strong>：寄付先が5自治体以内なら「ワンストップ特例」で書類1枚。6自治体以上や医療費控除がある場合は確定申告をします。</li>
+        <li><strong>控除される</strong>：寄付額から2,000円を引いた全額が、翌年の住民税などから差し引かれます。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>計算にあたっての注意点</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>この計算は簡易試算です。社会保険料を年収の約15%と仮定するなど、一般的な前提で目安を出しています。</li>
+        <li>医療費控除・住宅ローン控除・副業収入・株式の利益などがある場合、実際の上限は変わります。</li>
+        <li>正確な上限額は、源泉徴収票をもとに公式シミュレーションや自治体の案内でご確認ください。</li>
+        <li>上限を超えて寄付しても制度上は問題ありませんが、超えた分は自己負担になります。</li>
+      </ul>
+      <a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2F" target="_blank" rel="nofollow noopener">
+        楽天ふるさと納税を見てみる
+        <small>締切直前は人気の返礼品から品切れになります</small>
+      </a>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>本サイトの計算結果は目安であり、税務上の正確性を保証するものではありません。</p>
+    <p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/">今日の1本ニュース</a> ／ <a href="https://ideaavailable.github.io/hokkori/">ほっこりニュース</a> ／ <a href="https://ideaavailable.github.io/password-generator/">パスワード生成</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // --- Countdown to Dec 31 23:59:59 of the current year ---
+  function target(){
+    var now = new Date();
+    var t = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+    if (now > t) t = new Date(now.getFullYear()+1, 11, 31, 23, 59, 59);
+    return t;
+  }
+  var T = target();
+  function tick(){
+    var diff = T - new Date();
+    if (diff < 0){ T = target(); diff = T - new Date(); }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-time').textContent =
+      String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Simplified limit calculation (same method as major simulators) ---
+  function salaryIncome(income){
+    if (income <= 1625000) return income - 550000;
+    if (income <= 1800000) return income*0.6 + 100000;
+    if (income <= 3600000) return income*0.7 - 80000;
+    if (income <= 6600000) return income*0.8 - 440000;
+    if (income <= 8500000) return income*0.9 - 1100000;
+    return income - 1950000;
+  }
+  function incomeTaxRate(taxable){
+    if (taxable <= 1949000) return 0.05;
+    if (taxable <= 3299000) return 0.10;
+    if (taxable <= 6949000) return 0.20;
+    if (taxable <= 8999000) return 0.23;
+    if (taxable <= 17999000) return 0.33;
+    if (taxable <= 39999000) return 0.40;
+    return 0.45;
+  }
+  document.getElementById('calcBtn').addEventListener('click', function(){
+    var man = parseFloat(document.getElementById('income').value);
+    if (!man || man <= 0){ alert('年収（万円）を入力してください'); return; }
+    var income = man * 10000;
+    var spouse = document.querySelector('input[name=spouse]:checked').value === '1';
+    var deps = Math.max(0, parseInt(document.getElementById('deps').value || '0', 10));
+    var donated = Math.max(0, parseFloat(document.getElementById('donated').value || '0'));
+    var loan = document.querySelector('input[name=loan]:checked').value === '1';
+
+    var salary = salaryIncome(income);
+    var shakai = income * 0.15; // social insurance, simplified assumption
+    var taxableIncome = Math.max(0, salary - shakai - 480000 - (spouse?380000:0) - deps*380000);
+    var rate = incomeTaxRate(taxableIncome);
+    var residentBase = Math.max(0, salary - shakai - 430000 - (spouse?330000:0) - deps*330000);
+    var residentTax = residentBase * 0.10;
+    var limit = residentTax * 0.20 / (1 - 0.10 - rate*1.021) + 2000;
+    limit = Math.floor(limit/1000)*1000;
+    var remaining = Math.max(0, limit - donated);
+
+    document.getElementById('limit').textContent = limit.toLocaleString('ja-JP');
+    document.getElementById('remaining').textContent = remaining.toLocaleString('ja-JP') + ' 円';
+    document.getElementById('taxrate').textContent = Math.round(rate*100) + ' %';
+    document.getElementById('loanWarn').style.display = loan ? 'block' : 'none';
+    var r = document.getElementById('result');
+    r.classList.add('show');
+    r.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+})();
+</script>
+</body>
+</html>
