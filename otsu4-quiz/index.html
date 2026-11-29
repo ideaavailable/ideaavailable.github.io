@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>危険物取扱者 乙4 合格クイズ｜本番と同じ35問の無料ミニ模試</title>
+<meta name="description" content="危険物取扱者乙種第4類の無料ミニ模試。本番と同じ35問・五肢択一、法令15問・物理化学10問・性質消火10問。解説付きでスキマ時間に合格対策。">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+    --line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+    --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+    --ok-bg:#eef7f4; --ok-line:#bcdcd2; --bad-bg:#fdf0ef; --bad-line:#eccfc9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+  header .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+  header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+  .countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+  .countdown .days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+  section{margin:30px 0}
+  h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+  .card dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .card dl div:last-child{border-bottom:none}
+  .card dt{color:var(--muted);font-size:14px;flex-shrink:0}
+  .card dd{font-weight:700;font-size:14px;text-align:right}
+  .mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mode-btn{padding:16px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    cursor:pointer;font-size:15px;font-weight:800;color:var(--ink);text-align:center;line-height:1.5}
+  .mode-btn small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+  .mode-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .mode-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);grid-column:1 / -1}
+  .mode-btn.primary small{color:#d7ebe6}
+  .mode-btn.primary:hover{background:var(--accent-dark);color:#fff}
+  .progress{height:8px;background:#ece9e2;border-radius:4px;overflow:hidden;margin-bottom:16px}
+  .progress i{display:block;height:100%;background:var(--accent);width:0%}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .qcount{font-size:13px;color:var(--muted);font-weight:700}
+  .qtag{display:inline-block;font-size:12px;font-weight:800;color:var(--accent-dark);
+    background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:20px;padding:2px 12px}
+  .qtext{font-size:17px;font-weight:700;line-height:1.6;margin-bottom:18px}
+  .choices{display:flex;flex-direction:column;gap:10px}
+  .choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+    padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    cursor:pointer;font-size:15px;line-height:1.6;color:var(--ink)}
+  .choice .num{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--muted)}
+  .choice:hover:not(:disabled){border-color:var(--accent)}
+  .choice:disabled{cursor:default}
+  .choice.correct{background:var(--ok-bg);border-color:var(--accent);font-weight:700}
+  .choice.correct .num{background:var(--accent);border-color:var(--accent);color:#fff}
+  .choice.wrong{background:var(--bad-bg);border-color:#c96a5a}
+  .choice.wrong .num{background:#c96a5a;border-color:#c96a5a;color:#fff}
+  .explain{display:none;margin-top:16px;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.7}
+  .explain.show{display:block}
+  .explain.ok{background:var(--ok-bg);border:1px solid var(--ok-line)}
+  .explain.ng{background:var(--bad-bg);border:1px solid var(--bad-line)}
+  .explain .verdict{font-weight:800;display:block;margin-bottom:4px}
+  .next-btn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;
+    font-size:16px;font-weight:800;cursor:pointer;margin-top:16px;letter-spacing:.05em}
+  .next-btn:hover{background:var(--accent-dark)}
+  .result-score{font-size:44px;font-weight:800;color:var(--accent-dark);text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
+  .result-score small{font-size:16px;color:var(--ink);font-weight:700}
+  .result-msg{text-align:center;font-weight:700;margin-top:6px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+  table.tbl th,table.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+  table.tbl th{font-size:12px;color:var(--muted);letter-spacing:.05em}
+  table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pass{color:var(--accent-dark);font-weight:800}
+  .fail{color:#b3402f;font-weight:800}
+  .book{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .book:last-of-type{border-bottom:none}
+  .book .t{font-weight:800;font-size:15px;line-height:1.5}
+  .book .a{font-size:13px;color:var(--muted)}
+  .book .p{font-size:14px;font-weight:700;margin-top:2px}
+  .btn{display:inline-block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:11px 18px;border-radius:10px;font-weight:800;font-size:14px;margin-top:10px}
+  .btn:hover{opacity:.88}
+  .btn.accent{background:var(--accent)}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+  .cta:hover{opacity:.88}
+  .cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-top:14px}
+  ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+  ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  .pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+  .hidden{display:none}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"危険物取扱者 乙4 合格クイズ","applicationCategory":"EducationalApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">OTSU-4 QUIZ</div>
+    <h1>危険物取扱者 乙4<br>合格クイズ</h1>
+    <p class="lead">本番と同じ35問・五肢択一の無料ミニ模試。法令15問・物理化学10問・性質消火10問を、解説付きでスキマ時間に解けます。</p>
+  </header>
+
+  <div class="countdown">
+    <div>
+      <div class="label">東京都 次回試験（2027年1月17日）の申込締切まで</div>
+      <div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+    </div>
+    <div style="font-size:13px;opacity:.85">県によって日程・締切は異なります。<br>申込前に必ず公式の案内でご確認ください。</div>
+  </div>
+
+  <section>
+    <h2>試験の基本情報</h2>
+    <div class="card">
+      <dl>
+        <div><dt>試験形式</dt><dd>五肢択一式 35問・2時間</dd></div>
+        <div><dt>出題科目</dt><dd>法令15問・物理化学10問・性質消火10問</dd></div>
+        <div><dt>合格ライン</dt><dd>各科目 60%以上</dd></div>
+        <div><dt>受験料（乙種）</dt><dd>5,300円</dd></div>
+        <div><dt>受験資格</dt><dd>不要（誰でも受験可）</dd></div>
+        <div><dt>合格率</dt><dd>約30〜40%台</dd></div>
+      </dl>
+      <div class="warn">受験資格が不要で、ガソリンスタンド・工場・物流など幅広い職場で求められる国家資格です。科目ごとの合格ラインがあるため、苦手科目を作らないことが合格のコツです。</div>
+    </div>
+  </section>
+
+  <section id="quiz-section">
+    <h2>ミニ模試に挑戦する</h2>
+    <div class="card">
+      <div id="mode-select">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px">解き方を選んでください。1問ごとに正解・解説が表示されます。</p>
+        <div class="mode-row">
+          <button type="button" class="mode-btn primary" data-mode="all">全35問 通し模試<small>本番と同じ配分・科目別に合否判定</small></button>
+          <button type="button" class="mode-btn" data-mode="法令">法令 15問<small>危険物に関する法令</small></button>
+          <button type="button" class="mode-btn" data-mode="物理・化学">物理・化学 10問<small>基礎的な物理学・化学</small></button>
+          <button type="button" class="mode-btn" data-mode="性質・消火">性質・消火 10問<small>危険物の性質と火災予防・消火</small></button>
+        </div>
+      </div>
+
+      <div id="quiz-view" class="hidden">
+        <div class="progress"><i id="prog-bar"></i></div>
+        <div class="qmeta">
+          <span class="qcount" id="q-count"></span>
+          <span class="qtag" id="q-tag"></span>
+        </div>
+        <div class="qtext" id="q-text"></div>
+        <div class="choices" id="q-choices"></div>
+        <div class="explain" id="q-explain"></div>
+        <button type="button" class="next-btn hidden" id="q-next">次の問題へ</button>
+      </div>
+
+      <div id="result-view" class="hidden">
+        <div class="result-score"><span id="r-score">0</span><small> / <span id="r-total">0</span> 問正解</small></div>
+        <div class="result-msg" id="r-msg"></div>
+        <table class="tbl">
+          <thead><tr><th>科目</th><th class="num">正解</th><th class="num">合格ライン</th><th class="num">判定</th></tr></thead>
+          <tbody id="r-rows"></tbody>
+        </table>
+        <p style="font-size:13px;color:var(--muted);margin-top:12px">合格には3科目すべてで60%以上が必要です。60%に届かなかった科目は、参考書で重点的に復習しましょう。</p>
+        <button type="button" class="next-btn" id="r-retry">もう一度解く</button>
+        <button type="button" class="next-btn hidden" id="r-back" style="background:var(--ink);margin-top:10px">科目を選び直す</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>第4類の指定数量 早見表</h2>
+    <div class="card">
+      <table class="tbl">
+        <thead><tr><th>品名</th><th class="num">指定数量</th><th>危険等級</th></tr></thead>
+        <tbody>
+          <tr><td>特殊引火物（ジエチルエーテル・二硫化炭素など）</td><td class="num">50L</td><td>第I類</td></tr>
+          <tr><td>第1石油類（ガソリン・ベンゼンなど）</td><td class="num">200L</td><td>第II類</td></tr>
+          <tr><td>アルコール類（エタノール・メタノールなど）</td><td class="num">400L</td><td>第II類</td></tr>
+          <tr><td>第2石油類（灯油・軽油など）</td><td class="num">1,000L</td><td>第III類</td></tr>
+          <tr><td>第3石油類（重油・クレオソート油など）</td><td class="num">2,000L</td><td>第III類</td></tr>
+          <tr><td>第4石油類（ギヤー油・シリンダー油など）</td><td class="num">6,000L</td><td>第III類</td></tr>
+          <tr><td>動植物油類</td><td class="num">10,000L</td><td>第III類</td></tr>
+        </tbody>
+      </table>
+      <div class="warn">指定数量の覚え方：「50・200・400・1000・2000・6000・10000」。指定数量の倍数（貯蔵量÷指定数量）は、保安監督者・予防規程の要否を決める大切な数字です。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>頻出ポイント 3つ</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>燃焼の三要素と消火の三要素</strong>：燃焼は「可燃物・酸素・点火源」、消火は「除去・窒息・冷却」。この対比は毎回のように出ます。</li>
+        <li><strong>引火点と発火点をセットで覚える</strong>：ガソリンは引火点-40℃以下・発火点約300℃、灯油は引火点40℃以上・発火点約210℃、二硫化炭素は発火点約90℃で第4類で最も低い、と数字で押さえます。</li>
+        <li><strong>第4類の共通性質</strong>：水に溶けにくい・水より軽い（二硫化炭素を除く）・蒸気は空気より重い・電気の不良導体で静電気がたまりやすい。例外（二硫化炭素は水より重い、アルコール類は水に溶ける）も一緒に覚えましょう。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>合格のための参考書</h2>
+    <div class="card">
+      <p style="font-size:14px;color:var(--muted)">クイズで苦手な科目が見つかったら、1冊のテキストで体系的に復習するのが近道です。</p>
+      <div class="book">
+        <div>
+          <div class="t">7日間で集中学習！ 乙種4類危険物取扱者 王道問題集</div>
+          <div class="a">飯島晃良 著 ／ オーム社 ／ 288ページ</div>
+          <div class="p">短期間で合格を目指す王道の1冊。動画解説・模擬試験2回分付き。</div>
+          <a class="btn accent" href="https://www.amazon.co.jp/dp/4274230457?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <div>
+          <div class="t">一発合格！ 乙種第4類危険物取扱者試験 テキスト&amp;問題集</div>
+          <div class="a">赤染元浩 監修 ／ ナツメ社 ／ 263ページ</div>
+          <div class="p">赤シート付きで暗記に強い定番テキスト。模擬試験2回分を収録。</div>
+          <a class="btn accent" href="https://www.amazon.co.jp/dp/4816357610?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2F" target="_blank" rel="nofollow noopener">
+        楽天ブックスで乙4の参考書を探す
+        <small>楽天ポイントも貯まる公式書店へ</small>
+      </a>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>試験日程の確認と注意点</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>試験日・申込期間・申込方法は都道府県ごとに異なります。必ず<a href="https://bestcalendar.jp/guides/kurashi/kikenbutsu-otsu4" target="_blank" rel="noopener">都道府県別の乙4試験日程（申込締切つき）</a>や、一般財団法人 消防試験研究センターの案内で最新情報をご確認ください。</li>
+        <li>このサイトの模擬問題は、頻出論点をもとに作成したオリジナル問題です。実際の過去問の再録ではありません。</li>
+        <li>法令は改正されることがあります。最新の法令・数値は、受験する年度のテキストや消防試験研究センターの案内でご確認ください。</li>
+        <li>本サイトの内容は学習の目安であり、合格を保証するものではありません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>本サイトの問題・解説は学習の目安です。法令改正等により内容が変わる場合があります。</p>
+    <p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/">今日の1本ニュース</a> ／ <a href="https://ideaavailable.github.io/hokkori/">ほっこりニュース</a> ／ <a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税シミュレーター</a> ／ <a href="https://ideaavailable.github.io/password-generator/">パスワード生成</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // ---------- Countdown: Tokyo next exam application deadline ----------
+  function target(){
+    return new Date(2026, 11, 4, 23, 59, 59);
+  }
+  var T = target();
+  function tick(){
+    var diff = T - new Date();
+    var dEl = document.getElementById('cd-days');
+    var tEl = document.getElementById('cd-time');
+    if (diff < 0){
+      dEl.textContent = '0';
+      tEl.textContent = '締切終了';
+      return;
+    }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    dEl.textContent = d;
+    tEl.textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- Questions: 35 (law 15 / physics-chemistry 10 / properties-firefighting 10) ----------
+  // s: subject, q: question, c: 5 choices, a: correct index, e: explanation
+  var QUESTIONS = [
+    {s:"法令",q:"危険物取扱者乙種第4類の免状を持っている人が取り扱うことができる危険物は、次のうちどれか。",c:["第1類から第6類のすべての危険物","第4類の危険物","第4類のうち、ガソリン・灯油・軽油・重油に限る","第4類と第5類の危険物","第4類のうち、引火点が21℃未満のものに限る"],a:1,e:"乙種第4類の免状では、第4類（引火性液体）のすべての危険物を取り扱えます。「ガソリン・灯油・軽油・重油に限る」のは丙種、すべての類を取り扱えるのは甲種です。"},
+    {s:"法令",q:"危険物取扱者試験の受験資格について、正しいものはどれか。",c:["甲種・乙種・丙種のすべてに受験資格が必要である","甲種のみ受験資格が必要で、乙種・丙種は誰でも受験できる","乙種のみ受験資格が必要である","丙種のみ受験資格が必要である","甲種・乙種に受験資格が必要で、丙種は不要である"],a:1,e:"甲種は、大学などで化学に関する科目を15単位以上修得した者など、受験資格が必要です。乙種・丙種には受験資格がなく、誰でも受験できます。"},
+    {s:"法令",q:"乙種第4類の試験について、正しいものはどれか。",c:["五肢択一式35問、試験時間は2時間","五肢択一式50問、試験時間は2時間","五肢択一式35問、試験時間は3時間","四肢択一式35問、試験時間は2時間","記述式35問、試験時間は2時間"],a:0,e:"乙種の試験は五肢択一式35問（法令15問・物理化学10問・性質消火10問）、試験時間は2時間です。合格には各科目で60%以上の正答が必要です。"},
+    {s:"法令",q:"第4類の指定数量の組合せとして、正しいものはどれか。",c:["第1石油類200L・第2石油類1,000L・第3石油類2,000L","第1石油類100L・第2石油類500L・第3石油類1,000L","特殊引火物100L・第1石油類200L・アルコール類500L","第1石油類200L・第2石油類2,000L・第3石油類1,000L","第1石油類50L・第2石油類200L・第3石油類400L"],a:0,e:"第4類の指定数量は、特殊引火物50L、第1石油類200L、アルコール類400L、第2石油類1,000L、第3石油類2,000L、第4石油類6,000L、動植物油類10,000Lです。"},
+    {s:"法令",q:"ガソリン（第1石油類・指定数量200L）を500L貯蔵している場合、指定数量の倍数はいくらか。",c:["0.4倍","1倍","2.5倍","5倍","10倍"],a:2,e:"指定数量の倍数＝貯蔵量÷指定数量です。500L÷200L＝2.5倍となります。"},
+    {s:"法令",q:"危険物保安監督者を選任しなければならない製造所等は、次のうちどれか。",c:["指定数量未満の危険物を取り扱う製造所等","指定数量以上の危険物を取り扱う製造所等","指定数量の10倍以上の危険物を取り扱う製造所等","指定数量の3,000倍以上の危険物を取り扱う製造所等","すべての製造所等（数量にかかわらず）"],a:1,e:"指定数量以上の危険物を取り扱う製造所等では、甲種または乙種の危険物取扱者の中から危険物保安監督者を選任しなければなりません。10倍以上は予防規程、3,000倍以上は危険物保安統括管理者の基準です。"},
+    {s:"法令",q:"予防規程を定めなければならない製造所等は、次のうちどれか。",c:["指定数量以上の危険物を取り扱う製造所等","指定数量の10倍以上の危険物を取り扱う製造所等","指定数量の100倍以上の危険物を取り扱う製造所等","指定数量の3,000倍以上の危険物を取り扱う製造所等","指定数量未満の危険物を取り扱う製造所等"],a:1,e:"指定数量の10倍以上の危険物を取り扱う製造所等では、予防規程を定め、市町村長等に届け出なければなりません。"},
+    {s:"法令",q:"危険物取扱者免状の写真の書換えについて、正しいものはどれか。",c:["交付を受けた日から3年以内に書換えを受けなければならない","交付を受けた日から5年以内に書換えを受けなければならない","交付を受けた日から10年以内に書換えを受けなければならない","書換えは不要である","毎年書換えを受けなければならない"],a:2,e:"免状の交付または書換えを受けた日から10年以内に、写真の書換えを受けなければなりません。"},
+    {s:"法令",q:"危険物取扱者が危険物を取り扱うときに携帯しなければならないものは、次のうちどれか。",c:["運転免許証","健康保険証","危険物取扱者免状","消防設備士免状","身分証明書（いずれでもよい）"],a:2,e:"危険物取扱者は、危険物を取り扱う際に危険物取扱者免状を携帯しなければなりません。"},
+    {s:"法令",q:"製造所等の定期点検について、正しいものはどれか。",c:["1年に1回以上点検し、点検の記録を3年間保存する","5年に1回以上点検し、点検の記録を1年間保存する","3年に1回以上点検し、点検の記録を5年間保存する","点検は任意であり、記録の保存義務はない","10年に1回以上点検し、点検の記録を10年間保存する"],a:0,e:"製造所等の所有者等は、1年に1回以上、製造所等の位置・構造・設備が技術上の基準に適合しているか点検し、その記録を3年間保存しなければなりません。"},
+    {s:"法令",q:"危険物の仮貯蔵・仮取扱いについて、正しいものはどれか。",c:["市町村長等の承認を受け、10日以内に限り行うことができる","市町村長等の承認を受け、30日以内に限り行うことができる","承認は不要で、10日以内に限り行うことができる","承認は不要で、期間の制限なく行うことができる","市町村長等の承認を受け、1年以内に限り行うことができる"],a:0,e:"製造所等以外の場所で危険物を仮に貯蔵・取り扱う場合は、所轄の市町村長等の承認を受け、10日以内に限り行うことができます。"},
+    {s:"法令",q:"指定数量以上の危険物を貯蔵・取り扱う場合について、正しいものはどれか。",c:["市町村長等の許可を受けた製造所等でなければならない","消防署長への届出だけで貯蔵・取り扱いができる","危険物取扱者免状があれば、許可を受けていない場所でも貯蔵できる","指定数量の2倍までは許可なく貯蔵できる","屋外であれば許可なく貯蔵できる"],a:0,e:"指定数量以上の危険物は、市町村長等の許可を受けた製造所等以外の場所で貯蔵・取り扱ってはなりません。"},
+    {s:"法令",q:"指定数量以上の危険物を車両で運搬するとき、車両に表示しなければならない標識は、次のうちどれか。",c:["「危」の標識","「危険物」の標識","「火気厳禁」の標識","「引火性」の標識","「消防法」の標識"],a:0,e:"指定数量以上の危険物を運搬する車両には、前後が見やすいように、縦・横30cm以上の板に「危」と表示した標識を掲げなければなりません。"},
+    {s:"法令",q:"危険物保安統括管理者を選任しなければならない製造所等は、次のうちどれか。",c:["指定数量以上の危険物を取り扱う製造所等","指定数量の10倍以上の危険物を取り扱う製造所等","指定数量の100倍以上の危険物を取り扱う製造所等","指定数量の3,000倍以上の危険物を取り扱う製造所等","指定数量の10,000倍以上の危険物を取り扱う製造所等"],a:3,e:"指定数量の3,000倍以上の危険物を取り扱う製造所等では、危険物保安統括管理者を選任しなければなりません。"},
+    {s:"法令",q:"危険物取扱者試験（乙種）の受験料は、次のうちいくらか。",c:["3,700円","5,300円","6,600円","7,700円","10,000円"],a:1,e:"乙種の受験料は5,300円です。なお、甲種は6,600円、丙種は3,700円です。"},
+    {s:"物理・化学",q:"燃焼の三要素の組合せとして、正しいものはどれか。",c:["可燃物・酸素供給源・点火源","可燃物・窒息・冷却","除去・窒息・冷却","可燃物・水・点火源","酸素・水素・点火源"],a:0,e:"燃焼の三要素は、可燃物・酸素供給源（空気）・点火源（熱源）です。「除去・窒息・冷却」は消火の三要素です。"},
+    {s:"物理・化学",q:"引火点の説明として、正しいものはどれか。",c:["可燃性液体に火を近づけたとき、瞬間的に引火する最低の温度","外部から火を与えなくても、物質が自然に発火する最低の温度","可燃性液体が沸騰し始める温度","可燃性ガスが燃焼する濃度の範囲","物質が完全に燃焼し終わる温度"],a:0,e:"引火点は、可燃性液体に火を近づけたとき、その蒸気が瞬間的に引火する最低の温度です。引火点が低いほど引火しやすくなります。"},
+    {s:"物理・化学",q:"発火点（自然発火温度）の説明として、正しいものはどれか。",c:["可燃性液体に火を近づけたとき、引火する最低の温度","外部から火を与えなくても、物質が自然に発火する最低の温度","可燃性液体が沸騰し始める温度","可燃性ガスが燃焼する濃度の範囲","物質が融解する温度"],a:1,e:"発火点は、外部から火を与えなくても、加熱により物質が自然に発火する最低の温度です。二硫化炭素は発火点が90℃と低く、特に注意が必要です。"},
+    {s:"物理・化学",q:"燃焼範囲（爆発範囲）の説明として、正しいものはどれか。",c:["可燃性ガス・蒸気と空気の混合気が燃焼する濃度の範囲","可燃性液体が引火する温度の範囲","物質が自然発火する温度の範囲","可燃性液体の沸点の範囲","消火剤が有効な温度の範囲"],a:0,e:"燃焼範囲は、可燃性ガスや蒸気と空気の混合気が、火を近づけたときに燃焼する濃度の範囲です。濃度が低すぎても高すぎても燃焼しません。"},
+    {s:"物理・化学",q:"ガソリン蒸気の燃焼範囲（爆発範囲）は、次のうちどれか。",c:["0.7〜5.0vol%","1.4〜7.6vol%","2.1〜9.5vol%","5.0〜15.0vol%","10.0〜20.0vol%"],a:1,e:"ガソリン蒸気の燃焼範囲は、約1.4〜7.6vol%です。1.4%未満では薄すぎて燃えず、7.6%を超えると濃すぎて燃えません。"},
+    {s:"物理・化学",q:"第4類の危険物に共通する性質として、正しいものはどれか。",c:["電気の良導体で、静電気が蓄積しにくい","電気の不良導体で、静電気が蓄積しやすい","水より重いものが多い","水に溶けやすいものが多い","蒸気は空気より軽いものが多い"],a:1,e:"第4類の危険物は、一般に電気の不良導体で、静電気が蓄積しやすい性質があります。そのため、取り扱うときは接地（アース）などで静電気を逃がすことが大切です。"},
+    {s:"物理・化学",q:"第4類の危険物の蒸気について、正しいものはどれか。",c:["蒸気は空気より軽く、高い所に滞留しやすい","蒸気は空気より重く、低い所に滞留しやすい","蒸気は空気と同じ重さで、均一に拡散する","蒸気は発生せず、液体のままである","蒸気は水に溶けて消える"],a:1,e:"第4類の危険物の蒸気は、一般に空気より重く、低い所（床面・ピットなど）に滞留しやすい性質があります。低い場所で引火する危険があるため、換気が重要です。"},
+    {s:"物理・化学",q:"第4類の危険物を取り扱うとき、静電気による引火を防ぐ方法として、最も適切なものはどれか。",c:["容器や設備を接地（アース）する","危険物の流速を速くする","容器を絶縁体で覆う","室内の湿度を下げる","金属製の容器を使わない"],a:0,e:"静電気の蓄積を防ぐには、容器や設備を接地（アース）して電気を逃がすこと、流速を遅くすること、湿度を高めに保つことなどが有効です。"},
+    {s:"物理・化学",q:"消火の三要素の組合せとして、正しいものはどれか。",c:["可燃物・酸素供給源・点火源","可燃物の除去・酸素の遮断（窒息）・冷却","引火・発火・爆発","除去・拡散・希釈","冷却・加熱・保温"],a:1,e:"消火の三要素は、可燃物の除去、酸素の遮断（窒息）、冷却（温度を下げること）です。燃焼の三要素のうち一つでも取り除けば、火は消えます。"},
+    {s:"物理・化学",q:"燃焼と酸化・還元の関係について、正しいものはどれか。",c:["燃焼は、可燃物が酸素と激しく結びつく酸化反応である","燃焼は、可燃物が酸素を放出する還元反応である","燃焼に酸素は不要である","燃焼は、物質が水と結びつく反応である","燃焼は、物質が分解するだけの反応である"],a:0,e:"燃焼は、可燃物が酸素と激しく結びつく酸化反応で、熱と光を出します。酸素がなければ燃焼は続きません。"},
+    {s:"性質・消火",q:"第4類の品名と分類の組合せとして、正しいものはどれか。",c:["ガソリンは第2石油類である","灯油は第1石油類である","軽油は第3石油類である","重油は第3石油類である","ギヤー油は第2石油類である"],a:3,e:"ガソリンは第1石油類、灯油・軽油は第2石油類、重油は第3石油類、ギヤー油は第4石油類です。引火点で分けると、第1石油類は21℃未満、第2石油類は21℃以上70℃未満、第3石油類は70℃以上200℃未満、第4石油類は200℃以上です。"},
+    {s:"性質・消火",q:"特殊引火物に該当するものは、次のうちどれか。",c:["ジエチルエーテル","ガソリン","灯油","エタノール","重油"],a:0,e:"特殊引火物は、発火点が100℃以下または引火点が-20℃以下で沸点が40℃以下のもので、ジエチルエーテル・二硫化炭素・アセトアルデヒドなどが該当します。ガソリンは第1石油類、灯油は第2石油類、エタノールはアルコール類、重油は第3石油類です。"},
+    {s:"性質・消火",q:"ガソリンの引火点は、次のうちどれか。",c:["-40℃以下","0℃","21℃","40℃","70℃"],a:0,e:"ガソリンの引火点は-40℃以下で、常温でも引火するおそれがあります。発火点は約300℃です。"},
+    {s:"性質・消火",q:"灯油の引火点は、次のうちどれか。",c:["-40℃以下","21℃未満","40℃以上","200℃以上","300℃以上"],a:2,e:"灯油は第2石油類で、引火点は40℃以上です。発火点は約210℃です。"},
+    {s:"性質・消火",q:"第4類の危険物のうち、水より重いものは、次のうちどれか。",c:["ガソリン","灯油","軽油","二硫化炭素","エタノール"],a:3,e:"第4類の危険物は一般に水より軽いですが、二硫化炭素は比重が約1.26と水より重い例外です。ガソリン・灯油・軽油はいずれも水より軽く、水に浮きます。"},
+    {s:"性質・消火",q:"水に任意の割合で溶ける第4類の危険物は、次のうちどれか。",c:["ガソリン","灯油","エタノール","軽油","重油"],a:2,e:"エタノールなどのアルコール類は水に任意の割合で溶けます。ガソリン・灯油・軽油・重油は水にほとんど溶けません。"},
+    {s:"性質・消火",q:"二硫化炭素の発火点は、次のうちどれか。",c:["90℃","160℃","210℃","300℃","365℃"],a:0,e:"二硫化炭素の発火点は約90℃で、第4類の危険物の中でも特に低く、加熱により自然発火しやすい危険な物質です。引火点は-30℃、比重は約1.26です。"},
+    {s:"性質・消火",q:"ガソリンの火災の消火に、最も不適当なものはどれか。",c:["泡消火剤","粉末消火剤","二酸化炭素","水","ハロゲン化物消火剤"],a:3,e:"ガソリンは水より軽く水に溶けないため、水をかけると油が水に浮いて火が広がってしまいます。油火災には泡消火剤・粉末消火剤・二酸化炭素などが適しています。"},
+    {s:"性質・消火",q:"危険等級の組合せとして、正しいものはどれか。",c:["特殊引火物は第III類である","第1石油類は第III類である","アルコール類は第II類である","第2石油類は第I類である","動植物油類は第I類である"],a:2,e:"危険等級は、特殊引火物が第I類、第1石油類とアルコール類が第II類、第2・第3・第4石油類と動植物油類が第III類です。"},
+    {s:"性質・消火",q:"エタノールの引火点は、次のうちどれか。",c:["-45℃","4℃","13℃","40℃","70℃"],a:2,e:"エタノールの引火点は約13℃です。-45℃はジエチルエーテル、4℃はトルエンの引火点です。"}
+  ];
+
+  // ---------- Quiz state ----------
+  var SUBJECTS = ["法令","物理・化学","性質・消火"];
+  var current = [];   // questions for this run
+  var idx = 0;
+  var answered = false;
+  var scores = {};    // subject -> {ok, total}
+  var totalOk = 0;
+  var modeName = "";
+
+  var modeSelect = document.getElementById('mode-select');
+  var quizView = document.getElementById('quiz-view');
+  var resultView = document.getElementById('result-view');
+
+  function show(el){ el.classList.remove('hidden'); }
+  function hide(el){ el.classList.add('hidden'); }
+
+  document.querySelectorAll('.mode-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mode = btn.getAttribute('data-mode');
+      if (mode === 'all'){
+        current = QUESTIONS.slice();
+        modeName = '全35問 通し模試';
+      } else {
+        current = QUESTIONS.filter(function(q){ return q.s === mode; });
+        modeName = mode + ' ' + current.length + '問';
+      }
+      idx = 0; totalOk = 0;
+      scores = {};
+      SUBJECTS.forEach(function(s){ scores[s] = {ok:0, total:0}; });
+      hide(modeSelect); hide(resultView); show(quizView);
+      renderQ();
+      document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  function renderQ(){
+    var q = current[idx];
+    answered = false;
+    document.getElementById('prog-bar').style.width = (idx / current.length * 100) + '%';
+    document.getElementById('q-count').textContent = '第 ' + (idx+1) + ' 問 / 全 ' + current.length + ' 問（' + modeName + '）';
+    document.getElementById('q-tag').textContent = q.s;
+    document.getElementById('q-text').textContent = q.q;
+    var box = document.getElementById('q-choices');
+    box.innerHTML = '';
+    q.c.forEach(function(choice, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      b.innerHTML = '<span class="num">' + (i+1) + '</span><span></span>';
+      b.querySelector('span:last-child').textContent = choice;
+      b.addEventListener('click', function(){ answer(i, b); });
+      box.appendChild(b);
+    });
+    var ex = document.getElementById('q-explain');
+    ex.className = 'explain'; ex.innerHTML = '';
+    hide(document.getElementById('q-next'));
+    document.getElementById('q-next').textContent = (idx === current.length - 1) ? '結果を見る' : '次の問題へ';
+  }
+
+  function answer(i, btn){
+    if (answered) return;
+    answered = true;
+    var q = current[idx];
+    var ok = (i === q.a);
+    var buttons = document.querySelectorAll('#q-choices .choice');
+    buttons.forEach(function(b, j){
+      b.disabled = true;
+      if (j === q.a) b.classList.add('correct');
+      else if (j === i) b.classList.add('wrong');
+    });
+    scores[q.s].total++;
+    if (ok){ scores[q.s].ok++; totalOk++; }
+    var ex = document.getElementById('q-explain');
+    ex.innerHTML = '';
+    var v = document.createElement('span');
+    v.className = 'verdict';
+    v.textContent = ok ? '正解！' : '不正解。正解は ' + (q.a+1) + ' です。';
+    var p = document.createElement('span');
+    p.textContent = q.e;
+    ex.appendChild(v); ex.appendChild(p);
+    ex.classList.add('show', ok ? 'ok' : 'ng');
+    show(document.getElementById('q-next'));
+  }
+
+  document.getElementById('q-next').addEventListener('click', function(){
+    idx++;
+    if (idx >= current.length){ showResult(); }
+    else { renderQ(); }
+  });
+
+  function showResult(){
+    hide(quizView); show(resultView);
+    document.getElementById('r-score').textContent = totalOk;
+    document.getElementById('r-total').textContent = current.length;
+    var rows = document.getElementById('r-rows');
+    rows.innerHTML = '';
+    var allPass = true;
+    SUBJECTS.forEach(function(s){
+      var sc = scores[s];
+      if (sc.total === 0) return;
+      var need = Math.ceil(sc.total * 0.6);
+      var pass = sc.ok >= need;
+      if (!pass) allPass = false;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td class="num"></td><td class="num"></td><td class="num"></td>';
+      tr.children[0].textContent = s;
+      tr.children[1].textContent = sc.ok + ' / ' + sc.total;
+      tr.children[2].textContent = need + '問以上';
+      tr.children[3].textContent = pass ? '合格ライン到達' : 'あと ' + (need - sc.ok) + ' 問';
+      tr.children[3].className = 'num ' + (pass ? 'pass' : 'fail');
+      rows.appendChild(tr);
+    });
+    var msg = document.getElementById('r-msg');
+    if (current.length === 35){
+      msg.textContent = allPass ? '全科目で合格ライン到達！この調子で本番へ。' : 'あと少し。60%に届かなかった科目を重点的に復習しましょう。';
+    } else {
+      var s = current[0].s;
+      var sc = scores[s];
+      var need = Math.ceil(sc.total * 0.6);
+      msg.textContent = sc.ok >= need ? '合格ライン到達！よくできました。' : 'あと ' + (need - sc.ok) + ' 問で合格ライン。解説を読み返して再挑戦！';
+    }
+    var retry = document.getElementById('r-retry');
+    var back = document.getElementById('r-back');
+    retry.textContent = 'もう一度解く（' + modeName + '）';
+    if (current.length === 35){ hide(back); } else { show(back); }
+    document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'});
+  }
+
+  document.getElementById('r-retry').addEventListener('click', function(){
+    idx = 0; totalOk = 0;
+    SUBJECTS.forEach(function(s){ scores[s] = {ok:0, total:0}; });
+    hide(resultView); show(quizView);
+    renderQ();
+  });
+
+  document.getElementById('r-back').addEventListener('click', function(){
+    hide(resultView); show(modeSelect);
+  });
+})();
+</script>
+</body>
+</html>
