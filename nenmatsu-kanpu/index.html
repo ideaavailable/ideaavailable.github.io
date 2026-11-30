@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年末調整 還付金シミュレーター 2026（令和8年分）｜いくら戻るか計算</title>
+<meta name="description" content="年収と控除を入れるだけ。2026年（令和8年分）の年末調整で戻る還付金の目安をすぐ計算。基礎控除104万円への拡充に対応。年収別の早見表付き。">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+    --line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+    --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+  header .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+  header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+  .countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+  .countdown .days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+  section{margin:30px 0}
+  h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field .hint{font-size:12px;color:var(--muted);font-weight:400}
+  .field input[type=number]{width:100%;padding:12px 14px;font-size:17px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;font-variant-numeric:tabular-nums}
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .radio-row{display:flex;gap:10px;flex-wrap:wrap}
+  .radio-row label{flex:1;min-width:130px;text-align:center;padding:10px;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;font-weight:600;font-size:15px;background:#fff}
+  .radio-row input{display:none}
+  .radio-row label:has(input:checked){background:var(--accent);color:#fff;border-color:var(--accent)}
+  button.calc{width:100%;padding:15px;background:var(--accent);color:#fff;border:none;border-radius:10px;
+    font-size:17px;font-weight:800;cursor:pointer;letter-spacing:.05em}
+  button.calc:hover{background:var(--accent-dark)}
+  .result{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+  .result.show{display:block}
+  .result .amount{font-size:38px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums;line-height:1.2}
+  .result .amount small{font-size:16px;color:var(--ink);font-weight:700}
+  .result .amount.negative{color:#9b2c2c}
+  .result dl{margin-top:12px;font-size:14px}
+  .result dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .result dt{color:var(--muted)} .result dd{font-weight:700;font-variant-numeric:tabular-nums}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-top:14px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+  .cta:hover{opacity:.88}
+  .cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .cta.teal{background:var(--accent)}
+  .cta.teal:hover{background:var(--accent-dark)}
+  ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+  ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+  table.refund{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  table.refund th,table.refund td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+  table.refund th:first-child,table.refund td:first-child{text-align:left}
+  table.refund thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+  table.refund tbody tr:hover{background:#f4f2ee}
+  .book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .book:last-child{border-bottom:none}
+  .book .info{flex:1}
+  .book .title{font-weight:800;font-size:15px;line-height:1.5}
+  .book .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+  .book a.btn:hover{background:var(--accent-dark)}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  .pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"年末調整 還付金シミュレーター 2026（令和8年分）","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">YEAR-END TAX ADJUSTMENT 2026</div>
+    <h1>年末調整<br>還付金シミュレーター 2026</h1>
+    <p class="lead">年収と控除を入れるだけ。12月の年末調整でいくら戻るか、「目安」がすぐ分かります。2026年（令和8年分）の税制改正（基礎控除の引上げ）に対応しています。</p>
+  </header>
+
+  <div class="countdown">
+    <div>
+      <div class="label">年内の手続き締切（12月31日）まで</div>
+      <div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+    </div>
+    <div style="font-size:13px;opacity:.85">ふるさと納税・医療費控除の<br>対象期間は12月31日まで</div>
+  </div>
+
+  <section>
+    <h2>還付金の目安を計算する</h2>
+    <div class="card">
+      <div class="field">
+        <label for="income">年収（給与収入）<span class="hint"> ※額面・税込の金額</span></label>
+        <input type="number" id="income" inputmode="numeric" placeholder="例：500" min="0" max="10000">
+        <div class="hint" style="margin-top:4px">単位：万円（賞与込みの1年間の合計）</div>
+      </div>
+      <div class="field">
+        <label for="shakai">社会保険料（年間）<span class="hint"> ※空欄なら年収の15%で推計</span></label>
+        <input type="number" id="shakai" inputmode="numeric" placeholder="例：750000" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。給与明細の社会保険料の合計が分かれば入力すると正確になります。</div>
+      </div>
+      <div class="field">
+        <label for="lifeGen">生命保険料（一般・新契約の年間払込額）<span class="hint"> ※任意</span></label>
+        <input type="number" id="lifeGen" inputmode="numeric" placeholder="例：120000" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。控除証明書のはがきに書かれた金額です。未申告だと還付が減ります。</div>
+      </div>
+      <div class="field">
+        <label for="lifeMed">介護医療保険料（年間払込額）<span class="hint"> ※任意</span></label>
+        <input type="number" id="lifeMed" inputmode="numeric" placeholder="例：60000" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。医療保険・がん保険などの保険料です。</div>
+      </div>
+      <div class="field">
+        <label for="lifePen">個人年金保険料（年間払込額）<span class="hint"> ※任意</span></label>
+        <input type="number" id="lifePen" inputmode="numeric" placeholder="例：0" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。個人年金保険に入っている場合のみ。</div>
+      </div>
+      <div class="field">
+        <label for="quake">地震保険料（年間払込額）<span class="hint"> ※任意</span></label>
+        <input type="number" id="quake" inputmode="numeric" placeholder="例：30000" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。払込額の2分の1（上限5万円）が控除されます。</div>
+      </div>
+      <div class="field">
+        <label for="ideco">iDeCo・小規模企業共済の掛金（年間）<span class="hint"> ※任意</span></label>
+        <input type="number" id="ideco" inputmode="numeric" placeholder="例：276000" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。掛金の全額が所得から差し引かれます。</div>
+      </div>
+      <div class="field">
+        <label>配偶者控除の対象になる配偶者</label>
+        <div class="radio-row">
+          <label><input type="radio" name="spouse" value="0" checked>いない</label>
+          <label><input type="radio" name="spouse" value="1">いる（38万円）</label>
+        </div>
+        <div class="hint" style="margin-top:4px">配偶者の合計所得金額が48万円以下の場合が対象です。パート収入などがある場合は配偶者特別控除になることがあります。</div>
+      </div>
+      <div class="field">
+        <label for="deps">扶養親族の人数<span class="hint"> ※配偶者以外・16歳以上</span></label>
+        <input type="number" id="deps" inputmode="numeric" value="0" min="0" max="10">
+        <div class="hint" style="margin-top:4px">1人あたり38万円の控除として計算します（19〜22歳の特定扶養親族は63万円ですが、ここでは一律38万円の目安です）。</div>
+      </div>
+      <div class="field">
+        <label for="withheld">すでに引かれた所得税の合計（源泉徴収税額）<span class="hint"> ※任意・分かれば入力</span></label>
+        <input type="number" id="withheld" inputmode="numeric" placeholder="例：120000" min="0">
+        <div class="hint" style="margin-top:4px">単位：円。給与明細の所得税の1年分の合計、または源泉徴収票の「源泉徴収税額」欄の金額です。空欄の場合は源泉徴収税額表（月額表）から推計します。</div>
+      </div>
+      <button class="calc" id="calcBtn">還付金の目安を計算する</button>
+
+      <div class="result" id="result">
+        <div style="font-size:14px;font-weight:700" id="resultLabel">年末調整で戻る金額の目安</div>
+        <div class="amount" id="amountWrap"><span id="refund">0</span><small> 円</small></div>
+        <dl>
+          <div><dt>年末調整後の所得税額（1年分）</dt><dd id="taxNew">-</dd></div>
+          <div><dt>すでに引かれた所得税額</dt><dd id="taxWithheld">-</dd></div>
+          <div><dt>給与所得（年収−給与所得控除）</dt><dd id="salInc">-</dd></div>
+          <div><dt>課税所得</dt><dd id="taxable">-</dd></div>
+          <div><dt>適用した控除の合計</dt><dd id="dedTotal">-</dd></div>
+        </dl>
+        <div class="warn">
+          生命保険料控除・地震保険料控除は、年末調整で申告しないと適用されません。控除証明書を勤務先に提出し忘れていないか確認しましょう。申告し忘れた場合は、確定申告で取り戻せます。
+        </div>
+        <a class="cta teal" href="https://ideaavailable.github.io/furusato-sim/" target="_blank" rel="noopener">
+          ふるさと納税の上限もチェックする
+          <small>12月31日までの寄付が今年の控除対象です</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2026年（令和8年分）は、なぜ還付が増えるのか</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>基礎控除が48万円 → 104万円に</strong>：合計所得金額489万円以下の人は、基礎控除が104万円に引き上げられました。2025年までの段階的な控除（95万円・88万円・68万円）から一本化されています。</li>
+        <li><strong>給与所得控除の最低額が65万円 → 74万円に</strong>：給与収入だけの人は、所得税がかかり始める年収の目安が160万円から178万円に上がりました。</li>
+        <li><strong>1〜11月の天引きは古いルールのまま</strong>：毎月の給与から引かれた所得税は、改正前の控除（基礎控除58万円・給与所得控除65万円）で作られた源泉徴収税額表で計算されています。12月の年末調整で1年分を新しい控除で計算し直すため、差額が戻ってきます。</li>
+      </ol>
+      <p style="font-size:14px;color:#374151;margin-top:10px">つまり今年は、生命保険料控除などを何も申告しなくても、多くの会社員に還付が出る仕組みです。上のシミュレーターで、ご自身の年収での目安を確認してみてください。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>年収別・還付金の早見表</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:12px">独身・扶養なし・生命保険料控除なし、社会保険料を年収の15%とした場合の目安です。ご自身の条件に近い行を探してみてください。</p>
+      <table class="refund">
+        <thead><tr><th>年収</th><th>還付金の目安</th><th>年末調整後の税額</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">※ 年収700万円台で還付が一度小さくなるのは、給与所得が489万円を超えると基礎控除が104万円から67万円に下がるためです。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>申告しないと戻らないもの・12月のチェックリスト</h2>
+    <div class="card">
+      <ul class="notes">
+        <li><strong>生命保険料控除・地震保険料控除</strong>：年末調整の申告書に記入し、控除証明書を提出しないと適用されません。はがきが届いたら捨てずに保管を。</li>
+        <li><strong>医療費控除</strong>：1年間の医療費が10万円（総所得200万円未満の人は所得の5%）を超えたら、確定申告で取り戻せます。年末調整ではできないので、領収書をまとめておきましょう。</li>
+        <li><strong>ふるさと納税</strong>：12月31日までの寄付が今年の控除対象。寄付先が5自治体以内ならワンストップ特例、6自治体以上や医療費控除と併用する場合は確定申告が必要です。</li>
+        <li><strong>住宅ローン控除の1年目</strong>：初年度は年末調整ではできず、確定申告が必要です。2年目以降は年末調整でOKです。</li>
+        <li><strong>副業の収入が20万円超</strong>：年末調整だけでは終わらず、確定申告が必要です。</li>
+      </ul>
+      <a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fevent.rakuten.co.jp%2Ffurusato%2F" target="_blank" rel="nofollow noopener">
+        楽天ふるさと納税で返礼品を探す
+        <small>締切直前は人気の返礼品から品切れになります</small>
+      </a>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>確定申告・年末調整が不安な人のための本</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:6px">還付を確実に受け取りたい方、来年の確定申告が初めての方は、最新版のガイドを1冊持っておくと安心です。2026年の税制改正（基礎控除・生命保険料控除の拡充）に対応した版を選びましょう。</p>
+      <div class="book">
+        <div class="info">
+          <div class="title">自分でパパッと書ける確定申告 令和9年3月15日締切分［2027年版］</div>
+          <div class="meta">翔泳社・平井義一 監修 ／ 1,518円（税込）／ 確定申告関連書 売上No.1。基礎控除・生命保険料控除の拡充や新様式に完全対応。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/4798199230?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <div class="info">
+          <div class="title">いちばんわかりやすい確定申告の書き方〈2027年版〉</div>
+          <div class="meta">ダイヤモンド社 ／ 1,518円（税込）／ 収入タイプ別・控除別の書き方を図解で解説。初めてでも迷わず書ける定番ガイド。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/4478125651?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>計算にあたっての注意点</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>この計算は簡易試算であり、結果はあくまで目安です。税務上の正確性を保証するものではありません。</li>
+        <li>社会保険料は年収の15%と仮定しています。実際の料率は都道府県や加入する健康保険組合によって異なります。給与明細の金額を入力するとより正確になります。</li>
+        <li>すでに引かれた所得税額は、源泉徴収税額表（月額表）の仕組みから推計しています。給与明細の所得税の合計を入力すれば、その金額で計算します。</li>
+        <li>配偶者控除は38万円で一律に計算しています。配偶者の収入やご自身の所得によっては配偶者特別控除になるなど、実際の額は異なります。</li>
+        <li>住宅ローン控除、所得金額調整控除、特定扶養親族の割増し、年の途中での入社・退職、複数の勤務先からの給与などは含めていません。</li>
+        <li>生命保険料控除は新契約の計算式で試算しています。旧契約の保険がある場合は控除額が異なります。</li>
+        <li>住民税は年末調整の対象ではありません。還付されるのは所得税のみで、住民税は翌年6月からの税額に反映されます。</li>
+        <li>正確な金額は、源泉徴収票をもとに国税庁の案内や勤務先、税理士にご確認ください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>本サイトの計算結果は目安であり、税務上の正確性を保証するものではありません。</p>
+    <p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // --- Countdown to Dec 31 23:59:59 of the current year ---
+  function target(){
+    var now = new Date();
+    var t = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+    if (now > t) t = new Date(now.getFullYear()+1, 11, 31, 23, 59, 59);
+    return t;
+  }
+  var T = target();
+  function tick(){
+    var diff = T - new Date();
+    if (diff < 0){ T = target(); diff = T - new Date(); }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-time').textContent =
+      String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- 令和8年分（2026年）の税制 ---
+  // 給与所得控除額（最低保障額つき）。minDed: 改正後 740,000円 / 源泉徴収税額表の基礎 650,000円
+  function salaryDeduction(income, minDed){
+    var d;
+    if (income <= 1800000) d = income*0.4 - 100000;
+    else if (income <= 3600000) d = income*0.3 + 80000;
+    else if (income <= 6600000) d = income*0.2 + 440000;
+    else if (income <= 8500000) d = income*0.1 + 1100000;
+    else d = 1950000;
+    return Math.max(minDed, d);
+  }
+  // 基礎控除（令和8年分・改正後）。合計所得金額＝給与所得で判定
+  function basicDeductionNew(salaryIncome){
+    if (salaryIncome <= 4890000) return 1040000;
+    if (salaryIncome <= 6550000) return 670000;
+    if (salaryIncome <= 23500000) return 620000;
+    if (salaryIncome <= 24000000) return 480000;
+    if (salaryIncome <= 24500000) return 320000;
+    if (salaryIncome <= 25000000) return 160000;
+    return 0;
+  }
+  // 所得税額（復興特別所得税2.1%込み、100円未満切捨て）
+  function incomeTax(taxable){
+    if (taxable <= 0) return 0;
+    var t;
+    if (taxable <= 1950000) t = taxable*0.05;
+    else if (taxable <= 3300000) t = taxable*0.10 - 97500;
+    else if (taxable <= 6950000) t = taxable*0.20 - 427500;
+    else if (taxable <= 9000000) t = taxable*0.23 - 636000;
+    else if (taxable <= 18000000) t = taxable*0.33 - 1536000;
+    else if (taxable <= 40000000) t = taxable*0.40 - 2796000;
+    else t = taxable*0.45 - 4796000;
+    return Math.floor(t*1.021/100)*100;
+  }
+  // 生命保険料控除（新契約の計算式）
+  function lifeDeduction(premium){
+    if (!premium || premium <= 0) return 0;
+    if (premium <= 20000) return premium;
+    if (premium <= 40000) return Math.floor(premium/2) + 10000;
+    if (premium <= 80000) return Math.floor(premium/4) + 20000;
+    return 40000;
+  }
+  function num(id){
+    var v = parseFloat(document.getElementById(id).value);
+    return (isNaN(v) || v < 0) ? 0 : v;
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('ja-JP') + ' 円'; }
+
+  // 還付額の試算。opts: {income, shakai, lifeGen, lifeMed, lifePen, quake, ideco, spouse, deps, withheld}
+  function estimate(o){
+    var shakai = o.shakai > 0 ? o.shakai : o.income*0.15;
+    // 年末調整後の税額（改正後のルール）
+    var dedNew = salaryDeduction(o.income, 740000);
+    var salIncNew = Math.max(0, o.income - dedNew);
+    var basicNew = basicDeductionNew(salIncNew);
+    var lifeDed = Math.min(120000,
+      lifeDeduction(o.lifeGen) + lifeDeduction(o.lifeMed) + lifeDeduction(o.lifePen));
+    var quakeDed = Math.min(50000, Math.floor(o.quake/2));
+    var familyDed = (o.spouse ? 380000 : 0) + o.deps*380000;
+    var dedTotal = shakai + basicNew + lifeDed + quakeDed + o.ideco + familyDed;
+    var taxableNew = Math.max(0, salIncNew - shakai - basicNew - lifeDed - quakeDed - o.ideco - familyDed);
+    var taxNew = incomeTax(taxableNew);
+    // すでに引かれた税額の推計（月額表の仕組み：社会保険料控除後の月給を年換算し、旧ルールで計算）
+    var withheld;
+    if (o.withheld > 0){
+      withheld = o.withheld;
+    } else {
+      var a = Math.max(0, o.income - shakai);
+      var dedOld = salaryDeduction(a, 650000);
+      var salIncOld = Math.max(0, a - dedOld);
+      var taxableOld = Math.max(0, salIncOld - 580000 - o.ideco - familyDed);
+      var taxOld = incomeTax(taxableOld);
+      var monthly = Math.floor(taxOld/12/10)*10;
+      withheld = monthly*12;
+    }
+    return {
+      refund: withheld - taxNew,
+      taxNew: taxNew, withheld: withheld,
+      salIncNew: salIncNew, taxableNew: taxableNew, dedTotal: dedTotal
+    };
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', function(){
+    var man = parseFloat(document.getElementById('income').value);
+    if (!man || man <= 0){ alert('年収（万円）を入力してください'); return; }
+    var o = {
+      income: man*10000,
+      shakai: num('shakai'),
+      lifeGen: num('lifeGen'), lifeMed: num('lifeMed'), lifePen: num('lifePen'),
+      quake: num('quake'), ideco: num('ideco'),
+      spouse: document.querySelector('input[name=spouse]:checked').value === '1',
+      deps: Math.max(0, parseInt(document.getElementById('deps').value || '0', 10)),
+      withheld: num('withheld')
+    };
+    var r = estimate(o);
+    var label = document.getElementById('resultLabel');
+    var wrap = document.getElementById('amountWrap');
+    if (r.refund >= 0){
+      label.textContent = '年末調整で戻る金額の目安（還付金）';
+      wrap.classList.remove('negative');
+    } else {
+      label.textContent = '追加で徴収される金額の目安（追加徴収）';
+      wrap.classList.add('negative');
+    }
+    document.getElementById('refund').textContent = Math.abs(Math.round(r.refund)).toLocaleString('ja-JP');
+    document.getElementById('taxNew').textContent = fmt(r.taxNew);
+    document.getElementById('taxWithheld').textContent = fmt(r.withheld) +
+      (o.withheld > 0 ? '（入力値）' : '（推計値）');
+    document.getElementById('salInc').textContent = fmt(r.salIncNew);
+    document.getElementById('taxable').textContent = fmt(r.taxableNew);
+    document.getElementById('dedTotal').textContent = fmt(r.dedTotal);
+    var res = document.getElementById('result');
+    res.classList.add('show');
+    res.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  // 年収別早見表（独身・扶養なし・生保控除なし・社会保険料15%）
+  (function(){
+    var rows = '';
+    for (var man = 150; man <= 1000; man += 50){
+      var r = estimate({income: man*10000, shakai: 0, lifeGen: 0, lifeMed: 0,
+        lifePen: 0, quake: 0, ideco: 0, spouse: false, deps: 0, withheld: 0});
+      rows += '<tr><td>' + man.toLocaleString('ja-JP') + '万円</td><td>' +
+        (r.refund >= 0 ? '+' : '−') + Math.abs(Math.round(r.refund)).toLocaleString('ja-JP') + '円</td><td>' +
+        Math.round(r.taxNew).toLocaleString('ja-JP') + '円</td></tr>';
+    }
+    document.getElementById('tableBody').innerHTML = rows;
+  })();
+})();
+</script>
+</body>
+</html>
