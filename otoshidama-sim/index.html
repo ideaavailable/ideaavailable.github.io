@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お年玉シミュレーター 2027｜いくら包む？総額をすぐ計算</title>
+<meta name="description" content="渡す相手の人数と学年を入れるだけ。2027年のお正月のお年玉の総額と、新札の内訳がすぐ分かります。インテージ「2026年お年玉調査」の年齢別相場付き。">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+    --line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+    --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+  header .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+  header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+  .countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+  .countdown .days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+  section{margin:30px 0}
+  h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+  .row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  .row:last-of-type{border-bottom:none}
+  .row .who{flex:1}
+  .row .who .name{font-weight:700;font-size:15px}
+  .row .who .相場{font-size:12px;color:var(--muted)}
+  .stepper{display:flex;align-items:center;gap:2px}
+  .stepper button{width:34px;height:34px;border:1px solid var(--line);background:#fff;
+    border-radius:8px;font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
+  .stepper button:hover{border-color:var(--accent);color:var(--accent)}
+  .stepper .count{min-width:36px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+  .amount{width:110px;padding:9px 10px;font-size:16px;border:1px solid var(--line);
+    border-radius:8px;text-align:right;font-variant-numeric:tabular-nums}
+  .amount:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .yen{font-size:13px;color:var(--muted)}
+  .subtotal{width:86px;text-align:right;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+  .result{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+  .result .total{font-size:38px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums;line-height:1.2}
+  .result .total small{font-size:16px;color:var(--ink);font-weight:700}
+  .result .meta{font-size:14px;color:var(--muted);margin-top:4px}
+  .bar{margin-top:16px}
+  .bar .bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .bar .track{height:12px;background:#eeebe5;border-radius:6px;margin-top:4px;position:relative;overflow:hidden}
+  .bar .fill{height:100%;background:var(--accent);border-radius:6px}
+  .bar .avg{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+  .result dl{margin-top:14px;font-size:14px}
+  .result dl div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .result dt{color:var(--muted)} .result dd{font-weight:700;font-variant-numeric:tabular-nums}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-top:14px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+  .cta:hover{opacity:.88}
+  .cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .cta.teal{background:var(--accent)}
+  .cta.teal:hover{background:var(--accent-dark)}
+  table.soba{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+  table.soba th,table.soba td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+  table.soba th:first-child,table.soba td:first-child{text-align:left}
+  table.soba thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+  table.soba tbody tr:hover{background:#f4f2ee}
+  .check{list-style:none}
+  .check li{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+  .check li:last-child{border-bottom:none}
+  .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+  .check .done{color:var(--muted);text-decoration:line-through}
+  .progress{font-size:13px;color:var(--muted);margin-top:12px}
+  .progress b{color:var(--accent-dark)}
+  .book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .book:last-child{border-bottom:none}
+  .book .info{flex:1}
+  .book .title{font-weight:800;font-size:15px;line-height:1.5}
+  .book .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+  .book a.btn:hover{background:var(--accent-dark)}
+  ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+  ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+  .faq{margin-bottom:14px}
+  .faq .q{font-weight:800;font-size:15px}
+  .faq .a{font-size:14px;color:#374151;margin-top:2px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  .pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+  @media (max-width:560px){
+    .row{flex-wrap:wrap}
+    .row .who{flex:1 1 100%}
+    .subtotal{width:auto;margin-left:auto}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"お年玉シミュレーター 2027","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">OTOSHIDAMA SIMULATOR 2027</div>
+    <h1>お年玉シミュレーター 2027</h1>
+    <p class="lead">渡す相手の人数と学年を入れるだけ。2027年のお正月のお年玉の総額と、新札の両替に必要なお札の内訳がすぐ分かります。相場はインテージ「2026年お年玉調査」の数字をもとにしています。</p>
+  </header>
+
+  <div class="countdown">
+    <div>
+      <div class="label">お正月（2027年1月1日）まで</div>
+      <div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+    </div>
+    <div style="font-size:13px;opacity:.85">銀行の年内最終営業日は<br>12月30日（水）です</div>
+  </div>
+
+  <section>
+    <h2>お年玉の総額を計算する</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:8px">渡す相手の人数を「＋」「－」で増やし、1人あたりの金額は相場の初期値が入っています。金額は自由に変えられます（入力すると自動で再計算します）。</p>
+      <div id="rows"></div>
+      <div class="result">
+        <div style="font-size:14px;font-weight:700">お年玉の総額の目安</div>
+        <div class="total"><span id="total">0</span><small> 円</small></div>
+        <div class="meta" id="peopleMeta">渡す相手：0人</div>
+        <div class="bar">
+          <div class="bar-label"><span>あなたの総額</span><span>全国平均の予算 24,039円</span></div>
+          <div class="track"><div class="fill" id="barFill" style="width:0%"></div><div class="avg" id="barAvg" style="left:100%"></div></div>
+          <div class="bar-label" style="margin-top:4px"><span id="diffLabel">平均と同じです</span><span>※インテージ調査の平均予算</span></div>
+        </div>
+        <dl>
+          <div><dt>新札の内訳（両替の目安）</dt><dd id="bills">-</dd></div>
+          <div><dt>ポチ袋の必要枚数</dt><dd id="envelopes">-</dd></div>
+        </dl>
+        <div class="warn">
+          新札の両替は、銀行の年内最終営業日である<strong>12月30日（水）</strong>までに。両替機は平日9時〜15時が基本で、12月後半は窓口が混み合います。新札がなくなり次第、受付を終える銀行もあるため、早めの準備がおすすめです。
+        </div>
+        <a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%259D%25E3%2583%2581%25E8%25A2%258B%2F" target="_blank" rel="nofollow noopener">
+          楽天市場でポチ袋を探す
+          <small>2027年の干支「未（ひつじ）」柄もそろっています</small>
+        </a>
+        <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>年齢別のお年玉相場（2026年のお正月）</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:12px">インテージ「2026年お年玉調査」（2025年11月実施、全国15〜79歳の男女5,000人対象）で、1人あたりの金額として「最も多かった金額帯」です。平均額ではない点にご注意ください。</p>
+      <table class="soba">
+        <thead><tr><th>渡す相手</th><th>最も多かった金額帯</th><th>目安</th></tr></thead>
+        <tbody>
+          <tr><td>小学生未満（未就学児）</td><td>1〜1,000円</td><td>1,000円</td></tr>
+          <tr><td>小学校低学年</td><td>2,001〜3,000円</td><td>3,000円</td></tr>
+          <tr><td>小学校高学年</td><td>4,001〜5,000円</td><td>5,000円</td></tr>
+          <tr><td>中学生</td><td>4,001〜5,000円</td><td>5,000円</td></tr>
+          <tr><td>高校生</td><td>9,001〜1万円</td><td>10,000円</td></tr>
+          <tr><td>大学生・専門学校生・短大生</td><td>9,001〜1万円</td><td>10,000円</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">※ 渡す人全体の予算の総額の平均は24,039円（前年24,775円、前々年25,099円と2年連続の微減）。渡す相手の人数は平均3人でした。相手別では、孫には1万円以上を渡す人が約3割、知人の子には1万円以上が1割未満と、関係によって金額の考え方が違います。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>お正月までの準備チェックリスト</h2>
+    <div class="card">
+      <ul class="check" id="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>渡す相手と人数を書き出す</strong><br><span style="font-size:13px;color:var(--muted)">親戚の子・自分の子・孫など。上のシミュレーターで総額を確認しましょう。</span></label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><strong>ポチ袋を用意する</strong><br><span style="font-size:13px;color:var(--muted)">2027年は未（ひつじ）年。干支柄はその年のお正月用、無地なら来年以降も使えます。</span></label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><strong>新札を両替する（12月30日まで）</strong><br><span style="font-size:13px;color:var(--muted)">上の「新札の内訳」をメモして銀行へ。10枚までの両替は手数料無料の銀行が多いです。</span></label></li>
+        <li><input type="checkbox" id="c4"><label for="c4"><strong>お札をポチ袋に入れる</strong><br><span style="font-size:13px;color:var(--muted)">お札は肖像画を表・上向きにして三つ折り（または折らずに）入れます。名前を書く欄があれば忘れずに。</span></label></li>
+        <li><input type="checkbox" id="c5"><label for="c5"><strong>渡す日と相手をメモする</strong><br><span style="font-size:13px;color:var(--muted)">帰省先や親戚の集まりで「誰に・いくら渡したか」を控えておくと、来年の参考になります。</span></label></li>
+      </ul>
+      <p class="progress" id="progress">0 / 5 完了しました</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>ポチ袋のおすすめ</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:6px">渡す人数が多いなら枚数の多いセットを、1人だけ特別に渡すなら2027年の干支柄を。お札の折り方（折らずに・三つ折り）でサイズが決まるので、買う前に商品ページで確認しましょう。</p>
+      <div class="book">
+        <div class="info">
+          <div class="title">ミドリ おとし玉 羊親子柄 25728006</div>
+          <div class="meta">ミドリ（MIDORI）／ 1枚入・H170×W85mm ／ お札を折らずに入れられる大きめサイズ。2027年の干支「未（ひつじ）」の親子をふわふわ素材で表現したハンドメイドのおとし玉袋。418円（2026年12月1日時点のAmazon実売価格）。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B0HJ1ZKPH9?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <div class="info">
+          <div class="title">カラフル ポチ袋 アソート5色 50枚入り</div>
+          <div class="meta">お札サイズ（9.5×18.8cm）の無地ポチ袋 50枚セット。色で渡す相手を分けられて、お年玉以外のお礼や心づけにも使えます。720円（Amazon実売価格）。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B0B685HKSF?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>よくある質問</h2>
+    <div class="card">
+      <div class="faq">
+        <div class="q">お年玉はいつまで渡すもの？</div>
+        <div class="a">金額や期間に公的な決まりはありません。一般的には高校卒業や成人（18歳）を区切りにする家庭が多く、大学生になっても渡し続ける家庭もあります。家庭ごとの慣習で決めてかまいません。</div>
+      </div>
+      <div class="faq">
+        <div class="q">4,000円や9,000円は避けたほうがいい？</div>
+        <div class="a">「4」は「死」、「9」は「苦」を連想させると気にする人もいるため、4,000円・9,000円を避けて5,000円・1万円にする人が多いです。必須のマナーではありませんが、気になる相手にはキリのいい金額が無難です。</div>
+      </div>
+      <div class="faq">
+        <div class="q">キャッシュレスで渡してもいい？</div>
+        <div class="a">インテージの調査では、もらう側でキャッシュレスを望む人が38.5%まで増えていますが、渡す側は9割以上が今も現金で手渡す予定です。遠方の相手には同じ送金アプリ同士での送金も選択肢ですが、送り先と金額の確認を忘れずに。送金を間違えると取り消しが難しい場合があります。</div>
+      </div>
+      <div class="faq">
+        <div class="q">お札は折って入れてもいい？</div>
+        <div class="a">お年玉は折り目の少ないきれいなお札で渡すのがマナーとされています。折らずに入れられる大きめのポチ袋を使うか、三つ折りにして入れます。肖像画を表・上向きにして入れるのが一般的です。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>計算にあたっての注意点</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>この計算は簡易試算であり、結果はあくまで目安です。お年玉の金額に公的な決まりはなく、相場は調査結果に基づくものです。</li>
+        <li>相場表の金額はインテージ「2026年お年玉調査」における「最も多かった金額帯」であり、平均額ではありません。ご家庭の慣習や相手との関係に合わせて調整してください。</li>
+        <li>新札の内訳は総額をお札の組み合わせに分解した目安です。銀行の両替では、1万円札・5千円札・千円札の在庫状況によって希望どおりにならない場合があります。</li>
+        <li>銀行の営業日・両替手数料は各行・各店舗によって異なります。年末の営業時間は事前にご確認ください。</li>
+        <li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格・仕様をご確認ください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>本サイトの計算結果は目安であり、金額を保証するものではありません。出典：インテージ「2026年お年玉調査」（2025年11月実施）、マルアイ「2026年お年玉に関する実態調査」（2025年11月実施）。</p>
+    <p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // --- Countdown to 2027-01-01 00:00 ---
+  var T = new Date(2027, 0, 1, 0, 0, 0);
+  function tick(){
+    var diff = T - new Date();
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-time').textContent =
+      String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Calculator ---
+  var groups = [
+    {id:'g0', name:'小学生未満（未就学児）', market:'相場：1,000円が目安', amount:1000, count:0},
+    {id:'g1', name:'小学校低学年', market:'相場：3,000円が目安', amount:3000, count:0},
+    {id:'g2', name:'小学校高学年', market:'相場：5,000円が目安', amount:5000, count:0},
+    {id:'g3', name:'中学生', market:'相場：5,000円が目安', amount:5000, count:0},
+    {id:'g4', name:'高校生', market:'相場：10,000円が目安', amount:10000, count:0},
+    {id:'g5', name:'大学生・専門学校生・短大生', market:'相場：10,000円が目安', amount:10000, count:0}
+  ];
+  var AVG = 24039;
+  var rowsEl = document.getElementById('rows');
+  groups.forEach(function(g, i){
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML =
+      '<div class="who"><div class="name">' + g.name + '</div><div class="相場">' + g.market + '</div></div>' +
+      '<div class="stepper"><button type="button" data-i="' + i + '" data-d="-1" aria-label="減らす">−</button>' +
+      '<span class="count" id="count-' + i + '">0</span>' +
+      '<button type="button" data-i="' + i + '" data-d="1" aria-label="増やす">＋</button></div>' +
+      '<input class="amount" id="amt-' + i + '" type="number" inputmode="numeric" min="0" max="100000" step="500" value="' + g.amount + '">' +
+      '<span class="yen">円／人</span>' +
+      '<span class="subtotal" id="sub-' + i + '">0円</span>';
+    rowsEl.appendChild(row);
+  });
+  rowsEl.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-i]');
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-i'), 10);
+    var d = parseInt(b.getAttribute('data-d'), 10);
+    groups[i].count = Math.max(0, Math.min(20, groups[i].count + d));
+    document.getElementById('count-' + i).textContent = groups[i].count;
+    calc();
+  });
+  rowsEl.addEventListener('input', function(e){
+    var m = e.target.id.match(/^amt-(\d+)$/);
+    if (!m) return;
+    var v = parseInt(e.target.value, 10);
+    groups[parseInt(m[1], 10)].amount = (isNaN(v) || v < 0) ? 0 : v;
+    calc();
+  });
+  function fmt(n){ return n.toLocaleString('ja-JP'); }
+  function calc(){
+    var total = 0, people = 0;
+    groups.forEach(function(g, i){
+      var sub = g.count * g.amount;
+      total += sub; people += g.count;
+      document.getElementById('sub-' + i).textContent = fmt(sub) + '円';
+    });
+    document.getElementById('total').textContent = fmt(total);
+    document.getElementById('peopleMeta').textContent = '渡す相手：' + people + '人（平均は3人）';
+    var pct = Math.min(100, Math.round(total / (AVG * 1.5) * 100));
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('barAvg').style.left = Math.min(100, Math.round(AVG / (AVG * 1.5) * 100)) + '%';
+    var diff = total - AVG;
+    document.getElementById('diffLabel').textContent =
+      total === 0 ? '人数を入力すると総額が表示されます' :
+      diff === 0 ? '平均とちょうど同じです' :
+      diff > 0 ? '平均より ' + fmt(diff) + '円 多いです' : '平均より ' + fmt(-diff) + '円 少ないです';
+    var rest = total;
+    var n10k = Math.floor(rest / 10000); rest -= n10k * 10000;
+    var n5k = Math.floor(rest / 5000); rest -= n5k * 5000;
+    var n1k = Math.floor(rest / 1000); rest -= n1k * 1000;
+    document.getElementById('bills').textContent = total === 0 ? '-' :
+      '1万円札×' + n10k + '枚 ／ 5千円札×' + n5k + '枚 ／ 千円札×' + n1k + '枚' +
+      (rest > 0 ? '（端数 ' + fmt(rest) + '円は硬貨で）' : '');
+    document.getElementById('envelopes').textContent = people === 0 ? '-' : people + '枚';
+  }
+  calc();
+
+  // --- Checklist progress ---
+  var boxes = document.querySelectorAll('#checklist input[type=checkbox]');
+  function updateProgress(){
+    var done = 0;
+    boxes.forEach(function(b){
+      var label = b.parentElement.querySelector('label');
+      if (b.checked){ done++; label.classList.add('done'); }
+      else { label.classList.remove('done'); }
+    });
+    document.getElementById('progress').innerHTML =
+      '<b>' + done + ' / ' + boxes.length + '</b> 完了しました' +
+      (done === boxes.length ? ' — 準備万端です。よいお正月を！' : '');
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', updateProgress); });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
