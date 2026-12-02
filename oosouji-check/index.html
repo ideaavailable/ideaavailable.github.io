@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年末大掃除チェックリスト 2026｜場所別37項目・進捗つきでやり残しゼロに</title>
+<meta name="description" content="キッチン・浴室・トイレ・窓まわりなど場所別37項目のチェックリスト。チェックすると進捗が保存され、12月の週ごとの段取りと必要な道具も分かります。12月28日までの大掃除を計画的に。">
+<link rel="canonical" href="https://ideaavailable.github.io/oosouji-check/">
+<meta property="og:title" content="年末大掃除チェックリスト 2026｜場所別37項目・進捗つきでやり残しゼロに">
+<meta property="og:description" content="キッチン・浴室・トイレ・窓まわりなど場所別37項目のチェックリスト。チェックすると進捗が保存され、12月の週ごとの段取りと必要な道具も分かります。">
+<meta property="og:url" content="https://ideaavailable.github.io/oosouji-check/">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+    --line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+    --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+  header .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+  header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+  .countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+  .countdown .days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+  section{margin:30px 0}
+  h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+  .bar{margin-top:4px}
+  .bar .bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .bar .track{height:12px;background:#eeebe5;border-radius:6px;margin-top:4px;position:relative;overflow:hidden}
+  .bar .fill{height:100%;background:var(--accent);border-radius:6px;transition:width .3s ease}
+  .total-progress{font-size:26px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .total-progress small{font-size:14px;color:var(--ink);font-weight:700}
+  .week-now{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);
+    padding:18px 22px;margin-bottom:14px}
+  .week-now .tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:800;
+    border-radius:6px;padding:2px 10px;letter-spacing:.08em}
+  .week-now .mission{font-size:18px;font-weight:800;margin-top:8px}
+  .week-now p{font-size:14px;color:#374151;margin-top:4px}
+  table.plan{width:100%;border-collapse:collapse;font-size:14px}
+  table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+  table.plan tr.now td{background:#eef6f3;font-weight:700}
+  table.plan tr.now td:first-child{color:var(--accent-dark)}
+  .area{margin-bottom:22px}
+  .area:last-child{margin-bottom:0}
+  .area-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+  .area-head h3{font-size:16px;font-weight:800}
+  .area-head .pct{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .area-head .pct b{color:var(--accent-dark)}
+  .check{list-style:none}
+  .check li{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+  .check li:last-child{border-bottom:none}
+  .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+  .check .done{color:var(--muted);text-decoration:line-through}
+  .check .tip{font-size:13px;color:var(--muted);display:block}
+  .tools{list-style:none}
+  .tools li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start;font-size:15px}
+  .tools li:last-child{border-bottom:none}
+  .tools .mark{color:var(--accent);font-weight:800;flex-shrink:0}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-top:14px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+  .cta:hover{opacity:.88}
+  .cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .cta.teal{background:var(--accent)}
+  .cta.teal:hover{background:var(--accent-dark)}
+  .book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .book:last-child{border-bottom:none}
+  .book .info{flex:1}
+  .book .title{font-weight:800;font-size:15px;line-height:1.5}
+  .book .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+  .book a.btn:hover{background:var(--accent-dark)}
+  ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+  ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+  .faq{margin-bottom:14px}
+  .faq .q{font-weight:800;font-size:15px}
+  .faq .a{font-size:14px;color:#374151;margin-top:2px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  .pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+  .reset{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);
+    font-size:13px;padding:6px 14px;cursor:pointer;margin-top:12px}
+  .reset:hover{border-color:var(--accent);color:var(--accent)}
+  @media (max-width:560px){
+    h1{font-size:25px}
+    .countdown .days{font-size:24px}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"年末大掃除チェックリスト 2026","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">OOSOUJI CHECKLIST 2026</div>
+    <h1>年末大掃除チェックリスト 2026</h1>
+    <p class="lead">キッチン・浴室・トイレ・窓まわりなど場所別37項目。チェックすると進捗がこのブラウザに保存され、やり残しが一目で分かります。12月の週ごとの段取り付きで、12月28日（月）までの大掃除を計画的に進められます。</p>
+  </header>
+
+  <div class="countdown">
+    <div>
+      <div class="label">大掃除の仕上げ目安日（12月28日・月）まで</div>
+      <div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+    </div>
+    <div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月2日（水）</span><br>今週は「窓・網戸・ベランダ」の週です</div>
+  </div>
+
+  <section>
+    <h2>全体の進捗</h2>
+    <div class="card">
+      <div class="total-progress"><span id="totalDone">0</span><small> / 37 完了（</small><span id="totalPct">0</span><small>%）</small></div>
+      <div class="bar">
+        <div class="track"><div class="fill" id="barFill" style="width:0%"></div></div>
+        <div class="bar-label" style="margin-top:6px"><span id="progressMsg">まずは「今週の段取り」を確認して、1か所だけ始めてみましょう。</span><span>進捗はこのブラウザに保存されます</span></div>
+      </div>
+      <button class="reset" type="button" id="resetBtn">チェックをすべてリセットする</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>12月の段取り（週ごと）</h2>
+    <div class="week-now">
+      <span class="tag" id="weekTag">今週のミッション</span>
+      <div class="mission" id="weekMission">窓・網戸・ベランダを済ませる</div>
+      <p id="weekNote">水を使う外まわりは、寒さが厳しくなる前の暖かい日に。窓ガラスと網戸、サッシのレールを先に終わらせると、後の週がぐっとラクになります。</p>
+    </div>
+    <div class="card">
+      <table class="plan" id="planTable">
+        <thead><tr><th>時期</th><th>やること</th><th>ポイント</th></tr></thead>
+        <tbody>
+          <tr data-week="0"><td>11月下旬〜</td><td>片付け・不用品の処分、道具の準備</td><td>粗大ゴミの受付日程もここで確認</td></tr>
+          <tr data-week="1"><td>12月第1週（12/1〜6）</td><td>窓・網戸・ベランダ</td><td>寒くなる前の、晴れて暖かい日に</td></tr>
+          <tr data-week="2"><td>12月第2週（12/7〜13）</td><td>キッチン（換気扇・コンロ・冷蔵庫）</td><td>つけ置きを先に始めて効率よく</td></tr>
+          <tr data-week="3"><td>12月第3週（12/14〜20）</td><td>浴室・トイレ・洗面所</td><td>カビや水あかは時間をおいて落とす</td></tr>
+          <tr data-week="4"><td>12月第4週（12/21〜27）</td><td>リビング・各部屋・玄関</td><td>上から下、奥から手前の順に</td></tr>
+          <tr data-week="5"><td>12月28日（月）</td><td>仕上げ・やり残しの確認</td><td>チェックリストで最終確認</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>場所別チェックリスト</h2>
+    <div class="card" id="checklistCard">
+      <p style="font-size:14px;color:#374151;margin-bottom:10px">終わった項目にチェックを入れると、その場所の進捗と全体の進捗が更新されます。すべてを完璧にこなす必要はありません。汚れが気になる場所から優先して進めましょう。</p>
+      <div id="areas"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>大掃除を効率よく進めるコツ</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>まずは片付けから。</strong>物が出しっぱなしのままでは掃除がはかどりません。最初に片付けと不用品の処分を済ませ、掃除しやすい状態にします。</li>
+        <li><strong>時間がかかる「つけ置き」は最初に。</strong>換気扇のフィルターや五徳、浴室のカビは、洗剤をなじませて時間をおくほど落ちやすくなります。つけ置きを始めてから、ほかの場所を掃除しましょう。</li>
+        <li><strong>「上から下」「奥から手前」の順に。</strong>天井・照明→壁→床、部屋の奥→玄関側の順に進めると、落としたホコリを二度掃除せずに済みます。</li>
+        <li><strong>週末ごとに場所を分ける。</strong>1日で全部やろうとすると体力的にも時間的にも大変です。上の週ごとの段取りに沿って、週末1〜2か所ずつ進めるのがおすすめです。</li>
+      </ol>
+      <div class="warn">
+        <strong>洗剤を使うときの注意：</strong>必ず製品の表示を確認してください。とくに<strong>「まぜるな危険」と書かれた塩素系の洗剤と、酸性タイプの洗剤を一緒に使うのは厳禁</strong>です。作業中は窓を開けるなど換気を忘れず、ゴム手袋・マスクを着けましょう。
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>大掃除に必要な道具リスト</h2>
+    <div class="card">
+      <ul class="tools">
+        <li><span class="mark">✓</span><span><strong>ゴム手袋・マスク</strong> — 手荒れとホコリ・洗剤の吸い込みを防ぎます。洗剤を使う日は必ず。</span></li>
+        <li><span class="mark">✓</span><span><strong>フロアワイパー＋ドライ・ウェットシート</strong> — 床のホコリ取りと水拭きを1本で。仕上げの床掃除に。</span></li>
+        <li><span class="mark">✓</span><span><strong>住宅用マルチクリーナー（中性）</strong> — キッチン・浴室・窓・家具と家中これ1本で使えます。</span></li>
+        <li><span class="mark">✓</span><span><strong>カビ取り剤・防カビ剤</strong> — 浴室の黒カビには塩素系のカビ取り剤。使ったあとの防カビで来年もラクに。</span></li>
+        <li><span class="mark">✓</span><span><strong>スポンジ・ブラシ・古歯ブラシ</strong> — サッシのレールや排水口、蛇口まわりの細かい汚れに。</span></li>
+        <li><span class="mark">✓</span><span><strong>マイクロファイバークロス・雑巾</strong> — 窓ガラスや鏡の拭き上げ、家具の拭き掃除に。数枚あると便利です。</span></li>
+        <li><span class="mark">✓</span><span><strong>ゴミ袋（大・45L）</strong> — 不用品の処分用。粗大ゴミは自治体の受付日程を先に確認しましょう。</span></li>
+        <li><span class="mark">✓</span><span><strong>脚立・踏み台</strong> — 照明やエアコン上部、窓の上枠など高い場所の掃除に。無理な姿勢は避けてください。</span></li>
+      </ul>
+      <a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%25A7%25E6%258E%2583%25E9%2599%25A4%2B%25E3%2582%25B0%25E3%2583%2583%25E3%2582%25BA%2F" target="_blank" rel="nofollow noopener">
+        楽天市場で大掃除グッズを探す
+        <small>洗剤・ワイパー・スポンジなど、まとめ買いで送料無料になるお店も</small>
+      </a>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>おすすめの掃除グッズ</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:6px">大掃除の前にそろえておきたい定番3つ。どれもレビュー数が多く、普段の掃除にもそのまま使えます。買う前に商品ページで最新の価格と内容量を確認してください。</p>
+      <div class="book">
+        <div class="info">
+          <div class="title">花王 クイックルワイパー 本体</div>
+          <div class="meta">花王 ／ グリップ・パイプ・ヘッド＋立体吸着ドライシート1枚 ／ 約340gと軽く、立ったまま床のホコリ・髪の毛をキャッチ。シートを付け替えるだけで水拭きもできます。1,382円（2026年11月11日時点のAmazon実売価格）。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B005AILJ3O?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <div class="info">
+          <div class="title">ウタマロクリーナー セット 本体400ml＋つめ替え350ml×2個</div>
+          <div class="meta">東邦 ／ 中性・グリーンハーブの香り ／ 換気扇、キッチン・レンジまわり、お風呂、トイレ、窓ガラス・アルミサッシと家中これ1本。素手でも使えるやさしい処方です。1,470円（Amazon実売価格、レビュー2,289件・4.4）。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B008SO2YT0?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <div class="info">
+          <div class="title">カビキラー お風呂に置くだけ防カビジェル 本体＋替え（3P）</div>
+          <div class="meta">ジョンソン ／ やさしいフローラルの香り ／ 浴室に置くだけでカビの発生を抑える防カビジェル。大掃除でカビを落としたあとに置いておくと、来年の浴室掃除がラクになります。1,597円（Amazon実売価格）。</div>
+          <a class="btn" href="https://www.amazon.co.jp/dp/B0DDPS2TPR?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+        </div>
+      </div>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>よくある質問</h2>
+    <div class="card">
+      <div class="faq">
+        <div class="q">大掃除はいつから始めればいい？</div>
+        <div class="a">11月下旬〜12月上旬に始めて、12月28日ごろまでに終わらせるのが目安です。1日で終わらせようとせず、週末ごとに場所を分けて少しずつ進めると負担が軽くなります。窓や網戸など水を使う外まわりは、寒さが厳しくなる前の暖かい日に済ませるのがおすすめです。</div>
+      </div>
+      <div class="faq">
+        <div class="q">どこから手をつければいい？</div>
+        <div class="a">最初に片付けと不用品の処分をしてから、つけ置きが必要な物（換気扇フィルター、五徳など）を洗剤につけ、待っている間に「上から下」「奥から手前」の順で掃除を進めると効率的です。迷ったら、このページの週ごとの段取りどおりに進めてみてください。</div>
+      </div>
+      <div class="faq">
+        <div class="q">1日で終わらない場合は？</div>
+        <div class="a">大掃除を1日で終わらせる必要はありません。汚れが気になる場所・時間がかかる場所（キッチン・浴室）を優先し、残りは週末に分けて進めましょう。チェックリストの進捗はブラウザに保存されるので、途中で閉じても続きから再開できます。</div>
+      </div>
+      <div class="faq">
+        <div class="q">粗大ゴミはいつ出せばいい？</div>
+        <div class="a">粗大ゴミの収集は自治体ごとに申込制で、年末は受付が混み合います。片付けを始める前に、お住まいの自治体の粗大ゴミ受付の締切日を確認しておきましょう。12月下旬は受付が終わっている場合もあります。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>使うときの注意点</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>このチェックリストは一般的な家庭の大掃除の目安です。お住まいの間取りや設備に合わせて、不要な項目は飛ばし、気になる項目を足してご利用ください。</li>
+        <li>洗剤は必ず製品の表示を確認し、用途・用法を守って使ってください。塩素系の洗剤と酸性タイプの洗剤を一緒に使うのは危険です。高所の作業や脚立の使用は無理のない範囲で行ってください。</li>
+        <li>チェックの進捗はお使いのブラウザ（localStorage）に保存されます。別のブラウザ・端末では引き継がれません。ブラウザのデータを削除すると進捗も消えます。</li>
+        <li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格・仕様をご確認ください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>本サイトの情報は一般的な大掃除の目安であり、効果を保証するものではありません。洗剤の使用にあたっては各製品の表示に従ってください。</p>
+    <p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // --- Countdown to 2026-12-28 00:00 ---
+  var T = new Date(2026, 11, 28, 0, 0, 0);
+  function tick(){
+    var diff = T - new Date();
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-time').textContent =
+      String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Today label & week plan highlight ---
+  var now = new Date();
+  var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+  document.getElementById('todayLabel').textContent =
+    (now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+  var day = now.getDate(), month = now.getMonth() + 1, year = now.getFullYear();
+  var week = 0; // 0: before Dec, 1: week1, 2: week2, 3: week3, 4: week4, 5: Dec 28+
+  if (year === 2026 && month === 12) {
+    if (day <= 6) week = 1;
+    else if (day <= 13) week = 2;
+    else if (day <= 20) week = 3;
+    else if (day <= 27) week = 4;
+    else week = 5;
+  } else if (year === 2026 && month === 11) {
+    week = 0;
+  } else {
+    week = 5;
+  }
+  var missions = {
+    0: {tag:'今週のミッション', mission:'片付け・不用品の処分から始める', note:'大掃除の前に、まずは家の中を見て回って不用品を処分。粗大ゴミの受付日程もこのタイミングで確認しておきましょう。'},
+    1: {tag:'今週のミッション', mission:'窓・網戸・ベランダを済ませる', note:'水を使う外まわりは、寒さが厳しくなる前の暖かい日に。窓ガラスと網戸、サッシのレールを先に終わらせると、後の週がぐっとラクになります。'},
+    2: {tag:'今週のミッション', mission:'キッチンを攻める（換気扇・コンロ・冷蔵庫）', note:'一番時間がかかる週です。換気扇のフィルターや五徳は最初につけ置きして、待っている間に冷蔵庫や電子レンジを進めましょう。'},
+    3: {tag:'今週のミッション', mission:'浴室・トイレ・洗面所を仕上げる', note:'カビや水あかは洗剤をなじませて時間をおくのがコツ。浴室のカビ取りをしたら、仕上げに防カビジェルを置いておくのもおすすめです。'},
+    4: {tag:'今週のミッション', mission:'リビング・各部屋・玄関を整える', note:'上から下、奥から手前の順に。エアコンのフィルターと照明のホコリを先に落としてから、床の水拭きで仕上げましょう。'},
+    5: {tag:'仕上げの日', mission:'やり残しを確認して、気持ちよく新年を迎える', note:'チェックリストを見返して、未チェックの項目だけ片付けましょう。玄関のたたきを最後に拭けば、大掃除は完了です。'}
+  };
+  var mi = missions[week];
+  document.getElementById('weekTag').textContent = mi.tag;
+  document.getElementById('weekMission').textContent = mi.mission;
+  document.getElementById('weekNote').textContent = mi.note;
+  var rows = document.querySelectorAll('#planTable tr[data-week]');
+  rows.forEach(function(r){
+    if (parseInt(r.getAttribute('data-week'), 10) === week) r.classList.add('now');
+  });
+
+  // --- Checklist data ---
+  var AREAS = [
+    {name:'キッチン', items:[
+      ['換気扇・レンジフードの油汚れ','フィルターは最初につけ置きしておくと効率的です。'],
+      ['コンロ・五徳（ごとく）・グリル','五徳もつけ置きで油汚れをゆるめます。'],
+      ['シンク・排水口・蛇口まわり','排水口のぬめりはブラシで。蛇口の水あかはクエン酸が便利です。'],
+      ['冷蔵庫の中と外','期限切れの食品の整理も一緒に。棚は外して洗うとすっきりします。'],
+      ['電子レンジの中','重曹水を温めて蒸気を当てると、こびりつきがゆるみます。'],
+      ['食器棚の拭き掃除','中身を出して整理してから拭くとすっきりします。'],
+      ['換気扇フィルターの交換','汚れがひどい場合は新しいフィルターに交換しましょう。']
+    ]},
+    {name:'浴室', items:[
+      ['天井・壁・床のカビや水あか','カビ取り剤をなじませて、しばらく時間をおいてから流します。'],
+      ['排水口の髪の毛やぬめり','ヘアキャッチャーを外して、奥までブラシで掃除します。'],
+      ['鏡のくもり・蛇口の水あか','鏡のくもりはクエン酸パック、水あかはこすらず溶かして落とします。'],
+      ['浴槽のエプロン（外せる場合）','外せるタイプは外して裏側のカビも確認しましょう。'],
+      ['浴室の換気扇','カバーを外してホコリを取ります。'],
+      ['シャワーヘッドの水あか','クエン酸水につけ置きすると目詰まりが取れやすくなります。']
+    ]},
+    {name:'トイレ', items:[
+      ['便器の内側・ふちの裏','ふちの裏は見落としがち。ブラシと洗剤でしっかりと。'],
+      ['便座・便座の裏・ふたのすき間','便座を上げて裏側まで拭き掃除します。'],
+      ['床・壁（とくに便器まわり）','便器まわりの床と壁は飛び散り汚れが付きやすい場所です。'],
+      ['換気扇・タンクのまわり','換気扇のホコリとタンクまわりの水あかを拭きます。'],
+      ['収納・小物の整理','使っていない洗剤や試供品を整理します。']
+    ]},
+    {name:'洗面所・脱衣所', items:[
+      ['洗面ボウル・排水口','排水口の髪の毛とぬめりを取ります。'],
+      ['鏡・収納棚の中','収納の中身を出して整理してから拭き掃除します。'],
+      ['洗濯機の洗濯槽','洗濯槽クリーナーで槽洗浄コースを回します。'],
+      ['床・壁','水はねの汚れが付きやすい壁と床を拭きます。']
+    ]},
+    {name:'リビング・各部屋', items:[
+      ['エアコンのフィルター','フィルターを外して水洗い。内部のホコリも掃除機で吸い取ります。'],
+      ['照明・天井のホコリ','上から下の順番で。照明カバーの汚れも一緒に。'],
+      ['床・フローリングの水拭き','掃除機やワイパーでホコリを取ってから水拭きします。'],
+      ['カーテンの洗濯','洗濯表示を確認して洗濯機で。レールのホコリも一緒に。'],
+      ['家具の上・裏のホコリ','家具を少し動かして、普段届かない場所のホコリを取ります。'],
+      ['不用品の処分・整理','「1年使っていないもの」を基準に仕分けします。']
+    ]},
+    {name:'窓・網戸・ベランダ', items:[
+      ['窓ガラス（内・外）','晴れた暖かい日に。雑巾とスクイージーで拭き上げます。'],
+      ['網戸','外して水洗いするか、雑巾で両面を拭きます。'],
+      ['サッシのレール','古歯ブラシや綿棒でたまった土やホコリをかき出します。'],
+      ['ベランダ・バルコニー','排水口の詰まりを確認し、床をデッキブラシで掃きます。'],
+      ['カーテンレール','レールの上のホコリを拭き取ります。']
+    ]},
+    {name:'玄関', items:[
+      ['たたき・床','ほうきで掃いてから水拭きします。'],
+      ['下駄箱の中と上','靴を出して棚を拭き、履かない靴を整理します。'],
+      ['ドア・インターホン','ドアノブとインターホンのボタンを拭きます。'],
+      ['傘立て・小物の整理','壊れた傘や使わない小物を処分します。']
+    ]}
+  ];
+  var KEY = 'oosouji-check-2026';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+  var areasEl = document.getElementById('areas');
+  var totalItems = 0;
+  AREAS.forEach(function(area, ai){
+    totalItems += area.items.length;
+    var div = document.createElement('div');
+    div.className = 'area';
+    var head = document.createElement('div');
+    head.className = 'area-head';
+    head.innerHTML = '<h3>' + area.name + '</h3><span class="pct" id="pct-' + ai + '"></span>';
+    div.appendChild(head);
+    var ul = document.createElement('ul');
+    ul.className = 'check';
+    area.items.forEach(function(it, ii){
+      var id = 'a' + ai + 'i' + ii;
+      var li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox" id="' + id + '"' + (saved[id] ? ' checked' : '') + '>' +
+        '<label for="' + id + '"><strong>' + it[0] + '</strong><span class="tip">' + it[1] + '</span></label>';
+      ul.appendChild(li);
+    });
+    div.appendChild(ul);
+    areasEl.appendChild(div);
+  });
+  var boxes = document.querySelectorAll('#areas input[type=checkbox]');
+  function updateProgress(){
+    var done = 0;
+    AREAS.forEach(function(area, ai){
+      var adone = 0;
+      area.items.forEach(function(it, ii){
+        var b = document.getElementById('a' + ai + 'i' + ii);
+        if (b && b.checked){
+          adone++;
+          b.parentElement.querySelector('label').classList.add('done');
+        } else if (b) {
+          b.parentElement.querySelector('label').classList.remove('done');
+        }
+      });
+      document.getElementById('pct-' + ai).innerHTML =
+        '<b>' + adone + ' / ' + area.items.length + '</b> 完了';
+    });
+    boxes.forEach(function(b){ if (b.checked) done++; });
+    var pct = totalItems ? Math.round(done / totalItems * 100) : 0;
+    document.getElementById('totalDone').textContent = done;
+    document.getElementById('totalPct').textContent = pct;
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('progressMsg').textContent =
+      done === 0 ? 'まずは「今週の段取り」を確認して、1か所だけ始めてみましょう。' :
+      done === totalItems ? '全部完了です！気持ちよく新年を迎えられます。おつかれさまでした。' :
+      pct < 50 ? 'いいペースです。週末に1か所ずつ進めていきましょう。' :
+      'あと少しです！12月28日までに、残りの項目を片付けましょう。';
+    try {
+      var s = {};
+      boxes.forEach(function(b){ if (b.checked) s[b.id] = 1; });
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch(e) {}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', updateProgress); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (!confirm('チェックをすべてリセットしますか？')) return;
+    boxes.forEach(function(b){ b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    updateProgress();
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
