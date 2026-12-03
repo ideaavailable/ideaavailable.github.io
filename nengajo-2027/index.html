@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年賀状 2027 準備シミュレーター｜12月27日投函で元日着・枚数と費用が分かる</title>
+<meta name="description" content="2027年用の年賀状は受付12月20日開始、元日に届くのは12月27日までの投函です。枚数を入れるとはがき代が分かり、準備の段取りチェックリストと印刷方法別の締切も分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/nengajo-2027/">
+<meta property="og:title" content="年賀状 2027 準備シミュレーター｜12月27日投函で元日着・枚数と費用が分かる">
+<meta property="og:description" content="2027年用の年賀状は受付12月20日開始、元日に届くのは12月27日までの投函です。枚数を入れるとはがき代が分かり、準備の段取りチェックリスト付き。">
+<meta property="og:url" content="https://ideaavailable.github.io/nengajo-2027/">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+    --line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+    --warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+  header .kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+  header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+  .countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+  .countdown .days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+  .countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+  section{margin:30px 0}
+  h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+  table.plan{width:100%;border-collapse:collapse;font-size:14px}
+  table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+  table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+  table.plan tr.hl td{background:#eef6f3;font-weight:700}
+  table.plan tr.hl td:first-child{color:var(--accent-dark)}
+  .calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+  .calc label:first-child{margin-top:0}
+  .calc input[type=number]{width:140px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;font-variant-numeric:tabular-nums}
+  .calc .unit{font-size:14px;color:var(--muted);margin-left:6px}
+  .radio-row{display:flex;flex-wrap:wrap;gap:8px}
+  .radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;
+    font-weight:400;cursor:pointer;margin:0}
+  .radio-row input{accent-color:var(--accent);margin-right:6px}
+  .radio-row label:has(input:checked){border-color:var(--accent);background:#eef6f3;font-weight:700}
+  .result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+  .result .row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+  .result .row .val{font-variant-numeric:tabular-nums;font-weight:700}
+  .result .total{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+    margin-top:8px;padding-top:10px}
+  .result .total .val{font-size:28px;font-variant-numeric:tabular-nums}
+  .result .note{font-size:13px;color:var(--muted);margin-top:8px}
+  .bar{margin-top:4px}
+  .bar .bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+  .bar .track{height:12px;background:#eeebe5;border-radius:6px;margin-top:4px;position:relative;overflow:hidden}
+  .bar .fill{height:100%;background:var(--accent);border-radius:6px;transition:width .3s ease}
+  .total-progress{font-size:26px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .total-progress small{font-size:14px;color:var(--ink);font-weight:700}
+  .stage{margin-bottom:22px}
+  .stage:last-child{margin-bottom:0}
+  .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+  .stage-head h3{font-size:16px;font-weight:800}
+  .stage-head .pct{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stage-head .pct b{color:var(--accent-dark)}
+  .stage-head .when{font-size:12px;color:var(--accent-dark);font-weight:700;white-space:nowrap}
+  .check{list-style:none}
+  .check li{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:flex-start}
+  .check li:last-child{border-bottom:none}
+  .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+  .check .done{color:var(--muted);text-decoration:line-through}
+  .check .tip{font-size:13px;color:var(--muted);display:block}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+    padding:12px 14px;font-size:13px;margin-top:14px}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+    padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+  .cta:hover{opacity:.88}
+  .cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+  .cta.teal{background:var(--accent)}
+  .cta.teal:hover{background:var(--accent-dark)}
+  .book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .book:last-child{border-bottom:none}
+  .book .info{flex:1}
+  .book .title{font-weight:800;font-size:15px;line-height:1.5}
+  .book .meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+  .book a.btn:hover{background:var(--accent-dark)}
+  ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+  ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+  .faq{margin-bottom:14px}
+  .faq .q{font-weight:800;font-size:15px}
+  .faq .a{font-size:14px;color:#374151;margin-top:2px}
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  .pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+  .reset{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);
+    font-size:13px;padding:6px 14px;cursor:pointer;margin-top:12px}
+  .reset:hover{border-color:var(--accent);color:var(--accent)}
+  @media (max-width:560px){
+    h1{font-size:25px}
+    .countdown .days{font-size:24px}
+    .radio-row{flex-direction:column}
+    .radio-row label{width:100%}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"年賀状 2027 準備シミュレーター","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">NENGAJO 2027</div>
+    <h1>年賀状 2027 準備シミュレーター</h1>
+    <p class="lead">2027年用の年賀状は、受付開始が12月20日（日）、元日に届く投函の目安は12月27日（日）まで。今年は日程が変わりました。枚数を入れるとはがき代が分かり、準備の段取りもチェックできます。2027年は未（ひつじ）年です。</p>
+  </header>
+
+  <div class="countdown">
+    <div>
+      <div class="label">元日に届く投函の目安日（12月27日・日）まで</div>
+      <div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+    </div>
+    <div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月3日（木）</span><br>年賀状の受付開始は 12月20日（日）から</div>
+  </div>
+
+  <section>
+    <h2>2027年用はここが変わった</h2>
+    <div class="card">
+      <table class="plan">
+        <thead><tr><th>項目</th><th>昨年まで</th><th>2027年用</th></tr></thead>
+        <tbody>
+          <tr><td>年賀状の受付開始</td><td>12月15日</td><td class="hl">12月20日（日）</td></tr>
+          <tr><td>元日に届く投函の目安</td><td>12月25日まで</td><td class="hl">12月27日（日）まで</td></tr>
+          <tr><td>年賀はがきの販売期間</td><td>1月10日ごろまで</td><td class="hl">2027年1月15日（金）まで</td></tr>
+          <tr><td>三が日のお届け</td><td>元日・1月3日</td><td>元日・1月3日（日）</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:14px;color:#374151;margin-top:12px">受付開始が5日遅くなり、投函の目安は2日延びました。12月19日（土）以前に投函した年賀状は、年賀状として扱われず通常郵便で年内に届いてしまうので注意しましょう。早めに書き終えても、投函は12月20日以降に。</p>
+      <div class="warn"><strong>はがきの値段（2027年用）：</strong>無地・無地（インクジェット紙）85円、寄付金付絵入り90円、広告付80円。私製はがきを使う場合は63円分の切手が必要です。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>枚数と費用のシミュレーター</h2>
+    <div class="card calc">
+      <label for="countInput">出す枚数</label>
+      <input type="number" id="countInput" min="0" max="1000" value="30" inputmode="numeric"><span class="unit">枚</span>
+      <label>はがきの種類</label>
+      <div class="radio-row" id="typeRow">
+        <label><input type="radio" name="ptype" value="85" checked>無地・インクジェット紙（85円）</label>
+        <label><input type="radio" name="ptype" value="90">寄付金付絵入り（90円）</label>
+        <label><input type="radio" name="ptype" value="80">広告付（80円）</label>
+        <label><input type="radio" name="ptype" value="63">私製はがき＋切手（63円）</label>
+      </div>
+      <label for="printInput">印刷代（1枚あたり・任意）</label>
+      <input type="number" id="printInput" min="0" max="1000" value="0" inputmode="numeric"><span class="unit">円／枚（自宅印刷なら 0 円でOK）</span>
+      <div class="result">
+        <div class="row"><span>はがき代（<span id="resCount">30</span>枚 × <span id="resUnit">85</span>円）</span><span class="val" id="resPostage">2,550円</span></div>
+        <div class="row"><span>印刷代</span><span class="val" id="resPrint">0円</span></div>
+        <div class="total"><span>合計の目安</span><span class="val" id="resTotal">2,550円</span></div>
+        <p class="note">私製はがきを選んだ場合、はがき自体の代金は含まれていません。印刷代は注文するサービスの料金を入れてください。コンビニ印刷や印刷注文の料金はサービスごとに異なります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>準備の段取りチェックリスト</h2>
+    <div class="card">
+      <div class="total-progress"><span id="totalDone">0</span><small> / 13 完了（</small><span id="totalPct">0</span><small>%）</small></div>
+      <div class="bar">
+        <div class="track"><div class="fill" id="barFill" style="width:0%"></div></div>
+        <div class="bar-label" style="margin-top:6px"><span id="progressMsg">まずは「出す相手を確定する」から始めましょう。</span><span>進捗はこのブラウザに保存されます</span></div>
+      </div>
+      <button class="reset" type="button" id="resetBtn">チェックをすべてリセットする</button>
+    </div>
+    <div class="card" id="checklistCard" style="margin-top:14px">
+      <p style="font-size:14px;color:#374151;margin-bottom:10px">12月27日の投函から逆算して、4つの段取りに分けました。終わった項目にチェックを入れると進捗が保存されます。</p>
+      <div id="stages"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>印刷方法の選び方</h2>
+    <div class="card">
+      <table class="plan">
+        <thead><tr><th>方法</th><th>向いている人</th><th>締切の目安</th></tr></thead>
+        <tbody>
+          <tr><td><strong>自宅のプリンター</strong></td><td>枚数が多い・写真入りにしたい</td><td>12月26日までに印刷を終える</td></tr>
+          <tr><td><strong>コンビニのマルチコピー機</strong></td><td>プリンターがない・枚数が少ない</td><td>12月27日当日でも可（店舗の混雑に注意）</td></tr>
+          <tr><td><strong>印刷を注文する</strong></td><td>手間をかけたくない・きれいに仕上げたい</td><td>納期を確認して早めに申し込む</td></tr>
+        </tbody>
+      </table>
+      <ol class="steps" style="margin-top:14px">
+        <li><strong>自宅で印刷するなら、まず試し刷りを。</strong>インクの残量を確認し、久しぶりに使うプリンターはヘッドクリーニングをしてから。年末はインクが品切れしやすいので、足りなければ早めに用意しましょう。</li>
+        <li><strong>コンビニ印刷なら、デザインをスマホに用意。</strong>日本郵便の「はがきデザインキット」（スマホアプリ・Web版）で作ったデザインは、自宅プリンターのほか、セブン‐イレブン店舗のマルチコピー機から出力できる「コンビニはがきプリント」に対応しています。</li>
+        <li><strong>印刷を注文するなら、納期を先に確認。</strong>郵便局のプリントサービスは、Webでの申し込みが2027年1月15日（金）18時まで、郵便局窓口の年賀状印刷カタログは12月23日までです。注文が集中する時期は納期が延びることがあります。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>印刷に必要なものをそろえる</h2>
+    <div class="card">
+      <p style="font-size:14px;color:#374151;margin-bottom:6px">自宅で印刷するなら、年賀状シーズン前にインクの残量チェックを。純正インクはプリンターの型番に合うものを選んでください。買う前に商品ページで最新の価格と対応機種を確認してください。</p>
+      <div class="book">
+        <div class="info">
+          <div class="title">キヤノン 純正インクタンク BCI-381+380/6MP（6色マルチパック）</div>
+          <div class="meta">キヤノン ／ 標準容量 ／ 対応機種：PIXUS TS8130・TS8230・TS8330・TS8430 ／ 写真入りの年賀状を自宅で印刷する方に。7,810円（2026年12月3日時点の楽天市場・ビックカメラ楽天市場店の価格）。メーカー希望小売価格はオープン価格です。</div>
+          <a class="btn" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbiccamera%2F4549292100044%2F" target="_blank" rel="nofollow noopener">楽天市場で見る</a>
+        </div>
+      </div>
+      <div class="book">
+        <div class="info">
+          <div class="title">エプソン 純正インクカートリッジ IC4CL69（4色パック・砂時計）</div>
+          <div class="meta">エプソン ／ 標準容量 ／ 対応機種：PX-045A・PX-046A・PX-047A・PX-105・PX-405A・PX-435A・PX-436A・PX-437A・PX-505F・PX-535F ／ 年賀状の宛名・裏面印刷に。4,906円（2026年12月3日時点の楽天市場・eBestの価格）。メーカー希望小売価格はオープン価格です。</div>
+          <a class="btn" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Febest%2F4988617143517%2F" target="_blank" rel="nofollow noopener">楽天市場で見る</a>
+        </div>
+      </div>
+      <a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25B9%25B4%25E8%25B3%2580%25E7%258A%25B6%2B%25E5%258D%25B0%25E5%2588%25B7%2F" target="_blank" rel="nofollow noopener">
+        楽天市場で年賀状印刷を探す
+        <small>デザイン・写真入り・宛名印刷つきなど、注文できる年賀状印刷を比較できます</small>
+      </a>
+      <div class="pr">PR（アフィリエイトリンクを含みます）</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>よくある質問</h2>
+    <div class="card">
+      <div class="faq">
+        <div class="q">12月27日を過ぎたら、年賀状は届かないの？</div>
+        <div class="a">12月28日以降に投函した年賀状は、元日や三が日に届かない場合があります。三が日のお届けは元日と1月3日（日）です。12月28日以降に出す場合は、届くのが1月4日以降になることもあると覚えておきましょう。</div>
+      </div>
+      <div class="faq">
+        <div class="q">12月20日より前に投函するとどうなる？</div>
+        <div class="a">2027年用の年賀状の受付は12月20日（日）から始まります。12月19日（土）以前に投函したものは年賀状として扱われず、通常郵便として年内に届いてしまいます。書き終えた年賀状は12月20日まで手元に置いておきましょう。</div>
+      </div>
+      <div class="faq">
+        <div class="q">喪中の場合はどうすればいい？</div>
+        <div class="a">喪中はがきは、一般的に11月中旬から12月上旬までに相手に届くように送るものとされています。喪中の方には年賀状を出さず、年が明けて松の内が明けてから寒中見舞いを送るのが一般的です。出す相手を確定する前に、届いた喪中はがきを確認しましょう。</div>
+      </div>
+      <div class="faq">
+        <div class="q">年賀状をやめたいときは？</div>
+        <div class="a">「年賀状じまい」をする場合は、年内にその旨を伝えるはがきやメッセージを送るのが一般的です。相手への感謝と、今後はSNSやメールでの挨拶に切り替えることを簡単に伝えると丁寧です。</div>
+      </div>
+      <div class="faq">
+        <div class="q">はがきはどこで買える？</div>
+        <div class="a">郵便局の窓口やコンビニ、郵便局のネットショップ「切手・はがきストア」で買えます。2027年用はがきの販売は2027年1月15日（金）まで、ネットショップの注文受付は2027年1月13日（水）までです。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>使うときの注意点</h2>
+    <div class="card">
+      <ul class="notes">
+        <li>日程・料金は日本郵便の「2027（令和9）年用年賀はがき等の発行概要」（2026年8月31日発表）に基づいています。最新の情報は日本郵便の公式発表をご確認ください。</li>
+        <li>費用の計算結果は目安です。印刷代や送料はサービスごとに異なります。購入前に各サービスの料金ページでご確認ください。</li>
+        <li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格・対応機種をご確認ください。</li>
+        <li>チェックの進捗はお使いのブラウザ（localStorage）に保存されます。別のブラウザ・端末では引き継がれません。ブラウザのデータを削除すると進捗も消えます。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>本サイトの情報は一般的な年賀状準備の目安であり、配達日を保証するものではありません。日程・料金は日本郵便の発表に基づきます。</p>
+    <p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/oosouji-check/">年末大掃除チェックリスト 2026</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // --- Countdown to 2026-12-27 23:59 ---
+  var T = new Date(2026, 11, 27, 23, 59, 59);
+  function tick(){
+    var diff = T - new Date();
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-time').textContent =
+      String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // --- Today label ---
+  var now = new Date();
+  var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+  document.getElementById('todayLabel').textContent =
+    (now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+  // --- Cost simulator ---
+  var countInput = document.getElementById('countInput');
+  var printInput = document.getElementById('printInput');
+  function fmt(n){ return n.toLocaleString('ja-JP') + '円'; }
+  function calc(){
+    var count = Math.max(0, Math.min(1000, parseInt(countInput.value, 10) || 0));
+    var unit = 85;
+    var radios = document.querySelectorAll('input[name=ptype]');
+    radios.forEach(function(r){ if (r.checked) unit = parseInt(r.value, 10); });
+    var printPer = Math.max(0, Math.min(1000, parseInt(printInput.value, 10) || 0));
+    var postage = count * unit;
+    var printCost = count * printPer;
+    document.getElementById('resCount').textContent = count;
+    document.getElementById('resUnit').textContent = unit;
+    document.getElementById('resPostage').textContent = fmt(postage);
+    document.getElementById('resPrint').textContent = fmt(printCost);
+    document.getElementById('resTotal').textContent = fmt(postage + printCost);
+  }
+  countInput.addEventListener('input', calc);
+  printInput.addEventListener('input', calc);
+  document.querySelectorAll('input[name=ptype]').forEach(function(r){
+    r.addEventListener('change', calc);
+  });
+  calc();
+
+  // --- Checklist data ---
+  var STAGES = [
+    {name:'1. 出す相手を確定する', when:'12月上旬までに', items:[
+      ['喪中はがきが届いていないか確認する','喪中の方には年賀状を出さず、寒中見舞いに切り替えます。'],
+      ['宛名リストを見直し、住所変更を反映する','引っ越しや結婚で住所・名字が変わった相手がいないか確認します。'],
+      ['送る相手の数を数える','枚数を決める基準になります。予備を2〜3枚多めに見ておくと安心です。']
+    ]},
+    {name:'2. 枚数を決めてはがきを買う', when:'12月中旬までに', items:[
+      ['枚数を決める','上のシミュレーターで費用を確認して、枚数を確定します。'],
+      ['はがきを買う','郵便局・コンビニ・郵便局のネットショップで購入できます。'],
+      ['写真・デザインを決める','家族写真を使う場合は、写真選びとデザインを先に決めておきます。']
+    ]},
+    {name:'3. 印刷方法を決めて印刷する', when:'12月20日までに', items:[
+      ['自宅印刷ならインク残量を確認する','試し刷りをして、色味と印刷位置を確認します。'],
+      ['コンビニ印刷ならデザインをスマホに用意する','はがきデザインキットで作ったデザインをスマホに保存しておきます。'],
+      ['印刷注文なら納期を確認して申し込む','注文が集中する時期は納期が延びることがあります。'],
+      ['印刷が終わったら誤字・宛名を確認する','年号・干支・宛名の誤字がないか、1枚ずつ目を通します。']
+    ]},
+    {name:'4. 書いて投函する', when:'12月20日〜27日', items:[
+      ['一言メッセージを書く','印刷だけの年賀状より、手書きの一言があると気持ちが伝わります。'],
+      ['宛名を書く・貼る','宛名印刷を頼んだ場合は、宛名の間違いがないか確認します。'],
+      ['12月20日以降に投函する','12月19日以前の投函は通常郵便扱いになります。元日に届くのは12月27日までの投函です。']
+    ]}
+  ];
+  var KEY = 'nengajo-2027';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+  var stagesEl = document.getElementById('stages');
+  var totalItems = 0;
+  STAGES.forEach(function(stage, si){
+    totalItems += stage.items.length;
+    var div = document.createElement('div');
+    div.className = 'stage';
+    var head = document.createElement('div');
+    head.className = 'stage-head';
+    head.innerHTML = '<h3>' + stage.name + '</h3><span class="when">' + stage.when + '</span><span class="pct" id="pct-' + si + '"></span>';
+    div.appendChild(head);
+    var ul = document.createElement('ul');
+    ul.className = 'check';
+    stage.items.forEach(function(it, ii){
+      var id = 's' + si + 'i' + ii;
+      var li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox" id="' + id + '"' + (saved[id] ? ' checked' : '') + '>' +
+        '<label for="' + id + '"><strong>' + it[0] + '</strong><span class="tip">' + it[1] + '</span></label>';
+      ul.appendChild(li);
+    });
+    div.appendChild(ul);
+    stagesEl.appendChild(div);
+  });
+  var boxes = document.querySelectorAll('#stages input[type=checkbox]');
+  function updateProgress(){
+    var done = 0;
+    STAGES.forEach(function(stage, si){
+      var sdone = 0;
+      stage.items.forEach(function(it, ii){
+        var b = document.getElementById('s' + si + 'i' + ii);
+        if (b && b.checked){
+          sdone++;
+          b.parentElement.querySelector('label').classList.add('done');
+        } else if (b) {
+          b.parentElement.querySelector('label').classList.remove('done');
+        }
+      });
+      document.getElementById('pct-' + si).innerHTML =
+        '<b>' + sdone + ' / ' + stage.items.length + '</b> 完了';
+    });
+    boxes.forEach(function(b){ if (b.checked) done++; });
+    var pct = totalItems ? Math.round(done / totalItems * 100) : 0;
+    document.getElementById('totalDone').textContent = done;
+    document.getElementById('totalPct').textContent = pct;
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('progressMsg').textContent =
+      done === 0 ? 'まずは「出す相手を確定する」から始めましょう。' :
+      done === totalItems ? '準備は完了です！12月20日以降に投函すれば、元日に届きます。' :
+      pct < 50 ? 'いいペースです。12月20日の受付開始までに、印刷まで終えておきましょう。' :
+      'あと少しです！12月27日までの投函を目指しましょう。';
+    try {
+      var s = {};
+      boxes.forEach(function(b){ if (b.checked) s[b.id] = 1; });
+      localStorage.setItem(KEY, JSON.stringify(s));
+    } catch(e) {}
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', updateProgress); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (!confirm('チェックをすべてリセットしますか？')) return;
+    boxes.forEach(function(b){ b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    updateProgress();
+  });
+  updateProgress();
+})();
+</script>
+</body>
+</html>
