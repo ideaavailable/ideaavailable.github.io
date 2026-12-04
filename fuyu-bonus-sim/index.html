@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冬のボーナス 2026 手取りシミュレーター｜額面を入れると手取りと使い道が分かる</title>
+<meta name="description" content="冬のボーナス、額面60万円なら手取りは約49万円。賞与額・前月の給与・扶養人数を入れると、令和8年度の料率で手取りの目安と使い道プランが分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/fuyu-bonus-sim/">
+<meta property="og:title" content="冬のボーナス 2026 手取りシミュレーター｜額面を入れると手取りと使い道が分かる">
+<meta property="og:description" content="冬のボーナス、額面60万円なら手取りは約49万円。賞与額・前月の給与・扶養人数を入れると、令和8年度の料率で手取りの目安と使い道プランが分かります。">
+<meta property="og:url" content="https://ideaavailable.github.io/fuyu-bonus-sim/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+border-radius:10px;font-variant-numeric:tabular-nums}
+.calc.unit{font-size:14px;color:var(--muted);margin-left:6px}
+.calc select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;
+font-weight:400;cursor:pointer;margin:0}
+.radio-row input{accent-color:var(--accent);margin-right:6px}
+.radio-row label:has(input:checked){border-color:var(--accent);background:#eef6f3;font-weight:700}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.row.val.minus{color:#b3261e}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:28px;font-variant-numeric:tabular-nums}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.result.subhead{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:12px 0 2px}
+.bar{margin-top:4px}
+.bar.bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bar.track{height:12px;background:#eeebe5;border-radius:6px;margin-top:4px;position:relative;overflow:hidden}
+.bar.fill{height:100%;background:var(--accent);border-radius:6px;transition:width.3s ease}
+.bar.fill.red{background:#b3261e}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.preset-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:#eef6f3;color:var(--accent-dark)}
+.slider-row{margin:14px 0}
+.slider-row.slider-head{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.slider-row.slider-head.amt{font-variant-numeric:tabular-nums;color:var(--accent-dark)}
+.slider-row input[type=range]{width:100%;accent-color:var(--accent);margin-top:6px}
+.slider-row.hint{font-size:12px;color:var(--muted)}
+.plan-total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:18px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:10px;padding-top:10px}
+.plan-total.val{font-size:24px;font-variant-numeric:tabular-nums}
+.plan-warn{font-size:13px;color:#b3261e;margin-top:6px;display:none}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.radio-row{flex-direction:column}
+.radio-row label{width:100%}
+.calc input[type=number]{width:150px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"冬のボーナス 2026 手取りシミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">WINTER BONUS 2026</div>
+<h1>冬のボーナス 2026 手取りシミュレーター</h1>
+<p class="lead">冬のボーナスは、額面のまま振り込まれるわけではありません。賞与額・前月の給与・扶養人数を入れると、令和8年度の料率で引かれる金額と手取りの目安が分かります。2025年冬の平均ボーナスは約42万円（厚生労働省）。入る前に、使い道まで決めておきましょう。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">冬のボーナス支給の目安日（12月10日・木）まで</div>
+<div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+</div>
+<div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月4日（金）</span><br>民間企業は12月上旬〜中旬に集中</div>
+</div>
+
+<section>
+<h2>手取りのシミュレーター</h2>
+<div class="card calc">
+<label for="bonusInput">冬のボーナスの額面（税引き前）</label>
+<input type="number" id="bonusInput" min="0" max="10000000" value="600000" inputmode="numeric"><span class="unit">円</span>
+<label for="salaryInput">前月（11月）の給与の額面</label>
+<input type="number" id="salaryInput" min="0" max="3000000" value="300000" inputmode="numeric"><span class="unit">円（残業代込みの支給額）</span>
+<label for="dependentsInput">扶養親族等の数</label>
+<select id="dependentsInput">
+<option value="0" selected>0人</option>
+<option value="1">1人</option>
+<option value="2">2人</option>
+<option value="3">3人</option>
+<option value="4">4人以上</option>
+</select>
+<label>年齢区分（介護保険料の有無）</label>
+<div class="radio-row" id="ageRow">
+<label><input type="radio" name="age" value="under40" checked>40歳未満</label>
+<label><input type="radio" name="age" value="40to64">40歳〜64歳（介護保険料あり）</label>
+</div>
+
+<div class="result">
+<div class="subhead">引かれるもの（標準賞与額 <span id="resStd">600,000</span>円で計算）</div>
+<div class="row"><span>健康保険料（4.925％）</span><span class="val minus" id="resHealth">−29,550円</span></div>
+<div class="row"><span>厚生年金保険料（9.15％）</span><span class="val minus" id="resPension">−54,900円</span></div>
+<div class="row"><span>雇用保険料（0.5％）</span><span class="val minus" id="resEmploy">−3,000円</span></div>
+<div class="row"><span>子ども・子育て支援金（0.115％）</span><span class="val minus" id="resChild">−690円</span></div>
+<div class="row" id="careRow" style="display:none"><span>介護保険料（0.81％）</span><span class="val minus" id="resCare">−4,860円</span></div>
+<div class="row"><span>社会保険料の合計</span><span class="val minus" id="resSI">−88,140円</span></div>
+<div class="subhead">所得税（前月の給与と扶養人数で決まる率）</div>
+<div class="row"><span>前月の社会保険料控除後の給与</span><span class="val" id="resPrevSalary">255,930円</span></div>
+<div class="row"><span>賞与に掛ける所得税率</span><span class="val" id="resTaxRate">4.084％</span></div>
+<div class="row"><span>所得税</span><span class="val minus" id="resTax">−20,904円</span></div>
+<div class="total"><span>手取りの目安</span><span class="val" id="resNet">490,956円</span></div>
+<div class="bar" style="margin-top:14px">
+<div class="bar-label"><span>手取り率 <span id="resNetRate">81.8</span>％</span><span>額面のうち約2割が引かれます</span></div>
+<div class="track"><div class="fill" id="netBarFill" style="width:81.8%"></div></div>
+</div>
+<p class="note">計算結果は目安です。健康保険の料率は加入する保険者や都道府県で異なり、会社の端数処理でも変わります。実際の金額は給与明細でご確認ください。所得税は源泉徴収の概算で、年末調整で精算されます。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>額面別の手取り早見表</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">月給30万円・扶養0人・40歳未満・協会けんぽ東京支部の場合。手取り率は賞与の額にかかわらずほぼ同じになります（所得税の率が前月の給与で決まるため）。</p>
+<table class="plan">
+<thead><tr><th>賞与の額面</th><th>手取りの目安</th><th>手取り率</th></tr></thead>
+<tbody>
+<tr><td>30万円</td><td>約24.5万円</td><td>81.8％</td></tr>
+<tr><td>50万円</td><td>約40.9万円</td><td>81.8％</td></tr>
+<tr class="hl"><td>60万円</td><td>約49.1万円</td><td>81.8％</td></tr>
+<tr><td>80万円</td><td>約65.5万円</td><td>81.8％</td></tr>
+<tr><td>100万円</td><td>約81.8万円</td><td>81.8％</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">月給40万円の人は所得税の率が8.168％になり、手取り率は約78％まで下がります。逆に扶養親族等がいる人は率が下がり、手取り率は上がります。40歳〜64歳の人は介護保険料（0.81％）が加わり、賞与60万円なら約4,860円だけ手取りが少なくなります。</p>
+</div>
+</section>
+
+<section>
+<h2>手取りの使い道プラン</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">ボーナスが入ってから使い道を考えると、なんとなく使ってしまいがちです。振り込まれる前に、3つの行き先の割合を決めておきましょう。手取り <span id="planNet" style="font-weight:800">490,956円</span> を分けた金額が表示されます。</p>
+<div class="preset-row" id="presetRow">
+<button type="button" class="preset-btn active" data-s="50" data-u="30" data-g="20">バランス型 5：3：2</button>
+<button type="button" class="preset-btn" data-s="70" data-u="20" data-g="10">貯蓄重視 7：2：1</button>
+<button type="button" class="preset-btn" data-s="40" data-u="40" data-g="20">ご褒美重視 4：4：2</button>
+<button type="button" class="preset-btn" data-s="40" data-u="20" data-g="40">投資重視 4：2：4</button>
+</div>
+<div class="slider-row">
+<div class="slider-head"><span>貯める（生活防衛資金・貯蓄）</span><span class="amt"><span id="savePct">50</span>％・<span id="saveAmt">245,478円</span></span></div>
+<input type="range" id="saveRange" min="0" max="100" value="50">
+<div class="hint">まず確保したいのは生活費3〜6か月分の貯蓄。すでに十分なら、次の行き先へ。</div>
+</div>
+<div class="slider-row">
+<div class="slider-head"><span>使う（ご褒美・年末年始の出費）</span><span class="amt"><span id="usePct">30</span>％・<span id="useAmt">147,287円</span></span></div>
+<input type="range" id="useRange" min="0" max="100" value="30">
+<div class="hint">頑張ったご褒美と、年末年始の帰省・お年玉・交際費。使い切る分だけ先に決めます。</div>
+</div>
+<div class="slider-row">
+<div class="slider-head"><span>増やす（NISA・ふるさと納税・繰上返済）</span><span class="amt"><span id="growPct">20</span>％・<span id="growAmt">98,191円</span></span></div>
+<input type="range" id="growRange" min="0" max="100" value="20">
+<div class="hint">NISAの年内枠、ふるさと納税（12月31日まで）、住宅ローンの繰上返済など。</div>
+</div>
+<div class="plan-total"><span>3つの合計</span><span class="val" id="planTotalPct">100％</span></div>
+<p class="plan-warn" id="planWarn">合計が100％になるように調整してください。余った分・足りない分は「貯める」に入れるのがおすすめです。</p>
+</div>
+</section>
+
+<section>
+<h2>ボーナスから引かれるのは2つだけ</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>社会保険料（賞与額の約15％）。</strong>健康保険料・厚生年金保険料・雇用保険料に、40歳〜64歳は介護保険料、2026年4月分からは子ども・子育て支援金（0.115％）が加わります。40歳未満の本人負担は賞与額の14.69％、40歳〜64歳は15.50％です（協会けんぽ東京支部・一般の事業の場合）。</li>
+<li><strong>所得税（前月の給与と扶養人数で決まる率）。</strong>賞与の額ではなく「前月に受け取った給与」で率が決まるのがポイントです。同じ賞与額でも、月給が高い人ほど率が上がり、扶養が多い人ほど率が下がります。賞与から引かれる所得税は概算で、年間の所得税は年末調整で確定し、差額は12月の給与で精算されます。</li>
+<li><strong>住民税はボーナスからは引かれません。</strong>住民税は前年の所得をもとに、6月から翌年5月までの月給から天引きされる仕組みです。賞与の所得も含めた年間の所得に対して、翌年の住民税が決まります。</li>
+</ol>
+<div class="warn"><strong>上限に注意：</strong>健康保険は年度（4月1日〜翌年3月31日）の累計で573万円、厚生年金保険は1か月あたり150万円が標準賞与額の上限で、超えた部分には保険料がかかりません。賞与が大きい人は、この計算より手取りが少し多くなります。</div>
+</div>
+</section>
+
+<section>
+<h2>入る前に決めたい4つの行き先</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>生活防衛資金・貯蓄を補充する。</strong>急な出費や収入の減少に備える、生活費3〜6か月分の貯蓄です。ボーナスはこの貯蓄を一気に増やすチャンスです。</li>
+<li><strong>NISAの年内枠を使い切る。</strong>つみたて投資枠は年間120万円、成長投資枠は年間240万円。2026年の枠を使い切れていない人は、ボーナスからの追加もひとつの方法です。ただし生活資金を削ってまで投資するのは本末転倒です。</li>
+<li><strong>ふるさと納税は12月31日までに。</strong>2026年分の寄附として認められるのは12月31日までの寄附です。ボーナスが入ってから、年間の寄附の上限額を確認して寄附するのもよいでしょう。ワンストップ特例制度を使う人は、申請書を2027年1月10日（日）必着で自治体へ送る必要があります。</li>
+<li><strong>住宅ローンの繰上返済を検討する。</strong>繰上返済をすると、その分の利息が軽減されます。ただし手元の資金をすべて回すと急な出費に対応できなくなるので、生活防衛資金を残したうえで余裕のある分だけ回すのが基本です。</li>
+</ol>
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%25B5%25E3%2582%258B%25E3%2581%2595%25E3%2581%25A8%25E7%25B4%258D%25E7%25A8%258E%2F" target="_blank" rel="nofollow noopener">
+楽天市場でふるさと納税を探す
+<small>12月31日までの寄附が2026年分。返礼品と寄附の上限額を確認できます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+<p style="font-size:14px;margin-top:14px">ふるさと納税の上限額を先に知りたい方は、こちらもどうぞ：<a href="https://ideaavailable.github.io/furusato-sim/" style="color:var(--accent);font-weight:700">ふるさと納税 上限シミュレーター</a></p>
+</div>
+</section>
+
+<section>
+<h2>ボーナスのお金の基本を1冊で</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">「貯める・増やす・使う・守る」の5つの力を、図解で分かりやすく解説したベストセラー。ボーナスの使い道を決める前に、お金の基礎を押さえておきたい方に。買う前に商品ページで最新の価格を確認してください。</p>
+<div class="book">
+<div class="info">
+<div class="title">本当の自由を手に入れる お金の大学</div>
+<div class="meta">両＠リベ大学長 ／ 朝日新聞出版 ／ 2024年11月20日発売 ／ 定価1,650円（税込）／ 2025年上半期ベストセラー・ビジネス部門1位（日販調べ）。貯める・増やす・稼ぐ・使う・守るを1冊で。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/4023323780?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">冬のボーナスはいつ支給されますか？</div>
+<div class="a">会社ごとに就業規則で決まりますが、民間企業では12月上旬から中旬に支給する会社が多く、12月10日前後に集中する傾向があります。国家公務員の期末手当は12月10日（木）に支給されます。賞与の支給は法律で義務付けられているものではなく、会社の業績や就業規則によって決まります。</div>
+</div>
+<div class="faq">
+<div class="q">手取りは額面の何割くらいですか？</div>
+<div class="a">月給30万円・扶養0人・40歳未満の場合、額面の約81.8％が手取りになります。額面60万円なら約49.1万円、100万円なら約81.8万円です。月給が高い人ほど所得税の率が上がるため手取り率は下がり、扶養が多い人ほど上がります。</div>
+</div>
+<div class="faq">
+<div class="q">同僚と同じ賞与額なのに手取りが違うのはなぜ？</div>
+<div class="a">主な理由は5つです。前月の給与が違う（11月に残業が多かった人は所得税の率が上がる）、扶養親族等の数が違う、加入している健康保険が違う、40歳以上は介護保険料が加わる、扶養控除等申告書を出していない人は「乙欄」の高い率が使われる、です。</div>
+</div>
+<div class="faq">
+<div class="q">ボーナスの所得税は年末調整で戻ってきますか？</div>
+<div class="a">賞与から引かれる所得税はあくまで概算です。年間の所得税は年末調整で確定し、引きすぎた分は12月の給与で還付され、足りない分は追加で徴収されます。令和8年分は基礎控除の引き上げなどがあり、還付金が例年より多くなる人もいます。</div>
+</div>
+<div class="faq">
+<div class="q">40歳になると手取りはどう変わりますか？</div>
+<div class="a">40歳から64歳の人は介護保険料（本人負担0.81％）が加わるため、社会保険料は賞与額の14.69％から15.50％になります。賞与60万円なら、約4,860円だけ手取りが少なくなります。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>計算結果は目安です。料率は協会けんぽ東京支部・一般の事業の令和8年度料率による試算で、健康保険組合や都道府県、会社の端数処理によって変わります。実際の金額は給与明細でご確認ください。</li>
+<li>所得税の率は国税庁「賞与に対する源泉徴収税額の算出率の表（令和8年分）」に基づきます。扶養親族等の数が4人以上の場合や、前月の給与が表の範囲を超える場合は、実際の率と異なることがあります。</li>
+<li>賞与の支給日・支給額は会社ごとに異なります。賞与がない会社や年1回の会社もあります。支給条件は就業規則・賃金規程でご確認ください。</li>
+<li>ふるさと納税の寄附上限額は、年収や家族構成で変わります。寄附する前に <a href="https://ideaavailable.github.io/furusato-sim/" style="color:var(--accent)">ふるさと納税 上限シミュレーター</a> で上限額の目安を確認してください。税金の取り扱いは制度変更されることがあるため、最新の情報は国税庁・総務省の発表をご確認ください。</li>
+<li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格をご確認ください。</li>
+<li>このサイトの情報は一般的な目安であり、投資や税務の助言ではありません。NISAや住宅ローンの判断は、ご自身の状況に合わせてご検討ください。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの情報は一般的なボーナスの手取りの目安であり、実際の支給額を保証するものではありません。料率・制度は国税庁・協会けんぽ・厚生労働省・日本年金機構の令和8年度の発表に基づきます。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/oosouji-check/">年末大掃除チェックリスト 2026</a> ／ <a href="https://ideaavailable.github.io/nengajo-2027/">年賀状 2027 準備シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to 2026-12-10 23:59 ---
+var T = new Date(2026, 11, 10, 23, 59, 59);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+var h = Math.floor(diff%86400000/3600000);
+var m = Math.floor(diff%3600000/60000);
+var s = Math.floor(diff%60000/1000);
+document.getElementById('cd-days').textContent = d;
+document.getElementById('cd-time').textContent =
+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// --- Today label ---
+var now = new Date();
+var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+document.getElementById('todayLabel').textContent =
+(now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+// --- Bonus net-pay calculator ---
+// NTA 賞与に対する源泉徴収税額の算出率の表（令和8年分・甲欄・扶養0人）
+// [upper bound of 前月の社会保険料控除後の給与, rate %]
+var TAX_TABLE = [
+[82000, 0], [94000, 2.042], [260000, 4.084], [309000, 6.126],
+[342000, 8.168], [372000, 10.210], [405000, 12.252], [443000, 14.294],
+[500000, 16.336], [570000, 18.378], [650000, 20.420], [750000, 22.462],
+[850000, 24.504], [970000, 26.546], [1100000, 28.588], [1240000, 30.630],
+[1400000, 32.672], [1590000, 34.714], [1830000, 36.756], [2100000, 38.798],
+[2420000, 40.840], [2790000, 42.882], [3210000, 44.924], [Infinity, 46.966]
+];
+
+function siComponents(amount, is40to64, pensionCap){
+var pensionBase = Math.min(amount, pensionCap);
+var health = Math.round(amount * 0.04925);
+var child = Math.round(amount * 0.00115);
+var pension = Math.round(pensionBase * 0.0915);
+var employ = Math.round(amount * 0.005);
+var care = is40to64? Math.round(amount * 0.0081): 0;
+return {health: health, child: child, pension: pension, employ: employ, care: care,
+total: health + child + pension + employ + care};
+}
+
+function fmt(n){ return n.toLocaleString('ja-JP') + '円';}
+function fmtMinus(n){ return '−' + n.toLocaleString('ja-JP') + '円';}
+
+var bonusInput = document.getElementById('bonusInput');
+var salaryInput = document.getElementById('salaryInput');
+var dependentsInput = document.getElementById('dependentsInput');
+
+var netPay = 490956;
+
+function calc(){
+var bonus = Math.max(0, Math.min(10000000, parseInt(bonusInput.value, 10) || 0));
+var salary = Math.max(0, Math.min(3000000, parseInt(salaryInput.value, 10) || 0));
+var dep = parseInt(dependentsInput.value, 10) || 0;
+var is40 = false;
+document.querySelectorAll('input[name=age]').forEach(function(r){ if (r.checked) is40 = (r.value === '40to64');});
+
+var stdBonus = Math.floor(bonus / 1000) * 1000;
+var si = siComponents(stdBonus, is40, 1500000);
+
+// 前月の社会保険料控除後の給与
+var monthlySI = siComponents(salary, is40, 650000);
+var prevSalary = Math.max(0, salary - monthlySI.total);
+
+// 所得税率：扶養1人ごとに1段階（2.042％）下がる
+var idx = 0;
+for (var i = 0; i < TAX_TABLE.length; i++){
+if (prevSalary < TAX_TABLE[i][0]){ idx = i; break;}
+idx = i;
+}
+var rateIdx = Math.max(0, idx - dep);
+var rate = TAX_TABLE[rateIdx][1];
+
+var tax = Math.round((stdBonus - si.total) * rate / 100);
+netPay = Math.max(0, bonus - si.total - tax);
+var netRate = bonus > 0? (netPay / bonus * 100): 0;
+
+document.getElementById('resStd').textContent = stdBonus.toLocaleString('ja-JP');
+document.getElementById('resHealth').textContent = fmtMinus(si.health);
+document.getElementById('resPension').textContent = fmtMinus(si.pension);
+document.getElementById('resEmploy').textContent = fmtMinus(si.employ);
+document.getElementById('resChild').textContent = fmtMinus(si.child);
+document.getElementById('careRow').style.display = is40? 'flex': 'none';
+document.getElementById('resCare').textContent = fmtMinus(si.care);
+document.getElementById('resSI').textContent = fmtMinus(si.total);
+document.getElementById('resPrevSalary').textContent = fmt(prevSalary);
+document.getElementById('resTaxRate').textContent = rate.toFixed(3) + '％';
+document.getElementById('resTax').textContent = fmtMinus(tax);
+document.getElementById('resNet').textContent = fmt(netPay);
+document.getElementById('resNetRate').textContent = netRate.toFixed(1);
+document.getElementById('netBarFill').style.width = Math.min(100, netRate) + '%';
+document.getElementById('planNet').textContent = fmt(netPay);
+updatePlan();
+}
+
+// --- Usage plan sliders ---
+var saveRange = document.getElementById('saveRange');
+var useRange = document.getElementById('useRange');
+var growRange = document.getElementById('growRange');
+
+function updatePlan(){
+var s = parseInt(saveRange.value, 10) || 0;
+var u = parseInt(useRange.value, 10) || 0;
+var g = parseInt(growRange.value, 10) || 0;
+document.getElementById('savePct').textContent = s;
+document.getElementById('usePct').textContent = u;
+document.getElementById('growPct').textContent = g;
+document.getElementById('saveAmt').textContent = fmt(Math.round(netPay * s / 100));
+document.getElementById('useAmt').textContent = fmt(Math.round(netPay * u / 100));
+document.getElementById('growAmt').textContent = fmt(Math.round(netPay * g / 100));
+var total = s + u + g;
+document.getElementById('planTotalPct').textContent = total + '％';
+document.getElementById('planWarn').style.display = (total === 100)? 'none': 'block';
+}
+
+[saveRange, useRange, growRange].forEach(function(r){
+r.addEventListener('input', function(){
+document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active');});
+updatePlan();
+});
+});
+
+document.querySelectorAll('.preset-btn').forEach(function(btn){
+btn.addEventListener('click', function(){
+document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active');});
+btn.classList.add('active');
+saveRange.value = btn.getAttribute('data-s');
+useRange.value = btn.getAttribute('data-u');
+growRange.value = btn.getAttribute('data-g');
+updatePlan();
+});
+});
+
+bonusInput.addEventListener('input', calc);
+salaryInput.addEventListener('input', calc);
+dependentsInput.addEventListener('change', calc);
+document.querySelectorAll('input[name=age]').forEach(function(r){
+r.addEventListener('change', calc);
+});
+calc();
+})();
+</script>
+</body>
+</html>
