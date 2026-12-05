@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クリスマスプレゼント予算シミュレーター 2026｜相手別の相場と合計予算が分かる</title>
+<meta name="description" content="クリスマスプレゼント、いくらが相場？彼女・彼氏・子ども・両親・友達、相手別の相場（2026年調査）と人数から合計予算を計算。3,000円・5,000円・1万円の予算帯別おすすめギフトと、注文の締切の目安も分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/xmas-gift-sim/">
+<meta property="og:title" content="クリスマスプレゼント予算シミュレーター 2026｜相手別の相場と合計予算が分かる">
+<meta property="og:description" content="クリスマスプレゼント、いくらが相場？彼女・彼氏・子ども・両親・友達、相手別の相場（2026年調査）と人数から合計予算を計算。予算帯別のおすすめギフトと注文締切の目安も。">
+<meta property="og:url" content="https://ideaavailable.github.io/xmas-gift-sim/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+border-radius:10px;font-variant-numeric:tabular-nums}
+.calc.unit{font-size:14px;color:var(--muted);margin-left:6px}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;
+font-weight:400;cursor:pointer;margin:0}
+.radio-row input{accent-color:var(--accent);margin-right:6px}
+.radio-row label:has(input:checked){border-color:var(--accent);background:#eef6f3;font-weight:700}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:28px;font-variant-numeric:tabular-nums}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.result.subhead{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:12px 0 2px}
+.bar{margin-top:4px}
+.bar.bar-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bar.track{height:12px;background:#eeebe5;border-radius:6px;margin-top:4px;position:relative;overflow:hidden}
+.bar.fill{height:100%;background:var(--accent);border-radius:6px;transition:width.3s ease}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.band-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.band-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.band-btn:hover,.band-btn.active{border-color:var(--accent);background:#eef6f3;color:var(--accent-dark)}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+.gift-ideas{font-size:14px;color:#374151}
+.gift-ideas li{margin-bottom:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.radio-row{flex-direction:column}
+.radio-row label{width:100%}
+.calc input[type=number]{width:150px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"クリスマスプレゼント予算シミュレーター 2026","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">CHRISTMAS GIFT 2026</div>
+<h1>クリスマスプレゼント予算シミュレーター 2026</h1>
+<p class="lead">「いくらが相場？」「高すぎない？」「安すぎない？」——クリスマスプレゼントでいちばん悩むのは金額です。相手と人数を入れるだけで、2026年の調査にもとづく相場の目安と合計予算が分かります。予算帯別に「その金額で買えるもの」も紹介します。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">クリスマス（12月25日・金）まで</div>
+<div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+</div>
+<div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月5日（土）</span><br>名入れ・オーダーメイドは12月上旬までに注文を</div>
+</div>
+
+<section>
+<h2>相手別の相場早見表 2026</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">相手との関係で相場が決まります。恋人や夫婦は高めに、友達や職場の人にはお返しに困らない金額にそろえるのがマナーです。</p>
+<table class="plan">
+<thead><tr><th>贈る相手</th><th>相場の目安</th><th>よく選ばれるもの</th></tr></thead>
+<tbody>
+<tr><td>彼女・彼氏</td><td>1万〜3万円</td><td>アクセサリー、コスメ、革小物</td></tr>
+<tr><td>妻・夫</td><td>5,000円〜3万円</td><td>温熱ケア、ペアの品、記念品</td></tr>
+<tr class="hl"><td>子ども</td><td>5,000円〜1万円</td><td>おもちゃ、知育玩具、キッズカメラ</td></tr>
+<tr><td>孫</td><td>3,000円〜1万円</td><td>知育玩具、名入れのおもちゃ</td></tr>
+<tr><td>両親・家族</td><td>3,000円〜1万円</td><td>カタログギフト、スイーツ</td></tr>
+<tr><td>友達・同僚</td><td>3,000円〜5,000円</td><td>スイーツ、入浴剤、ハンドクリーム</td></tr>
+<tr><td>自分へのご褒美</td><td>5,000円〜1万円</td><td>コスメ、あったか小物、家電</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">子どもへのプレゼントの平均は <strong>9,125円</strong>（バンダイ「クリスマスに関する調査」2026年、3〜12歳の子どもを持つ親600人調べ。2025年の8,378円から747円上昇）。最も多い価格帯は5,000円〜1万円で、7割以上の家庭が昨年と同額の予算にしています。つまり「みんなと同じくらい」で十分で、金額より「子どもがどれだけ欲しがっているか」が選ぶ基準になっています。</p>
+</div>
+</section>
+
+<section>
+<h2>合計予算シミュレーター</h2>
+<div class="card calc">
+<label>贈る相手</label>
+<div class="radio-row" id="recipientRow">
+<label><input type="radio" name="recipient" value="lover" checked>彼女・彼氏</label>
+<label><input type="radio" name="recipient" value="spouse">妻・夫</label>
+<label><input type="radio" name="recipient" value="child">子ども</label>
+<label><input type="radio" name="recipient" value="grandchild">孫</label>
+<label><input type="radio" name="recipient" value="parent">両親・家族</label>
+<label><input type="radio" name="recipient" value="friend">友達・同僚</label>
+<label><input type="radio" name="recipient" value="self">自分へのご褒美</label>
+</div>
+<label for="countInput">人数</label>
+<input type="number" id="countInput" min="1" max="50" value="1" inputmode="numeric"><span class="unit">人</span>
+
+<div class="result">
+<div class="row"><span>1人あたりの相場</span><span class="val" id="resRange">1万円 〜 3万円</span></div>
+<div class="row"><span>相場の真ん中（1人あたり）</span><span class="val" id="resMid">2万円</span></div>
+<div class="total"><span>合計予算の目安</span><span class="val" id="resTotal">1万円 〜 3万円</span></div>
+<p class="note" id="resTip">付き合い始めなら5,000円〜1万円の品でも十分。高すぎると相手が気を遣います。予算の上限よりも「相手の好みに合っているか」が大切です。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>予算から選ぶ：この金額で買えるもの</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">1人あたりの予算を入れると、その金額帯で無理なく選べるギフトのジャンルと、具体的な商品が表示されます。「予算内でいちばん良いもの」を選ぶのが、喜ばれるコツです。</p>
+<label for="budgetInput" style="display:block;font-size:14px;font-weight:700;margin:14px 0 6px">1人あたりの予算</label>
+<input type="number" id="budgetInput" min="500" max="100000" step="500" value="5000" inputmode="numeric" style="width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums"><span style="font-size:14px;color:var(--muted);margin-left:6px">円</span>
+<div class="band-row" id="bandRow" style="margin-top:14px">
+<button type="button" class="band-btn" data-budget="3000">3,000円</button>
+<button type="button" class="band-btn active" data-budget="5000">5,000円</button>
+<button type="button" class="band-btn" data-budget="10000">1万円</button>
+<button type="button" class="band-btn" data-budget="20000">2万円</button>
+<button type="button" class="band-btn" data-budget="30000">3万円</button>
+</div>
+<div class="result">
+<div class="subhead" id="bandTitle">5,000円帯のおすすめ</div>
+<ul class="gift-ideas" id="bandIdeas" style="padding-left:1.2em"></ul>
+<p class="note" id="bandNote"></p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>予算帯別：人気のギフトをAmazon・楽天で探す</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">3,000円・5,000円・1万円の3つの予算帯で、定番のギフトをピックアップしました。価格・在庫は変動します。購入前に商品ページで最新の価格を確認してください。</p>
+
+<div class="book">
+<div class="info">
+<div class="title">ロクシタン ミントヴァーベナ ソルベハンドクリーム 30mL</div>
+<div class="meta">1,309円（税込）／ 3,000円帯の定番。香り付きハンドクリームは「予算内でいちばん良いもの」の代表例で、友達・同僚へのプチギフトにも。Amazon.co.jpが販売・発送。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0DK7MB99T?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+
+<div class="book">
+<div class="info">
+<div class="title">スターバックス オリガミ パーソナルドリップコーヒー 3種アソートBOX（12杯分）</div>
+<div class="meta">1,841円（税込）／ 3,000円帯。ハウスブレンド・ライトノートブレンド・カフェベロナの3種入り。コーヒー好きへの気軽なギフトや、職場のプレゼント交換に。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0GCM89KYK?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+
+<div class="book">
+<div class="info">
+<div class="title">ロクシタン ローズ＆ラヴァンドブランシュ ハンドクリームギフト 2026（ポーチ・ペーパーバッグ付き）</div>
+<div class="meta">4,620円（税込）／ 5,000円帯。人気の香りのハンドクリーム2本にオリジナルポーチが付いたギフトセット。彼女・妻・母へのプレゼントに。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0GNRB7SKQ?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%25E3%2583%2597%25E3%2583%25AC%25E3%2582%25BC%25E3%2583%25B3%25E3%2583%2588%2F" target="_blank" rel="nofollow noopener">
+楽天市場でクリスマスプレゼントを探す
+<small>相手・予算・カテゴリーから選べる特集ページ。レビュー件数順に並べ替えもできます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+<a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%25E3%2583%2597%25E3%2583%25AC%25E3%2582%25BC%25E3%2583%25B3%25E3%2583%2588%2520%25E5%25AD%2590%25E4%25BE%259B%2F" target="_blank" rel="nofollow noopener">
+楽天市場で子ども向けクリスマスプレゼントを探す
+<small>おもちゃ・知育玩具・キッズカメラなど、年齢別に探せます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>注文の締切・渡すタイミングの目安</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>名入れ・オーダーメイドの品は12月上旬までに注文する。</strong>作るのに日数がかかる品は、注文から届くまで1〜2週間かかることがあります。12月中旬を過ぎると間に合わない場合があります。</li>
+<li><strong>楽天市場は店舗ごとに締切が違う。</strong>「クリスマスまでにお届け」の表示がある店舗でも、注文の締切は店舗によって異なります。目安として12月20日頃までに注文し、商品ページの配送予定を必ず確認してください。</li>
+<li><strong>Amazonのお急ぎ便は地域・商品によって異なる。</strong>プライム対象商品なら12月23日頃までの注文でクリスマスに間に合う場合が多いですが、地域や在庫で変わります。商品ページの「お届け予定日」を注文前に確認してください。</li>
+<li><strong>渡すタイミング：</strong>2026年のクリスマスイブは12月24日（木）、クリスマスは12月25日（金）で、どちらも平日です。恋人へは仕事帰りの24日の夜、家族へは25日の夜にゆっくり渡すのがおすすめです。子どもへのサンタクロースからのプレゼントは、24日の夜に枕元やツリーの下へ置き、25日の朝に見つける形が一般的です。</li>
+</ol>
+<div class="warn"><strong>配送はあくまで目安です：</strong>年末は配送が混み合い、予定より遅れることがあります。確実に間に合わせたい品は、1週間以上の余裕を持って注文してください。</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">クリスマスプレゼントの相場はいくらですか？</div>
+<div class="a">恋人なら1万〜3万円、夫婦なら5,000円〜3万円、子どもなら5,000円〜1万円、友達なら3,000円〜5,000円が目安です。子どもへの平均は9,125円（バンダイ「クリスマスに関する調査」2026年）です。</div>
+</div>
+<div class="faq">
+<div class="q">高ければ高いほど喜ばれますか？</div>
+<div class="a">必ずしもそうではありません。SNSでも「予算を超えた高価なものより、予算内でいちばん良いものを」という声が多く見られます。安い財布より上質なハンドクリームやバスソルトのほうが喜ばれることもあります。相手の好みに合っているかどうかが大切です。</div>
+</div>
+<div class="faq">
+<div class="q">夫婦で子どものプレゼントの金額が合いません。どう決めればいいですか？</div>
+<div class="a">SNSでは「3,000円でいい」と「1万円の電車のおもちゃを」と意見が分かれる家庭の投稿も見られます。サンタからは1つ、親からは1つと分ける家庭、祖父母からの分も含めると合計が膨らむ家庭など、家庭ごとの決まりはさまざまです。夫婦で「サンタは1つまで」「合計でいくらまで」と先に決めておくのがおすすめです。</div>
+</div>
+<div class="faq">
+<div class="q">プレゼント交換の予算はどう決めればいいですか？</div>
+<div class="a">職場や友達同士のプレゼント交換では、3,000円か5,000円で上限を決めるのが一般的です。金額をそろえておくと、もらう側も気を遣わずに済みます。ハンドクリーム、ドリップコーヒー、入浴剤など「消耗品で好みが分かれにくいもの」が無難です。</div>
+</div>
+<div class="faq">
+<div class="q">口紅や香水をプレゼントしても大丈夫ですか？</div>
+<div class="a">色や香りの好みが分かれるものは、相手の好みが分からないと外しやすい品です。SNSでも「口紅は色が人によって違うので、好みが分からなければ避けたほうがいい」という声があります。迷ったら、相手が自分で色や香りを選べるギフトカードや、定番のハンドクリームが無難です。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>このサイトの相場は、バンダイ「クリスマスに関する調査」（2026年）、三越伊勢丹 MOODMARK「クリスマスプレゼントの相場」、MEMOCOのアンケートなどをもとにした目安です。地域や家庭、付き合いの長さで変わります。金額の正解は家庭ごとに違います。</li>
+<li>商品の価格・在庫・配送予定は変動します。購入前に商品ページで最新の価格とお届け予定日をご確認ください。</li>
+<li>子どもへのプレゼントの平均額（9,125円）は、バンダイが2026年10月16日〜19日に3〜12歳の子どもを持つ親600人を対象に行ったインターネット調査によるものです。</li>
+<li>このサイトの情報は一般的な目安であり、購入の助言ではありません。ご自身の家計や相手との関係に合わせてご判断ください。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの相場は調査結果をもとにした目安であり、適切な金額を保証するものではありません。出典：バンダイ「クリスマスに関する調査」（2026年）、三越伊勢丹 MOODMARK「クリスマスプレゼントの相場」、MEMOCO「2026年クリスマスプレゼント」アンケート。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/fuyu-bonus-sim/">冬のボーナス 2026 手取りシミュレーター</a> ／ <a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/oosouji-check/">年末大掃除チェックリスト 2026</a> ／ <a href="https://ideaavailable.github.io/nengajo-2027/">年賀状 2027 準備シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to 2026-12-25 23:59 ---
+var T = new Date(2026, 11, 25, 23, 59, 59);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+var h = Math.floor(diff%86400000/3600000);
+var m = Math.floor(diff%3600000/60000);
+var s = Math.floor(diff%60000/1000);
+document.getElementById('cd-days').textContent = d;
+document.getElementById('cd-time').textContent =
+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// --- Today label ---
+var now = new Date();
+var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+document.getElementById('todayLabel').textContent =
+(now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+// --- Recipient data: min/max per person (JPY) ---
+var RECIPIENTS = {
+lover:      {label:'彼女・彼氏', min:10000, max:30000, tip:'付き合い始めなら5,000円〜1万円の品でも十分。高すぎると相手が気を遣います。予算の上限よりも「相手の好みに合っているか」が大切です。'},
+spouse:     {label:'妻・夫', min:5000, max:30000, tip:'夫婦なら「自分では買わない上質なもの」が喜ばれます。温熱ケアやペアの品など、形に残る記念品もおすすめです。'},
+child:      {label:'子ども', min:5000, max:10000, tip:'平均は9,125円（バンダイ調査2026）。最も多い価格帯は5,000円〜1万円。選ぶ基準は金額より「子どもがどれだけ欲しがっているか」です。'},
+grandchild: {label:'孫', min:3000, max:10000, tip:'小さいうちは5,000円以内、小学生になると5,000円〜1万円ほどが多くなります。名入れのおもちゃは記念にもなります。'},
+parent:     {label:'両親・家族', min:3000, max:10000, tip:'カタログギフトやスイーツなど、家族で楽しめるものがおすすめです。両親2人分なら、1人あたりではなく「2人で1つ」の予算で考えるのも手です。'},
+friend:     {label:'友達・同僚', min:3000, max:5000, tip:'お返しに困らない金額にそろえるのがマナー。スイーツ、入浴剤、ハンドクリームなど「消耗品で好みが分かれにくいもの」が無難です。'},
+self:       {label:'自分へのご褒美', min:5000, max:10000, tip:'1年頑張った自分へのご褒美。普段は買わない少し贅沢なコスメや、あったか小物がおすすめです。'}
+};
+
+function fmt(n){ return n.toLocaleString('ja-JP') + '円';}
+
+var countInput = document.getElementById('countInput');
+
+function calcTotal(){
+var key = 'lover';
+document.querySelectorAll('input[name=recipient]').forEach(function(r){ if (r.checked) key = r.value; });
+var r = RECIPIENTS[key];
+var n = Math.max(1, Math.min(50, parseInt(countInput.value, 10) || 1));
+var mid = Math.round((r.min + r.max) / 2);
+document.getElementById('resRange').textContent = fmt(r.min) + ' 〜 ' + fmt(r.max);
+document.getElementById('resMid').textContent = fmt(mid);
+document.getElementById('resTotal').textContent = fmt(r.min * n) + ' 〜 ' + fmt(r.max * n);
+document.getElementById('resTip').textContent = r.tip;
+}
+
+document.querySelectorAll('input[name=recipient]').forEach(function(r){
+r.addEventListener('change', calcTotal);
+});
+countInput.addEventListener('input', calcTotal);
+calcTotal();
+
+// --- Budget bands ---
+var BANDS = [
+{max:2999, title:'3,000円未満のおすすめ', ideas:[
+'ハンドクリーム（ロクシタンなど1,000円台の定番）',
+'ドリップコーヒー・紅茶のギフトセット',
+'バスソルト・入浴剤の詰め合わせ',
+'スイーツ（クッキー・チョコレートの小箱）',
+'リップクリーム・ハンドケアのミニセット'
+], note:'友達・同僚へのプチギフトやプレゼント交換にぴったりの価格帯。「予算内でいちばん良いもの」を選ぶと喜ばれます。'},
+{max:4999, title:'3,000円〜5,000円のおすすめ', ideas:[
+'ハンドクリームのギフトセット（ポーチ付き）',
+'コスメのミニコフレ・ホリデー限定セット',
+'マフラー・手袋などの冬小物',
+'スイーツの詰め合わせ（少し大きめの箱）',
+'アロマキャンドル・ルームフレグランス'
+], note:'友達への少し特別なプレゼントや、恋人への「付き合い始め」の予算帯。名入れができる品は、この価格帯から選べるものもあります。'},
+{max:9999, title:'5,000円〜1万円のおすすめ', ideas:[
+'おもちゃ・知育玩具（子どもへの平均予算帯）',
+'キッズカメラ・文房具セット（小学生）',
+'ヘアケア・スキンケアのギフトセット',
+'革小物（キーケース・カードケース）',
+'スイーツとドリンクの詰め合わせギフト'
+], note:'子どもへのプレゼントの平均（9,125円）が入る価格帯。恋人への学生時代の予算や、両親・家族へのプレゼントにも。'},
+{max:29999, title:'1万円〜3万円のおすすめ', ideas:[
+'財布・名刺入れなどの革小物',
+'アクセサリー（ネックレス・リング）',
+'リラックス家電（マッサージ器・アイマスク型家電）',
+'コスメのホリデーコフレ（デパコス）',
+'ワイヤレスイヤホンなどのガジェット'
+], note:'恋人（社会人）や夫婦への相場の中心帯。付き合いの長さや記念日と重なる場合は、この帯の上限寄りで考える人もいます。'},
+{max:Infinity, title:'3万円以上のおすすめ', ideas:[
+'高級ブランドの財布・バッグ',
+'ジュエリー・時計',
+'高級家電（美容家電・オーディオ）',
+'ペアの記念品・体験ギフト（旅行・ディナー）'
+], note:'相場の上限を超える価格帯。プロポーズや節目の記念日など、特別なタイミング向けです。相手が気を遣わない関係かどうか、先に考えておきましょう。'}
+];
+
+var budgetInput = document.getElementById('budgetInput');
+
+function showBand(budget){
+var band = BANDS[0];
+for (var i = 0; i < BANDS.length; i++){ if (budget <= BANDS[i].max){ band = BANDS[i]; break; } }
+document.getElementById('bandTitle').textContent = band.title;
+var ul = document.getElementById('bandIdeas');
+ul.innerHTML = '';
+band.ideas.forEach(function(t){
+var li = document.createElement('li');
+li.textContent = t;
+ul.appendChild(li);
+});
+document.getElementById('bandNote').textContent = band.note;
+document.querySelectorAll('.band-btn').forEach(function(b){
+b.classList.toggle('active', parseInt(b.getAttribute('data-budget'), 10) === budget);
+});
+}
+
+document.querySelectorAll('.band-btn').forEach(function(btn){
+btn.addEventListener('click', function(){
+var b = parseInt(btn.getAttribute('data-budget'), 10);
+budgetInput.value = b;
+showBand(b);
+});
+});
+budgetInput.addEventListener('input', function(){
+var b = Math.max(500, Math.min(100000, parseInt(budgetInput.value, 10) || 5000));
+showBand(b);
+});
+showBand(5000);
+})();
+</script>
+</body>
+</html>
