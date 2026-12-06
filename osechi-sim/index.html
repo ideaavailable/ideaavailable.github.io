@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おせち予約シミュレーター 2027｜人数別の予算と締切カレンダーが分かる</title>
+<meta name="description" content="おせち2027の予約は12月7日・10日に締切が集中します。食べる人数から予算の目安（1人あたり・1品あたり）とおすすめのお重を計算。早割・申込締切カレンダー、冷凍と冷蔵の選び方、解凍の逆算も分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/osechi-sim/">
+<meta property="og:title" content="おせち予約シミュレーター 2027｜人数別の予算と締切カレンダーが分かる">
+<meta property="og:description" content="おせち2027の予約締切は12月7日・10日に集中。人数から予算の目安とおすすめのお重を計算できます。締切カレンダーと冷凍・冷蔵の選び方付き。">
+<meta property="og:url" content="https://ideaavailable.github.io/osechi-sim/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+table.plan tr.soon td:first-child{color:#b45309;font-weight:700}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;
+font-weight:400;cursor:pointer;margin:0}
+.radio-row input{accent-color:var(--accent);margin-right:6px}
+.radio-row label:has(input:checked){border-color:var(--accent);background:#eef6f3;font-weight:700}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:28px;font-variant-numeric:tabular-nums}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.result.subhead{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:12px 0 2px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.radio-row{flex-direction:column}
+.radio-row label{width:100%}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"おせち予約シミュレーター 2027","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">OSECHI 2027</div>
+<h1>おせち予約シミュレーター 2027</h1>
+<p class="lead">「おせち、まだ間に合う？」「何人前を頼めばいい？」「いくらくらいが相場？」——おせちの予約は12月7日・10日に締切が集中します。食べる人数を入れるだけで、2027年向けおせちの予算の目安とおすすめのお重、早割・申込の締切カレンダーが分かります。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">次の締切（12月7日・月）まで</div>
+<div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+</div>
+<div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月6日（日）</span><br>ニッセン早期特典1,000Pと<br>三越伊勢丹オンライン配送分が締切</div>
+</div>
+
+<section>
+<h2>予約の締切カレンダー 2026</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">早割や早期特典は12月7日〜10日に集中しています。申込自体は12月中旬〜下旬まで受け付ける店が多いですが、人気商品は早めに売り切れます（板前魂「北新地おせち」は11月26日に完売）。締切は店舗・商品ごとに違うので、決めたら早めの予約が安心です。</p>
+<table class="plan">
+<thead><tr><th>締切日</th><th>締め切られるもの</th></tr></thead>
+<tbody>
+<tr class="soon"><td>12月7日（月）</td><td>ニッセン おせち早期特典1,000P（23:59）／ 三越伊勢丹オンライン 配送のクリスマスケーキ・おせち（10:00）</td></tr>
+<tr class="soon"><td>12月9日（水）</td><td>板前魂 早割価格 終了予定（「花籠」は12月10日から通常価格に）</td></tr>
+<tr class="soon"><td>12月10日（木）</td><td>博多久松 早割 終了／ 匠本舗 早割 終了／ 平和堂 早期割引 終了（23:59）</td></tr>
+<tr><td>12月11日（金）</td><td>博多久松「博多」早割 8:59まで</td></tr>
+<tr><td>12月14日（月）</td><td>Oisix 年末割2％OFF 14:00まで</td></tr>
+<tr><td>12月15日（火）</td><td>ニッセン おせち申込期限（23:59）</td></tr>
+<tr><td>12月20日（日）</td><td>JR東海ホテルズ おせち 予約締切</td></tr>
+<tr><td>12月21日（日）</td><td>平和堂 ネット予約締切</td></tr>
+<tr><td>12月25日（木）</td><td>平和堂 店頭予約締切</td></tr>
+<tr><td>12月26日（土）</td><td>JRE MALL 日本ばし大増 おせち 予約締切</td></tr>
+</tbody>
+</table>
+<p style="font-size:13px;color:var(--muted);margin-top:10px">出典：各社公式ページ・ベストカレンダー「ニッセンのおせち早期特典は2026年12月7日まで」・おせちレーダー（2026年12月5日更新）・暮らしの補助局「おせち早割はいつまで？2027年向け」ほか。確認日：2026年12月6日。締切は変更される場合があります。</p>
+</div>
+</section>
+
+<section>
+<h2>人数から予算を計算する</h2>
+<div class="card calc">
+<label>食べる人数</label>
+<div class="radio-row" id="peopleRow">
+<label><input type="radio" name="people" value="1">1人</label>
+<label><input type="radio" name="people" value="2">2人</label>
+<label><input type="radio" name="people" value="3" checked>3人</label>
+<label><input type="radio" name="people" value="4">4人</label>
+<label><input type="radio" name="people" value="5">5人</label>
+<label><input type="radio" name="people" value="6">6人以上</label>
+</div>
+
+<div class="result">
+<div class="row"><span>相場の目安（お重1つ）</span><span class="val" id="resRange">8,500円 〜 10,800円</span></div>
+<div class="row"><span>1人あたりの目安</span><span class="val" id="resPer">約2,833円 〜 3,600円</span></div>
+<div class="total"><span>おすすめのお重</span><span class="val" id="resItem" style="font-size:18px">板前魂「花籠」</span></div>
+<p class="note" id="resNote">3人前・34品目・三段重・冷凍。9,730円（税込・送料無料、楽天・Yahoo!の公式ショップ）。お雑煮などほかの料理も並べるなら、このサイズで十分な家庭が多いです。</p>
+<p class="note" id="resTip">冷凍おせちは冷蔵庫で約24〜36時間かけて解凍します。元日の朝9時に食べたいなら、12月31日の朝9時までに解凍を始める計算です。12月30日着の便が安心です。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>人数別の相場早見表 2027</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">2027年向けおせち149商品の調査（おせちレーダー、2026年11月12日時点）をもとにした、人数別の目安です。1品あたりの中央値は411円。人数が増えるほど1人あたりは安くなる傾向があります。</p>
+<table class="plan">
+<thead><tr><th>人数</th><th>相場の目安</th><th>1人あたり</th><th>目安になる商品</th></tr></thead>
+<tbody>
+<tr><td>1人前</td><td>9,650円</td><td>9,650円</td><td>石井食品「イシイの迎春小箱」（20品目・冷蔵・お雑煮付き）</td></tr>
+<tr><td>1〜2人前</td><td>9,510円〜</td><td>約4,755円〜</td><td>板前魂「春小箱」（35品目・冷凍）</td></tr>
+<tr><td>2〜3人前</td><td>10,585円〜</td><td>約3,528円〜</td><td>京菜味のむら「八坂」（31品目・冷凍）</td></tr>
+<tr class="hl"><td>3人前</td><td>8,500円〜9,730円</td><td>約2,833円〜</td><td>板前魂「花籠」（34品目・冷凍）／「北新地おせち 肉三昧」（34品目）</td></tr>
+<tr><td>3〜4人前</td><td>10,800円</td><td>約2,700円〜</td><td>匠本舗「清祥」（43品目・冷蔵）</td></tr>
+<tr><td>4人前</td><td>13,980円</td><td>約3,495円</td><td>板前魂「高砂」（37品目・四段重・冷凍）</td></tr>
+<tr><td>4〜5人前</td><td>14,800円〜15,800円</td><td>約2,960円〜</td><td>匠本舗「福重」（51品目）／蔵王福膳「蔵王」（55品目・冷凍）</td></tr>
+<tr><td>5人前</td><td>14,980円</td><td>約2,996円</td><td>板前魂「飛翔」（39品目・冷凍）</td></tr>
+<tr><td>6〜7人前</td><td>20,500円〜</td><td>約2,928円〜</td><td>博多久松「西新」（60品目・冷凍）</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">1品あたりが最も安いのは、郵便局のネットショップで売っている京都清水五条「ほった」監修「100品目おせち」の215円（21,500円・100品目・販売は12月15日まで）。1人あたりが最も安いのは匠本舗「清祥」の2,700円です。</p>
+</div>
+</section>
+
+<section>
+<h2>冷凍と冷蔵、どっちを選ぶ？</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>冷凍おせち：</strong>届いてから冷蔵庫で約24〜36時間かけて解凍します（板前魂「花籠」の目安）。解凍後は冷蔵で2日以内に食べ切ります。届く日を選べる商品が多く、12月30日着なら元日の朝に間に合いやすいのが利点です。冷凍庫・冷蔵庫の空きを先に確認しましょう。</li>
+<li><strong>冷蔵おせち：</strong>解凍不要で、届いたらそのまま冷蔵保存します。消費期限が短い（届いてから2日程度）ので、食べる日と届く日が合うかを確認します。12月31日着の冷蔵おせちなら、元日の朝からそのまま出せます。</li>
+<li><strong>解凍の逆算：</strong>元日1月1日の朝9時に食べたい冷凍おせちで、解凍に24時間かかるなら、解凍開始は12月31日の朝9時。12月31日着でも受け取りが夕方だと間に合いません。元日の朝から出したい人は、12月30日着の冷凍おせちか、冷蔵おせちが候補です。</li>
+<li><strong>お届け日の見分け方：</strong>「12月30日着」は日付が決まった便、「12月29〜31日お届け」は到着日に幅がある便です。年末に家にいられる日が限られるなら、注文画面で日付指定ができるかを確認しましょう。</li>
+</ol>
+<div class="warn"><strong>注文前のチェック：</strong>冷凍おせちは一段分の重箱が冷蔵庫に入るか、年末の買い出しで冷蔵庫が埋まる前に置く棚を決めておくと安心です。解凍方法と時間は商品ごとの案内に従ってください。</div>
+</div>
+</section>
+
+<section>
+<h2>Amazon・楽天でおせちを探す</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">人数別に、Amazonで買える定番のおせちをピックアップしました。価格・在庫・お届け日は変動します。購入前に商品ページで最新の価格とお届け予定日を確認してください。</p>
+
+<div class="book">
+<div class="info">
+<div class="title">板前魂の花籠 おせち 2027（3人前・和洋風 三段重・冷凍）</div>
+<div class="meta">3人前のおせちの定番。伊達巻き・黒豆・数の子などの縁起物に、豚バラ黒糖角煮スライスなどの洋風も入った和洋風三段重。楽天・Yahoo!の公式ショップでは9,730円（税込・送料無料、34品目）。レビューは楽天★4.30（14,389件）。Amazonの価格・お届け日は商品ページでご確認ください。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0G1X75MNC?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+
+<div class="book">
+<div class="info">
+<div class="title">板前魂の富士 おせち 2027（5人前・特大8.5寸・和洋風 三段重・冷凍）</div>
+<div class="meta">5人前の大きめのお重。福良鮑（あわび）・ローストビーフ付きの和洋風三段重（45品目）。家族や親戚5人で囲むときの候補です。Amazonの価格・お届け日は商品ページでご確認ください。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B07JFT9TQ5?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%258A%25E3%2581%259B%25E3%2581%25A1%2F" target="_blank" rel="nofollow noopener">
+楽天市場でおせちを探す
+<small>板前魂・匠本舗・博多久松など、公式ショップのおせちを人数・価格で比べられます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+<a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%258A%25E3%2581%259B%25E3%2581%25A1%25202%25E4%25BA%25BA%25E5%2589%258D%2F" target="_blank" rel="nofollow noopener">
+楽天市場で2人前のおせちを探す
+<small>夫婦ふたり・少人数向けのお重だけを絞って探せます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">おせちはいつまでに予約すればいいですか？</div>
+<div class="a">早割や早期特典は12月7日〜10日に集中しています。申込自体は店によって12月15日〜26日まで受け付けていますが、人気商品は早めに売り切れます。板前魂「北新地おせち」は11月26日に完売しました。12月7日までに決められれば、早期特典と早割の両方が受けられる店もあります。</div>
+</div>
+<div class="faq">
+<div class="q">おせちの相場はいくらですか？</div>
+<div class="a">人数別の目安は、1人前で9,650円、2人前で9,510円〜、3人前で8,500円〜9,730円、4〜5人前で14,800円〜15,800円、6〜7人前で20,500円〜です。1人あたりは人数が多いほど安くなり、3〜4人前の匠本舗「清祥」は1人あたり2,700円と最も安い水準です（おせちレーダー、2026年11月12日時点の149商品調査）。</div>
+</div>
+<div class="faq">
+<div class="q">冷凍と冷蔵のおせちはどちらがいいですか？</div>
+<div class="a">届く日を選べて日持ちする冷凍が主流です。冷凍は冷蔵庫で約24〜36時間かけて解凍するので、元日の朝に食べたいなら12月30日着の便が安心です。冷蔵は解凍不要ですが消費期限が短いので、届く日と食べる日が合うかを確認しましょう。</div>
+</div>
+<div class="faq">
+<div class="q">12月30日着と12月31日着、どちらを選べばいいですか？</div>
+<div class="a">冷凍おせちなら12月30日着がおすすめです。12月31日着でも受け取りが夕方だと、解凍が元日の朝に間に合わない場合があります。冷蔵おせちなら12月31日着でも、そのまま元日の朝に出せます。年末に家にいられる日を先に決めてから、便を選びましょう。</div>
+</div>
+<div class="faq">
+<div class="q">おせちを注文するときに気をつけることは？</div>
+<div class="a">届く日・時間帯が選べるか、冷凍庫・冷蔵庫に重箱が入るか、キャンセル期限（板前魂は12月11日以降キャンセル不可など）、アレルギー表示を確認しましょう。お届け日時は選べない商品もあるので、注文画面で必ず確認してください。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>このサイトの相場・締切は、2026年12月6日に確認した公開情報をもとにした目安です。価格・在庫・締切・お届け日は変更される場合があります。注文前に必ず各公式サイト・商品ページで最新の情報をご確認ください。</li>
+<li>相場の目安は、おせちレーダーによる2027年向けおせち149商品の調査（2026年11月12日時点）などをもとにしています。商品の品数や量の数え方は販売元によって違い、品数が多いことが量が多いことと同じではありません。</li>
+<li>商品の価格・在庫・配送予定は変動します。購入前に商品ページで最新の価格とお届け予定日をご確認ください。</li>
+<li>このサイトの情報は一般的な目安であり、購入の助言ではありません。ご自身の家計や人数、冷蔵庫の空きに合わせてご判断ください。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの相場・締切は公開情報をもとにした目安であり、適切な金額や予約の可否を保証するものではありません。出典：おせちレーダー「コスパのいいおせち2027」（2026年12月5日更新）、ベストカレンダー「ニッセンのおせち早期特典は2026年12月7日まで」、暮らしの補助局「おせち早割はいつまで？2027年向け」、ライフアップデートラボ「2027年 Amazonのおせち通販おすすめ7選」、アケワク「板前魂 おせち『花籠』2027」。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/xmas-gift-sim/">クリスマスプレゼント予算シミュレーター 2026</a> ／ <a href="https://ideaavailable.github.io/fuyu-bonus-sim/">冬のボーナス 2026 手取りシミュレーター</a> ／ <a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/oosouji-check/">年末大掃除チェックリスト 2026</a> ／ <a href="https://ideaavailable.github.io/nengajo-2027/">年賀状 2027 準備シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to 2026-12-07 23:59 ---
+var T = new Date(2026, 11, 7, 23, 59, 59);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+var h = Math.floor(diff%86400000/3600000);
+var m = Math.floor(diff%3600000/60000);
+var s = Math.floor(diff%60000/1000);
+document.getElementById('cd-days').textContent = d;
+document.getElementById('cd-time').textContent =
+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// --- Today label ---
+var now = new Date();
+var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+document.getElementById('todayLabel').textContent =
+(now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+// --- Serving data (JPY, from osechiradar 2026-11-12 survey + vendor pages) ---
+var SERVINGS = {
+1: {label:'1人', range:'9,650円', per:'9,650円', item:'石井食品「イシイの迎春小箱」',
+note:'1人前・20品目・一段重・冷蔵・お雑煮とお餅付き。解凍不要で、12月31日お届け。ひとりで過ごすお正月や、家族の中でおせちを食べるのがひとりだけのときにおすすめです。',
+tip:'冷蔵で届くので解凍は不要です。お雑煮の調理方法と消費期限をそれぞれ確認しましょう。'},
+2: {label:'2人', range:'9,510円 〜 10,800円', per:'約4,755円 〜 5,400円', item:'板前魂「春小箱」',
+note:'2人前・35品目・冷凍。1品あたり271円と、1〜2人前では最も安い水準です。ふたりでお雑煮やお刺身も用意するなら、このサイズで十分です。',
+tip:'ふたりでおせちをメインに食べるなら、2〜3人前の京菜味のむら「八坂」（10,585円・31品目）も比べてみてください。'},
+3: {label:'3人', range:'8,500円 〜 10,800円', per:'約2,833円 〜 3,600円', item:'板前魂「花籠」',
+note:'3人前・34品目・三段重・冷凍。9,730円（税込・送料無料、楽天・Yahoo!の公式ショップ）。お雑煮などほかの料理も並べるなら、このサイズで十分な家庭が多いです。',
+tip:'冷凍おせちは冷蔵庫で約24〜36時間かけて解凍します。元日の朝9時に食べたいなら、12月31日の朝9時までに解凍を始める計算です。12月30日着の便が安心です。'},
+4: {label:'4人', range:'13,980円 〜 14,800円', per:'約3,495円 〜 3,700円', item:'板前魂「高砂」',
+note:'4人前・37品目・四段重・冷凍。伊勢海老入りの和洋風四段重。家族4人で囲むなら、ふたを開けたときの華やかさも楽しめます。',
+tip:'4〜5人前なら匠本舗「福重」（14,800円・51品目・1人あたり2,960円）が1品・1人あたりとも最も安い水準です。'},
+5: {label:'5人', range:'14,800円 〜 14,980円', per:'約2,960円 〜 2,996円', item:'板前魂「飛翔」',
+note:'5人前・39品目・三段重・冷凍。和・洋・中の料理が入った特大三段重。家族や親戚で好みが分かれるときに、取り分ける選択肢があります。',
+tip:'同じ商品名でお届け日の異なる掲載があります。大みそかに外出する予定なら、12月30日着の掲載を優先して確認しましょう。'},
+6: {label:'6人以上', range:'20,500円 〜', per:'約2,928円 〜', item:'博多久松「西新」',
+note:'6〜7人前・60品目・冷凍。20,500円で1人あたり2,928円と、6人以上では最も安い水準です。8人前なら匠本舗「百彩」（30,500円・110品目）も候補です。',
+tip:'大きなお重なので、注文前に冷蔵庫の棚の奥行きと高さを測っておくと、届いてから慌てずに済みます。'}
+};
+
+function fmt(n){ return n.toLocaleString('ja-JP') + '円';}
+
+function calc(){
+var key = '3';
+document.querySelectorAll('input[name=people]').forEach(function(r){ if (r.checked) key = r.value; });
+var s = SERVINGS[key];
+document.getElementById('resRange').textContent = s.range;
+document.getElementById('resPer').textContent = s.per;
+document.getElementById('resItem').textContent = s.item;
+document.getElementById('resNote').textContent = s.note;
+document.getElementById('resTip').textContent = s.tip;
+}
+
+document.querySelectorAll('input[name=people]').forEach(function(r){
+r.addEventListener('change', calc);
+});
+calc();
+})();
+</script>
+</body>
+</html>
