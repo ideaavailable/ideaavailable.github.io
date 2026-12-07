@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クレジットカード「格上げすべき？」損得判定シミュレーター｜dカード GOLDの年会費11,000円は元が取れる？</title>
+<meta name="description" content="dカード GOLDの年会費11,000円、あなたの使い方なら元が取れる？ドコモ料金と年間の買い物額を入れると、GOLD限定のメリットと年会費の差し引きが分かります。ahamoの落とし穴も判定します。">
+<link rel="canonical" href="https://ideaavailable.github.io/card-hantei/">
+<meta property="og:title" content="クレジットカード「格上げすべき？」損得判定シミュレーター｜dカード GOLDの年会費11,000円は元が取れる？">
+<meta property="og:description" content="dカード GOLDの年会費11,000円、あなたの使い方なら元が取れる？ドコモ料金と年間の買い物額を入れると、GOLD限定のメリットと年会費の差し引きが分かります。ahamoの落とし穴も判定します。">
+<meta property="og:url" content="https://ideaavailable.github.io/card-hantei/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+table.plan td.plus{color:var(--accent-dark);font-weight:700}
+table.plan td.minus{color:#b3261e}
+table.plan td.zero{color:var(--muted)}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+border-radius:10px;font-variant-numeric:tabular-nums}
+.calc input[type=number]:disabled{background:#f3f1ec;color:var(--muted)}
+.calc.unit{font-size:14px;color:var(--muted);margin-left:6px}
+.calc select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label{border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;
+font-weight:400;cursor:pointer;margin:0}
+.radio-row input{accent-color:var(--accent);margin-right:6px}
+.radio-row label:has(input:checked){border-color:var(--accent);background:#eef6f3;font-weight:700}
+.check-row{margin-top:16px;font-size:14px}
+.check-row input{accent-color:var(--accent);margin-right:6px;transform:scale(1.2)}
+.check-row .hint{font-size:12px;color:var(--muted);margin-top:4px;padding-left:26px}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.row.val.minus{color:#b3261e}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:28px;font-variant-numeric:tabular-nums}
+.result.total.val.neg{color:#b3261e}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.result.subhead{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:12px 0 2px}
+.verdict{margin-top:16px;border-radius:10px;padding:16px 18px;font-size:17px;font-weight:800;line-height:1.6}
+.verdict.good{background:#eef6f3;border:1px solid var(--accent);color:var(--accent-dark)}
+.verdict.flat{background:#f3f1ec;border:1px solid var(--line);color:var(--ink)}
+.verdict.bad{background:#fdf0ef;border:1px solid #e8b8b4;color:#8c1d18}
+.verdict small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.hint-line{font-size:14px;margin-top:10px;color:#374151}
+.hint-line strong{color:var(--accent-dark)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.preset-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:#eef6f3;color:var(--accent-dark)}
+.preset-btn.case{background:#f3f1ec}
+.custom-box{display:none;border-top:1px dashed var(--line);margin-top:16px;padding-top:6px}
+.custom-box.open{display:block}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.radio-row{flex-direction:column}
+.radio-row label{width:100%}
+.calc input[type=number]{width:150px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"クレジットカード「格上げすべき？」損得判定シミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">CARD UPGRADE CHECK</div>
+<h1>クレジットカード「格上げすべき？」損得判定シミュレーター</h1>
+<p class="lead">dカード GOLDの年会費11,000円、あなたの使い方なら元が取れるでしょうか。ドコモの料金と年間の買い物額を入れると、無料のdカードと比べた「GOLDだけのメリット」と年会費の差し引きが分かります。ahamoの人がハマりやすい落とし穴も判定します。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">通常dカードの還元率が半分になるまで（2027年1月1日）</div>
+<div class="days"><span id="cd-days">--</span><small> 日 </small><span id="cd-time">--:--:--</span></div>
+</div>
+<div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月7日（月）</span><br>2027年1月利用分から通常dカードは200円で1ポイントに</div>
+</div>
+
+<section>
+<h2>損得のシミュレーター</h2>
+<div class="card calc">
+<label>検討するカード</label>
+<div class="preset-row" id="presetRow">
+<button type="button" class="preset-btn active" data-preset="gold">dカード GOLD</button>
+<button type="button" class="preset-btn" data-preset="goldu">dカード GOLD U</button>
+<button type="button" class="preset-btn" data-preset="custom">カスタム（自分で入力）</button>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:4px" id="presetDesc">年会費 11,000円（税込）／ドコモ料金 1,000円（税抜）ごとに最大10％還元／年間100万円以上の利用で最大10,000円相当の特典</p>
+
+<div class="custom-box" id="customBox">
+<label for="customFee">年会費</label>
+<input type="number" id="customFee" min="0" max="100000" value="11000" inputmode="numeric"><span class="unit">円（税込）</span>
+<label for="customRate">対象料金（ドコモ料金など）の還元率</label>
+<input type="number" id="customRate" min="0" max="100" value="10" inputmode="numeric"><span class="unit">％</span>
+<label for="customThreshold">年間ご利用額特典の条件（年間利用額）</label>
+<input type="number" id="customThreshold" min="0" max="10000000" value="1000000" inputmode="numeric"><span class="unit">円以上で特典あり（0＝特典なし）</span>
+<label for="customBonus">年間ご利用額特典の金額</label>
+<input type="number" id="customBonus" min="0" max="100000" value="10000" inputmode="numeric"><span class="unit">円相当</span>
+</div>
+
+<label>今の携帯プラン</label>
+<div class="radio-row" id="carrierRow">
+<label><input type="radio" name="carrier" value="docomo" checked>ドコモ（eximoなど対象プラン）</label>
+<label><input type="radio" name="carrier" value="ahamo">ahamo</label>
+<label><input type="radio" name="carrier" value="irumo">irumo</label>
+<label><input type="radio" name="carrier" value="mini">ドコモ mini</label>
+<label><input type="radio" name="carrier" value="other">ドコモ以外・なし</label>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:6px">ahamo・irumo・ドコモ mini・ahamo光の料金は、10％（5％）還元の対象外です。選ぶとドコモ料金の還元は0円で計算します。</p>
+
+<label for="docomoInput">ドコモの対象料金（ケータイ＋ドコモ光、税抜・月額）</label>
+<input type="number" id="docomoInput" min="0" max="100000" value="5000" inputmode="numeric"><span class="unit">円／月</span>
+<p style="font-size:13px;color:var(--muted);margin-top:6px">1,000円（税抜）ごとに還元され、1,000円未満の端数は切り捨てです。請求書の税抜金額を入れてください。</p>
+
+<label for="spendInput">年間のショッピング利用額（このカードで払う分）</label>
+<input type="number" id="spendInput" min="0" max="10000000" value="600000" inputmode="numeric"><span class="unit">円／年</span>
+
+<div class="check-row">
+<label style="margin:0;font-weight:400"><input type="checkbox" id="dpaiCheck">買い物は d払い・スマホタッチ決済が中心</label>
+<div class="hint">2027年1月以降、通常dカードの買い物還元は0.5％に下がりますが、d払い（dカード支払い）や対象のスマホタッチ決済なら1％相当を維持できます。この場合は「還元率の差」は0円で計算します。</div>
+</div>
+
+<div class="result">
+<div class="subhead">GOLDだけのメリット（無料のdカードとの差分・年間）</div>
+<div class="row"><span>ドコモ料金の還元（<span id="resDocomoDetail">月5,000円→月500ポイント</span>）</span><span class="val" id="resDocomo">6,000円相当</span></div>
+<div class="row"><span>年間ご利用額特典</span><span class="val" id="resBonus">0円相当</span></div>
+<div class="row"><span>買い物還元率の差（1％ − 0.5％）</span><span class="val" id="resShop">3,000円相当</span></div>
+<div class="row"><span>メリットの合計</span><span class="val" id="resBenefit">9,000円相当</span></div>
+<div class="row"><span>年会費</span><span class="val minus" id="resFee">−11,000円</span></div>
+<div class="total"><span>1年あたりの差し引き</span><span class="val" id="resNet">−2,000円</span></div>
+<div class="verdict flat" id="verdict">ほぼトントンです。<small>年会費とメリットがほぼ同じです。ラウンジや保険をよく使うなら格上げの価値はありますが、ポイントだけなら今のままでも損はしていません。</small></div>
+<p class="hint-line" id="hintLine"></p>
+<p class="note">計算結果は目安です。還元は1,000円（税抜）ごとの計算で、端数は切り捨てになります。年間ご利用額特典はクーポンでの進呈で、交換先によっては額面を下回ることがあります。制度は変更されることがあるため、申し込み前に公式サイトで最新の条件をご確認ください。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>よくあるケースで試す</h2>
+<div class="card">
+<div class="preset-row" id="caseRow">
+<button type="button" class="preset-btn case" data-carrier="docomo" data-docomo="12000" data-spend="1000000">ドコモ＋光 月12,000円・年間100万円</button>
+<button type="button" class="preset-btn case" data-carrier="ahamo" data-docomo="0" data-spend="1000000">ahamo・年間100万円</button>
+<button type="button" class="preset-btn case" data-carrier="docomo" data-docomo="5000" data-spend="400000">ドコモのみ 月5,000円・年間40万円</button>
+</div>
+<p style="font-size:14px;color:#374151;margin-top:10px">ボタンを押すと上のシミュレーターに数字が入ります。dカード GOLDでの判定です。</p>
+</div>
+</section>
+
+<section>
+<h2>dカード GOLD 早見表（1年あたりの差し引き）</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">dカード GOLD（年会費11,000円）の場合。買い物は通常のカード払い（d払い以外）として、還元率の差0.5％を含めて計算しています。プラスのセルは格上げがお得、マイナスは今のままがお得です。</p>
+<table class="plan" id="matrixTable">
+<thead><tr><th>ドコモ料金（月・税抜）＼ 年間利用額</th><th>40万円</th><th>60万円</th><th>100万円</th><th>150万円</th></tr></thead>
+<tbody id="matrixBody"></tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">分岐点はシンプルです。<strong>ドコモの対象料金が月10,000円（税抜）以上なら、通信費の還元だけで年会費を上回ります。</strong>届かない場合は、年間100万円の利用で付く10,000円相当の特典と、買い物還元率の差（年間利用額の0.5％）を合わせても届くかを上のシミュレーターで確認してください。</p>
+</div>
+</section>
+
+<section>
+<h2>格上げ前に知っておきたい4つの落とし穴</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>ahamo・irumo・ドコモ miniは10％還元の対象外です。</strong>ドコモの格安プランを使っていると、GOLDの目玉特典がまるごと使えません。残るメリットは年間ご利用額特典と買い物還元率の差だけになります。ahamoの人が「ドコモ料金10％還元」を期待してGOLDにすると、思ったほどポイントが貯まりません。</li>
+<li><strong>1,000円未満は切り捨てです。</strong>ドコモの対象料金が月9,900円（税抜）でも、還元されるのは9,000円分まで。月10,000円にあと少し届かない人は、請求書の税抜金額をよく確認してください。</li>
+<li><strong>GOLDの年間ご利用額特典は100万円で頭打ちです。</strong>年間100万円以上で最大10,000円相当のクーポンが進呈されますが、200万円使っても増えません（PLATINUMは400万円で最大40,000円相当まで増えます）。100万円を少し超えるところで着地させるのが効率的です。</li>
+<li><strong>制度は見直されることがあります。</strong>通常dカードは2027年1月利用分から買い物還元が1％から0.5％に下がり、1年間まったく使わないと年会費1,650円がかかります（2028年2月請求分から）。またドコモは2026年12月以降、各種ポイント還元率・進呈条件と年会費の見直しを予定しています。申し込み前に公式サイトで最新条件を確認してください。</li>
+</ol>
+<div class="warn"><strong>ポイントサイト経由の入会特典に注意：</strong>時期によってはポイントサイト経由で数万円相当のポイントが付くことがありますが、初年度の年会費11,000円は別途かかります。初年度だけお得に見えても、2年目以降の損得はこのシミュレーターで確認してから決めましょう。</div>
+</div>
+</section>
+
+<section>
+<h2>2027年1月のdカード改定、なにが変わる？</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>通常dカードの買い物還元が半分に。</strong>2027年1月利用分から、通常の買い物は200円で1ポイント（0.5％）になります。月5万円使う人なら、年間ポイントが6,000から3,000に減ります。GOLD・GOLD U・PLATINUMはこの改定の対象外です。</li>
+<li><strong>使わないと年会費がかかるように。</strong>前年に1度も使わなかった場合、年会費1,650円（税込）がかかります（2028年2月請求分から）。年1回でも使えば無料のままです。</li>
+<li><strong>d払いなら1％相当を維持できます。</strong>d払いの支払い方法にdカードを設定すると200円で2ポイント（うち1ポイントは期間・用途限定）のままで、還元率の差はほぼなくなります。スマホタッチ決済も、対象のカード番号なら2027年5月利用分から1％相当が維持されます。</li>
+</ol>
+<p style="font-size:14px;color:#374151;margin-top:10px">つまり2027年以降は、「ふつうのカード払いが中心の人」ほどGOLDへの格上げの価値が上がり、「d払い中心の人」ほど価値が下がります。上のシミュレーターのチェックボックスで、自分の支払い方に合わせて切り替えてください。</p>
+</div>
+</section>
+
+<section>
+<h2>カード選びの前に、1冊でお金の基礎を</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">「貯める・増やす・使う・守る」の5つの力を、図解で分かりやすく解説したベストセラー。カードを1枚増やす前に、お金の全体像を押さえておきたい方に。買う前に商品ページで最新の価格を確認してください。</p>
+<div class="book">
+<div class="info">
+<div class="title">本当の自由を手に入れる お金の大学</div>
+<div class="meta">両＠リベ大学長 ／ 朝日新聞出版 ／ 2024年11月20日発売 ／ 定価1,650円（税込）／ 2025年上半期ベストセラー・ビジネス部門1位（日販調べ）。貯める・増やす・稼ぐ・使う・守るを1冊で。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/4023323780?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AC%25E3%2582%25B8%25E3%2583%2583%25E3%2583%2588%25E3%2582%25AB%25E3%2583%25BC%25E3%2583%2589%2520%25E6%259C%25AC%2F" target="_blank" rel="nofollow noopener">
+楽天ブックスでクレジットカードの本を探す
+<small>カードの仕組みやポイ活の本をチェックできます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">ahamoを使っていると、dカード GOLDは意味がないですか？</div>
+<div class="a">10％還元は対象外になるので、残るメリットは年間ご利用額特典（年間100万円以上で最大10,000円相当）と、2027年以降の買い物還元率の差（年間利用額の0.5％）だけです。年間100万円使う人なら特典10,000円＋還元率差5,000円で年会費11,000円を上回る計算になりますが、買い物をd払い中心にしている場合は還元率の差が0になるので、その分は引いて考えてください。</div>
+</div>
+<div class="faq">
+<div class="q">dカード GOLD UとGOLD、どちらがいいですか？</div>
+<div class="a">GOLD Uは年会費3,300円でドコモ料金の還元は5％、年間ご利用額特典はありません。ドコモ料金が月5,000円・年間利用額40万円なら、GOLD Uのメリットは還元3,000円＋還元率差2,000円＝5,000円で年会費を上回りますが、GOLDだと還元6,000円＋還元率差2,000円＝8,000円で年会費11,000円に届きません。年間利用額が100万円を超える人や、ドコモ料金が月10,000円を超える人はGOLD、それ以外はGOLD Uが向いています。上のプリセットで両方試してください。</div>
+</div>
+<div class="faq">
+<div class="q">空港ラウンジや旅行保険は計算に入れないのですか？</div>
+<div class="a">ラウンジや保険にも価値はありますが、使う頻度が人によって大きく違うため、このシミュレーターではポイントと特典の金額だけで判定しています。年に数回ラウンジを使う人は、その分（1回あたり1,000円前後が目安）をメリットに上乗せして考えてください。</div>
+</div>
+<div class="faq">
+<div class="q">家族カードも同じ還元を受けられますか？</div>
+<div class="a">家族カードの年会費は1枚目無料ですが、ドコモ料金の10％還元や年間ご利用額特典の条件は本会員の利用が基準になります。家族でドコモ料金をまとめている場合は、本会員の料金として計算するのが分かりやすいでしょう。</div>
+</div>
+<div class="faq">
+<div class="q">格上げするなら、いつ申し込むのがいいですか？</div>
+<div class="a">年会費は入会月から1年ごとに発生します。年間ご利用額特典は12月16日〜翌年12月15日の利用額で判定されるため、1月〜3月に切り替えると、その年の特典を狙いやすくなります。ただしポイントサイトの入会特典は時期で大きく変わるので、申し込む前に最新の条件を確認してください。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>計算結果は目安です。還元率・特典の条件・年会費は変更されることがあります。申し込み前に、dカード公式サイトで最新の条件をご確認ください。</li>
+<li>ドコモ料金の還元は、ドコモ mini／irumo／ahamo／ahamo光の利用料金や端末代金・事務手数料など一部対象外があります。請求書の内訳で対象金額を確認してください。</li>
+<li>年間ご利用額特典はクーポンでの進呈で、交換先によっては進呈金額を下回るクーポンになることがあります。また、Edyチャージやnanacoチャージ、リボ払い手数料、年会費などは年間ご利用額の対象外です。</li>
+<li>このサイトは一般的な目安を示すもので、カードの申し込みを勧めるものではありません。審査の結果や、ご自身の家計・利用状況に合わせてご判断ください。</li>
+<li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格をご確認ください。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの情報は一般的なクレジットカードの損得の目安であり、実際の還元額を保証するものではありません。制度・料率はNTTドコモ「dカード」公式サイトの発表に基づきます（2026年12月7日時点）。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/fuyu-bonus-sim/">冬のボーナス 手取りシミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/otsu4-quiz/">危険物取扱者 乙4 合格クイズ</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to 2027-01-01 ---
+var T = new Date(2027, 0, 1, 0, 0, 0);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+var h = Math.floor(diff%86400000/3600000);
+var m = Math.floor(diff%3600000/60000);
+var s = Math.floor(diff%60000/1000);
+document.getElementById('cd-days').textContent = d;
+document.getElementById('cd-time').textContent =
+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+// --- Today label ---
+var now = new Date();
+var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+document.getElementById('todayLabel').textContent =
+(now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+// --- Presets ---
+var PRESETS = {
+gold: {name:'dカード GOLD', fee:11000, rate:0.10, threshold:1000000, bonus:10000, shopDiff:0.005,
+desc:'年会費 11,000円（税込）／ドコモ料金 1,000円（税抜）ごとに最大10％還元／年間100万円以上の利用で最大10,000円相当の特典'},
+goldu: {name:'dカード GOLD U', fee:3300, rate:0.05, threshold:0, bonus:0, shopDiff:0.005,
+desc:'年会費 3,300円（税込）／ドコモ料金 1,000円（税抜）ごとに最大5％還元／年間ご利用額特典はありません（公式の特典一覧表より）'},
+custom: {name:'カスタム', fee:11000, rate:0.10, threshold:1000000, bonus:10000, shopDiff:0.005,
+desc:'年会費・還元率・特典の条件を自分で入力できます'}
+};
+var currentPreset = 'gold';
+
+var docomoInput = document.getElementById('docomoInput');
+var spendInput = document.getElementById('spendInput');
+var dpaiCheck = document.getElementById('dpaiCheck');
+var customBox = document.getElementById('customBox');
+
+function fmt(n){ return Math.round(n).toLocaleString('ja-JP') + '円'; }
+function fmtSigned(n){
+var v = Math.round(n);
+return (v >= 0 ? '+' : '−') + Math.abs(v).toLocaleString('ja-JP') + '円';
+}
+
+function getPreset(){
+if (currentPreset === 'custom'){
+return {
+fee: Math.max(0, parseInt(document.getElementById('customFee').value, 10) || 0),
+rate: Math.max(0, Math.min(100, parseFloat(document.getElementById('customRate').value) || 0)) / 100,
+threshold: Math.max(0, parseInt(document.getElementById('customThreshold').value, 10) || 0),
+bonus: Math.max(0, parseInt(document.getElementById('customBonus').value, 10) || 0),
+shopDiff: 0.005
+};
+}
+return PRESETS[currentPreset];
+}
+
+function calc(){
+var p = getPreset();
+var carrier = 'docomo';
+document.querySelectorAll('input[name=carrier]').forEach(function(r){ if (r.checked) carrier = r.value; });
+var eligible = (carrier === 'docomo');
+var monthly = eligible ? Math.max(0, Math.min(100000, parseInt(docomoInput.value, 10) || 0)) : 0;
+var spend = Math.max(0, Math.min(10000000, parseInt(spendInput.value, 10) || 0));
+var dpai = dpaiCheck.checked;
+
+// ドコモ料金の還元：1,000円ごとに還元率分
+var units = Math.floor(monthly / 1000);
+var docomoMonthly = units * 1000 * p.rate;
+var docomoAnnual = docomoMonthly * 12;
+
+// 年間ご利用額特典
+var bonus = (p.threshold > 0 && spend >= p.threshold) ? p.bonus : 0;
+
+// 買い物還元率の差（2027年1月以降：通常0.5％ vs GOLD系1％）
+var shopDiff = dpai ? 0 : spend * p.shopDiff;
+
+var benefit = docomoAnnual + bonus + shopDiff;
+var net = benefit - p.fee;
+
+document.getElementById('resDocomoDetail').textContent =
+eligible ? ('月' + monthly.toLocaleString('ja-JP') + '円→月' + Math.round(docomoMonthly).toLocaleString('ja-JP') + 'ポイント') : '対象外のプランのため 0円';
+document.getElementById('resDocomo').textContent = fmt(docomoAnnual) + '相当';
+document.getElementById('resBonus').textContent = fmt(bonus) + '相当';
+document.getElementById('resShop').textContent = fmt(shopDiff) + '相当';
+document.getElementById('resBenefit').textContent = fmt(benefit) + '相当';
+document.getElementById('resFee').textContent = '−' + p.fee.toLocaleString('ja-JP') + '円';
+var netEl = document.getElementById('resNet');
+netEl.textContent = fmtSigned(net);
+netEl.classList.toggle('neg', net < 0);
+
+var verdict = document.getElementById('verdict');
+if (net >= 3000){
+verdict.className = 'verdict good';
+verdict.innerHTML = '格上げがお得です。<small>1年あたり約' + Math.round(net).toLocaleString('ja-JP') + '円分、年会費を上回ります。ラウンジや保険も使えば、さらに価値が上がります。</small>';
+} else if (net >= -3000){
+verdict.className = 'verdict flat';
+verdict.innerHTML = 'ほぼトントンです。<small>年会費とメリットがほぼ同じです。ラウンジや保険をよく使うなら格上げの価値はありますが、ポイントだけなら今のままでも損はしていません。</small>';
+} else {
+verdict.className = 'verdict bad';
+verdict.innerHTML = '今のままがお得です。<small>1年あたり約' + Math.abs(Math.round(net)).toLocaleString('ja-JP') + '円分、年会費のほうが大きくなります。格上げするなら、ドコモ料金をまとめるか、年間利用額を増やすのが先です。</small>';
+}
+
+// ヒント
+var hints = [];
+if (p.threshold > 0 && bonus === 0){
+var remain = p.threshold - spend;
+hints.push('年間ご利用額特典まで、あと<strong>' + remain.toLocaleString('ja-JP') + '円</strong>の利用が必要です。');
+}
+if (net < 0 && p.rate > 0 && eligible){
+var shortfall = -net;
+var needUnits = Math.ceil(shortfall / (1000 * p.rate * 12));
+var needMonthly = needUnits * 1000;
+if (needMonthly > monthly){
+hints.push('ドコモの対象料金が月<strong>' + needMonthly.toLocaleString('ja-JP') + '円（税抜）</strong>あれば、年会費の元が取れる計算になります（いまより月' + (needMonthly - monthly).toLocaleString('ja-JP') + '円多く）。');
+}
+}
+if (net < 0 && !eligible && p.rate > 0){
+hints.push('ahamo・irumo・ドコモ miniではドコモ料金の還元が使えません。ドコモの対象プランに変えるか、年間利用額を増やすと判定が変わります。');
+}
+document.getElementById('hintLine').innerHTML = hints.join('<br>');
+}
+
+// --- 早見表（dカード GOLD・d払い以外として計算） ---
+function buildMatrix(){
+var p = PRESETS.gold;
+var months = [0, 3000, 5000, 7000, 10000, 15000];
+var spends = [400000, 600000, 1000000, 1500000];
+var html = '';
+months.forEach(function(m){
+html += '<tr><td>' + m.toLocaleString('ja-JP') + '円</td>';
+spends.forEach(function(s){
+var docomo = Math.floor(m / 1000) * 1000 * p.rate * 12;
+var bonus = (s >= p.threshold) ? p.bonus : 0;
+var shop = s * p.shopDiff;
+var net = docomo + bonus + shop - p.fee;
+var cls = net > 0 ? 'plus' : (net < 0 ? 'minus' : 'zero');
+var sign = net > 0 ? '+' : (net < 0 ? '−' : '');
+html += '<td class="' + cls + '">' + sign + Math.abs(Math.round(net)).toLocaleString('ja-JP') + '円</td>';
+});
+html += '</tr>';
+});
+document.getElementById('matrixBody').innerHTML = html;
+}
+buildMatrix();
+
+// --- Preset buttons ---
+document.querySelectorAll('#presetRow .preset-btn').forEach(function(btn){
+btn.addEventListener('click', function(){
+document.querySelectorAll('#presetRow .preset-btn').forEach(function(b){ b.classList.remove('active'); });
+btn.classList.add('active');
+currentPreset = btn.getAttribute('data-preset');
+document.getElementById('presetDesc').textContent = PRESETS[currentPreset].desc;
+customBox.classList.toggle('open', currentPreset === 'custom');
+calc();
+});
+});
+
+// --- Case buttons ---
+document.querySelectorAll('#caseRow .preset-btn').forEach(function(btn){
+btn.addEventListener('click', function(){
+document.querySelectorAll('#presetRow .preset-btn').forEach(function(b){ b.classList.remove('active'); });
+document.querySelector('#presetRow .preset-btn[data-preset=gold]').classList.add('active');
+currentPreset = 'gold';
+document.getElementById('presetDesc').textContent = PRESETS.gold.desc;
+customBox.classList.remove('open');
+var carrier = btn.getAttribute('data-carrier');
+document.querySelectorAll('input[name=carrier]').forEach(function(r){ r.checked = (r.value === carrier); });
+docomoInput.value = btn.getAttribute('data-docomo');
+spendInput.value = btn.getAttribute('data-spend');
+updateDocomoDisabled();
+calc();
+window.scrollTo({top: document.querySelector('.calc').offsetTop - 10, behavior: 'smooth'});
+});
+});
+
+// --- Carrier change ---
+function updateDocomoDisabled(){
+var carrier = 'docomo';
+document.querySelectorAll('input[name=carrier]').forEach(function(r){ if (r.checked) carrier = r.value; });
+docomoInput.disabled = (carrier !== 'docomo');
+}
+document.querySelectorAll('input[name=carrier]').forEach(function(r){
+r.addEventListener('change', function(){ updateDocomoDisabled(); calc(); });
+});
+
+['customFee','customRate','customThreshold','customBonus'].forEach(function(id){
+document.getElementById(id).addEventListener('input', calc);
+});
+docomoInput.addEventListener('input', calc);
+spendInput.addEventListener('input', calc);
+dpaiCheck.addEventListener('change', calc);
+updateDocomoDisabled();
+calc();
+})();
+</script>
+</body>
+</html>
