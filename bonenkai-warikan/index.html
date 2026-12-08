@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>忘年会割り勘シミュレーター｜役職別の傾斜つき会費を一発計算</title>
+<meta name="description" content="忘年会の会費を役職別に傾斜つきで計算。総額と人数を入れるだけで、部長・中堅・若手・新人の1人あたり会費と集金文面がその場で出ます。100円単位の丸めと端数調整にも対応。">
+<link rel="canonical" href="https://ideaavailable.github.io/bonenkai-warikan/">
+<meta property="og:title" content="忘年会割り勘シミュレーター｜役職別の傾斜つき会費を一発計算">
+<meta property="og:description" content="忘年会の会費を役職別に傾斜つきで計算。総額と人数を入れるだけで、部長・中堅・若手・新人の1人あたり会費と集金文面がその場で出ます。100円単位の丸めと端数調整にも対応。">
+<meta property="og:url" content="https://ideaavailable.github.io/bonenkai-warikan/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+table.plan td.num{text-align:right;font-variant-numeric:tabular-nums}
+table.plan td.plus{color:var(--accent-dark);font-weight:700}
+table.plan td.minus{color:#b3261e}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+border-radius:10px;font-variant-numeric:tabular-nums}
+.calc.unit{font-size:14px;color:var(--muted);margin-left:6px}
+.calc select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.preset-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:#eef6f3;color:var(--accent-dark)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.role-box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.role-box.role-name{font-weight:800;font-size:15px}
+.role-box.role-fields{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.role-box.role-fields label{margin:0;font-size:12px;color:var(--muted);font-weight:700}
+.role-box.role-fields input{width:86px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-variant-numeric:tabular-nums}
+.role-box.role-fields.fld{display:flex;flex-direction:column;gap:2px}
+.check-row{margin-top:16px;font-size:14px}
+.check-row input{accent-color:var(--accent);margin-right:6px;transform:scale(1.2)}
+.check-row.hint{font-size:12px;color:var(--muted);margin-top:4px;padding-left:26px}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:24px;font-variant-numeric:tabular-nums}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.result.subhead{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:12px 0 2px}
+.verdict{margin-top:16px;border-radius:10px;padding:16px 18px;font-size:16px;font-weight:800;line-height:1.6}
+.verdict.good{background:#eef6f3;border:1px solid var(--accent);color:var(--accent-dark)}
+.verdict.flat{background:#f3f1ec;border:1px solid var(--line);color:var(--ink)}
+.verdict small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.msgbox{background:#f3f1ec;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+font-size:14px;white-space:pre-wrap;line-height:1.8;margin-top:10px}
+.copy-btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;border:none;
+border-radius:8px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}
+.copy-btn:hover{background:var(--accent-dark)}
+.copy-done{font-size:13px;color:var(--accent-dark);font-weight:700;margin-left:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.role-grid{grid-template-columns:1fr}
+.calc input[type=number]{width:150px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"忘年会割り勘シミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">BONENKAI SPLIT CALCULATOR</div>
+<h1>忘年会割り勘シミュレーター</h1>
+<p class="lead">忘年会の会費を、役職別の「傾斜」つきで一発計算。総額と人数を入れるだけで、部長・中堅・若手・新人の1人あたり会費が出ます。100円単位の丸めと端数調整、集金文面のコピーまで、幹事の仕事をここだけで終わらせます。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">忘年会シーズン真っ只中 — 2026年も残り</div>
+<div class="days"><span id="cd-days">--</span><small> 日</small></div>
+</div>
+<div style="font-size:13px;opacity:.85">今日は <span id="todayLabel">12月8日（火）</span><br>会費の案内は、開催の1週間前までが目安です</div>
+</div>
+
+<section>
+<h2>割り勘のシミュレーター</h2>
+<div class="card calc">
+<label for="totalInput">会計の総額（税・サービス料込み）</label>
+<input type="number" id="totalInput" min="0" max="10000000" value="30000" inputmode="numeric"><span class="unit">円</span>
+
+<label>傾斜のパターン</label>
+<div class="preset-row" id="presetRow">
+<button type="button" class="preset-btn active" data-preset="standard">傾斜（標準）</button>
+<button type="button" class="preset-btn" data-preset="strong">傾斜（強め）</button>
+<button type="button" class="preset-btn" data-preset="even">均等割り</button>
+<button type="button" class="preset-btn" data-preset="free">新人無料</button>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:4px" id="presetDesc">部長150％・中堅100％・若手80％・新人50％。よくある会社の慣習に近い配分です。下の人数と比率は自由に変えられます。</p>
+
+<label>役職ごとの人数と負担率</label>
+<div class="role-grid" id="roleGrid"></div>
+<p style="font-size:13px;color:var(--muted);margin-top:8px">負担率は「基本料金（総額÷人数）」に対する割合です。たとえば部長150％なら、均等割りより1.5倍多く払います。人数が0の役職は計算から外れます。</p>
+
+<label for="roundUnit">丸め単位</label>
+<select id="roundUnit">
+<option value="100" selected>100円単位</option>
+<option value="10">10円単位</option>
+<option value="1">1円単位（丸めなし）</option>
+</select>
+<label for="roundMode">丸め方</label>
+<select id="roundMode">
+<option value="floor" selected>切り捨て（集めすぎない）</option>
+<option value="ceil">切り上げ（不足が出ない）</option>
+<option value="round">四捨五入</option>
+</select>
+
+<div class="check-row">
+<label style="margin:0;font-weight:400"><input type="checkbox" id="adjustTopCheck" checked>端数を最上位の人の会費に上乗せして、集金合計を総額とぴったり合わせる</label>
+<div class="hint">丸めで出た差額を、最上位の人の会費に乗せます。チェックを外すと、差額は「幹事の負担分」として表示します（小銭のやりとりがなくなります）。</div>
+</div>
+
+<div class="result" id="resultArea">
+<div class="subhead">1人あたりの会費</div>
+<table class="plan" id="resultTable">
+<thead><tr><th>役職</th><th>人数</th><th>負担率</th><th style="text-align:right">1人あたり</th><th style="text-align:right">小計</th></tr></thead>
+<tbody id="resultBody"></tbody>
+</table>
+<div class="row"><span>集金合計</span><span class="val" id="resSum">—</span></div>
+<div class="row"><span>会計の総額</span><span class="val" id="resTotal">—</span></div>
+<div class="row"><span>差額（幹事の負担分）</span><span class="val" id="resDiff">—</span></div>
+<div class="total"><span>均等割りなら1人</span><span class="val" id="resEven">—</span></div>
+<div class="verdict good" id="verdict">計算結果が出ました。<small>下の集金文面をコピーして、そのまま送れます。</small></div>
+<p class="note" id="resNote"></p>
+</div>
+
+<div class="subhead" style="font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin:18px 0 2px">集金文面（コピーしてそのまま送れます）</div>
+<div class="msgbox" id="msgBox"></div>
+<button type="button" class="copy-btn" id="copyBtn">文面をコピーする</button><span class="copy-done" id="copyDone"></span>
+</div>
+</section>
+
+<section>
+<h2>傾斜の相場（負担率の目安）</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">傾斜の割合に全国共通のルールはありません。会社や部署の慣習が最優先ですが、迷ったときの目安はこちらです。</p>
+<table class="plan">
+<thead><tr><th>立場</th><th>負担率の目安</th><th>基本料金5,000円のとき</th></tr></thead>
+<tbody>
+<tr><td>新人</td><td>0〜50％</td><td class="num">0〜2,500円</td></tr>
+<tr><td>若手社員</td><td>50〜100％</td><td class="num">2,500〜5,000円</td></tr>
+<tr><td>中堅社員</td><td>80〜120％</td><td class="num">4,000〜6,000円</td></tr>
+<tr><td>部長層</td><td>100〜200％</td><td class="num">5,000〜10,000円</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">たとえば総額30,000円・6名（部長1・中堅2・若手3）の忘年会を、部長150％・中堅100％・若手80％で割ると、<strong>部長8,000円・中堅5,000円・若手4,000円</strong>になります。上のシミュレーターの初期値がちょうどこの例です。</p>
+</div>
+</section>
+
+<section>
+<h2>幹事の進め方 5ステップ</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>総額を確定する。</strong>店に払う金額（税・サービス料込み）を使います。見積もりの段階なら、コース料金×人数＋ドリンク代の見込みで仮計算しておきます。</li>
+<li><strong>人数と役職の内訳を数える。</strong>幹事も人数に入れます。欠席が決まっている人は、最初から数に入れません。</li>
+<li><strong>上のシミュレーターで金額を出す。</strong>傾斜のパターンを選び、人数と比率を合わせるだけ。100円単位の丸めと端数調整は自動です。</li>
+<li><strong>一番多く払う人に先に見せる。</strong>金額を全員に送る前に、部長など負担の重い人に案を見せて了承をもらいます。幹事が独断で負担割合を決めないのが、スムーズに進める条件です。</li>
+<li><strong>集金文面をコピーして一斉送信。</strong>上の文面をそのまま使えます。支払い方法（現金・PayPayなど）と期限を書き添えると、回収が早くなります。</li>
+</ol>
+<div class="warn"><strong>当日、会計が変わったら：</strong>確定した会計額を総額に入れ直すと、金額が再計算されます。追加注文で総額が増えた分は、同じ傾斜で割り直すのが公平です。差額だけ幹事が立て替えて、後で精算する手もあります。</div>
+</div>
+</section>
+
+<section>
+<h2>幹事の強い味方 — ビンゴ・景品</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">会費の計算が終わったら、次は余興の準備。ビンゴ大会の定番グッズと、目録で渡せる景品セットです。価格・在庫は変動します。購入前に商品ページで最新の価格をご確認ください。</p>
+<div class="book">
+<div class="info">
+<div class="title">シャンディニー 手動式ビンゴマシーンセット（ビンゴカード・番号ボール付き）</div>
+<div class="meta">コンパクトな手動式ビンゴマシーン。番号付きボール（1〜75）とビンゴカード、トレイのセット。忘年会・新年会・クリスマス会の余興に。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0DGF63BLS?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<div class="book">
+<div class="info">
+<div class="title">景品ゲッチュ 景品セット（ハーゲンダッツ スペシャルセレクトBOX）目録パネル</div>
+<div class="meta">目録とパネルで渡せる景品セット。現物を持ち帰らせる必要がなく、幹事の荷物になりません。忘年会・二次会・ゴルフコンペの景品に。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0BM8TZW3R?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25BF%2598%25E5%25B9%25B4%25E4%25BC%259A%2520%25E6%2599%25AF%25E5%2593%2581%2F" target="_blank" rel="nofollow noopener">
+楽天市場で忘年会の景品を探す
+<small>目録セットやお菓子のアソートなど、予算別に探せます</small>
+</a>
+<a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%2593%25E3%2583%25B3%25E3%2582%25B4%25E3%2582%25B2%25E3%2583%25BC%25E3%2583%25A0%2520%25E5%25BF%2598%25E5%25B9%25B4%25E4%25BC%259A%2F" target="_blank" rel="nofollow noopener">
+楽天市場でビンゴゲームを探す
+<small>ビンゴマシーンやビンゴカードのセットをチェックできます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">新人は0円にしてもいいですか？</div>
+<div class="a">会社や部署の慣習によります。新人を0円にする会社もあれば、半額程度にする会社もあります。0円にする場合は「新人無料」プリセットを選んでください。ただし、新人本人が「申し訳ない」と感じることもあるので、事前に上司や先輩と相談して決めるのが無難です。</div>
+</div>
+<div class="faq">
+<div class="q">傾斜をつけるのは失礼になりませんか？</div>
+<div class="a">日本の会社の忘年会では、上司が多く払う「傾斜」は広く行われている慣習です。むしろ、若手・新人に均等割りを求めるほうが負担感が大きくなります。金額を決めたら、一番多く払う人に先に見せて了承をもらうと、後からの不満が出にくくなります。</div>
+</div>
+<div class="faq">
+<div class="q">幹事も会費を払いますか？</div>
+<div class="a">基本的には参加者の一人として払います。ただし、丸めで出た差額（数百円程度）を幹事が負担する慣習があります。このシミュレーターでは、チェックを外すと差額が「幹事の負担分」として表示されます。</div>
+</div>
+<div class="faq">
+<div class="q">当日、会計が見積もりと違ったらどうしますか？</div>
+<div class="a">確定した会計額を総額に入れ直して再計算するのが公平です。追加注文などで増えた分も、同じ傾斜で割り直してください。集金が済んでいる場合は、差額だけを同じ比率で追加請求するか、幹事が立て替えて後日精算します。</div>
+</div>
+<div class="faq">
+<div class="q">二次会も同じように計算できますか？</div>
+<div class="a">できます。二次会の総額と参加人数を入れ直してください。二次会は参加者が変わることが多いので、人数と役職の内訳を入れ直すのを忘れずに。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>計算結果は目安です。傾斜の割合に決まりはなく、会社や部署の慣習・上司の意向が最優先です。金額を全員に送る前に、負担の重い人に確認してください。</li>
+<li>丸めの差額は幹事が負担するか、最上位の人の会費に上乗せするか、どちらかを事前に決めておくとトラブルになりません。</li>
+<li>領収書や経費精算の扱いは会社ごとに違います。会社負担の有無や精算方法は、経理のルールを確認してください。</li>
+<li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格をご確認ください。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの計算結果は目安であり、実際の会費の合意を保証するものではありません。傾斜の相場は、飲み会の傾斜計算に関する公開記事（split-the-bill.app）の解説に基づきます（2026年12月8日時点）。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/xmas-gift-sim/">クリスマスプレゼント予算シミュレーター</a> ／ <a href="https://ideaavailable.github.io/fuyu-bonus-sim/">冬のボーナス 手取りシミュレーター</a> ／ <a href="https://ideaavailable.github.io/nenmatsu-kanpu/">年末調整 還付金シミュレーター</a> ／ <a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to 2026-12-31 ---
+var T = new Date(2026, 11, 31, 23, 59, 59);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+document.getElementById('cd-days').textContent = d;
+}
+tick();
+
+// --- Today label ---
+var now = new Date();
+var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+document.getElementById('todayLabel').textContent =
+(now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+// --- Roles ---
+var ROLES = [
+{id:'senior', name:'部長・役員', count:1, ratio:150},
+{id:'mid', name:'中堅・先輩', count:2, ratio:100},
+{id:'junior', name:'若手', count:3, ratio:80},
+{id:'newbie', name:'新人', count:0, ratio:50}
+];
+var PRESETS = {
+standard:{ratios:[150,100,80,50], desc:'部長150％・中堅100％・若手80％・新人50％。よくある会社の慣習に近い配分です。下の人数と比率は自由に変えられます。'},
+strong:{ratios:[200,120,70,30], desc:'部長200％・中堅120％・若手70％・新人30％。上司の負担を重くした配分です。下の人数と比率は自由に変えられます。'},
+even:{ratios:[100,100,100,100], desc:'全員100％の均等割りです。役職に関係なく、1人あたり同じ金額になります。'},
+free:{ratios:[150,100,80,0], desc:'部長150％・中堅100％・若手80％・新人0％（無料）。新人を招待する形の配分です。'}
+};
+var currentPreset = 'standard';
+
+var grid = document.getElementById('roleGrid');
+ROLES.forEach(function(r){
+var box = document.createElement('div');
+box.className = 'role-box';
+box.innerHTML =
+'<div class="role-name">' + r.name + '</div>' +
+'<div class="role-fields">' +
+'<div class="fld"><label>人数</label><input type="number" id="count-' + r.id + '" min="0" max="99" value="' + r.count + '" inputmode="numeric"></div>' +
+'<div class="fld"><label>負担率</label><input type="number" id="ratio-' + r.id + '" min="0" max="500" value="' + r.ratio + '" inputmode="numeric"><span class="unit">％</span></div>' +
+'</div>';
+grid.appendChild(box);
+});
+
+var totalInput = document.getElementById('totalInput');
+var roundUnit = document.getElementById('roundUnit');
+var roundMode = document.getElementById('roundMode');
+var adjustTopCheck = document.getElementById('adjustTopCheck');
+
+function fmt(n){ return Math.round(n).toLocaleString('ja-JP') + '円';}
+
+function roundTo(v, unit, mode){
+if (unit <= 1) return Math.round(v);
+if (mode === 'floor') return Math.floor(v / unit) * unit;
+if (mode === 'ceil') return Math.ceil(v / unit) * unit;
+return Math.round(v / unit) * unit;
+}
+
+function getGroups(){
+return ROLES.map(function(r){
+return {
+name: r.name,
+count: Math.max(0, Math.min(99, parseInt(document.getElementById('count-' + r.id).value, 10) || 0)),
+ratio: Math.max(0, Math.min(500, parseInt(document.getElementById('ratio-' + r.id).value, 10) || 0))
+};
+});
+}
+
+function calc(){
+var total = Math.max(0, Math.min(10000000, parseInt(totalInput.value, 10) || 0));
+var unit = parseInt(roundUnit.value, 10);
+var mode = roundMode.value;
+var adjustTop = adjustTopCheck.checked;
+var groups = getGroups();
+var people = 0, weight = 0;
+groups.forEach(function(g){ people += g.count; weight += g.count * g.ratio;});
+
+var body = document.getElementById('resultBody');
+var verdict = document.getElementById('verdict');
+var note = document.getElementById('resNote');
+var msgBox = document.getElementById('msgBox');
+
+if (people === 0 || total === 0 || weight === 0){
+body.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">総額と、人数が1人以上の役職を入力してください。</td></tr>';
+document.getElementById('resSum').textContent = '—';
+document.getElementById('resTotal').textContent = '—';
+document.getElementById('resDiff').textContent = '—';
+document.getElementById('resEven').textContent = '—';
+verdict.className = 'verdict flat';
+verdict.innerHTML = 'まだ計算できません。<small>総額と人数を入力すると、ここに結果が出ます。</small>';
+note.textContent = '';
+msgBox.textContent = '';
+return;
+}
+
+var base = total / weight;
+var rows = groups.filter(function(g){ return g.count > 0;}).map(function(g){
+var raw = base * g.ratio;
+var per = roundTo(raw, unit, mode);
+return {name:g.name, count:g.count, ratio:g.ratio, raw:raw, per:per, sub:per * g.count};
+});
+var sum = 0;
+rows.forEach(function(r){ sum += r.sub;});
+var residual = total - sum;
+
+// 端数調整：最上位の人の会費に上乗せ
+var topAdjusted = false, topNote = '';
+if (adjustTop && residual!== 0 && rows.length > 0){
+var top = rows[0];
+if (top.count === 1){
+top.per += residual;
+top.sub = top.per;
+topAdjusted = true;
+} else {
+topNote = '※ 端数調整として、' + top.name + 'のうち1名に ' + fmt(Math.abs(residual)) + ' を上乗せしています（残りの' + top.name + 'は ' + fmt(top.per) + ' のままです）。集金合計は総額と一致します。';
+top.sub += residual;
+}
+sum = total;
+}
+
+var html = '';
+rows.forEach(function(r, i){
+var perText = fmt(r.per);
+if (topAdjusted && i === 0) perText += ' ※';
+html += '<tr' + (i === 0? ' class="hl"': '') + '><td>' + r.name + '</td><td>' + r.count + '名</td><td>' + r.ratio + '％</td><td class="num">' + perText + '</td><td class="num">' + fmt(r.sub) + '</td></tr>';
+});
+body.innerHTML = html;
+
+document.getElementById('resSum').textContent = fmt(sum);
+document.getElementById('resTotal').textContent = fmt(total);
+var diff = total - sum;
+var diffEl = document.getElementById('resDiff');
+if (diff === 0){
+diffEl.textContent = '0円（ぴったり）';
+} else if (diff > 0){
+diffEl.textContent = fmt(diff) + '（幹事が負担）';
+} else {
+diffEl.textContent = '−' + fmt(Math.abs(diff)).replace('円','') + '円（幹事が返金）';
+}
+var even = roundTo(total / people, 100, 'floor');
+document.getElementById('resEven').textContent = fmt(even) + '（' + people + '名で割った場合）';
+
+if (topAdjusted){
+verdict.className = 'verdict good';
+verdict.innerHTML = '合計が総額とぴったり合いました。<small>' + rows[0].name + 'の会費に端数調整 ' + fmt(residual) + ' を含めています（※印）。下の集金文面をコピーして、そのまま送れます。</small>';
+} else if (residual!== 0 &&!adjustTop){
+verdict.className = 'verdict flat';
+verdict.innerHTML = '計算できました。差額 ' + fmt(residual) + ' は幹事の負担分です。<small>小銭のやりとりをなくすため、100円単位で切り捨てています。チェックを入れると、差額を最上位の人の会費に上乗せできます。</small>';
+} else {
+verdict.className = 'verdict good';
+verdict.innerHTML = '合計が総額とぴったり合いました。<small>丸めの差額はありません。下の集金文面をコピーして、そのまま送れます。</small>';
+}
+note.textContent = topNote;
+
+// 集金文面
+var lines = [];
+lines.push('');
+lines.push('総額' + total.toLocaleString('ja-JP') + '円を、役職別に割り振りました。');
+rows.forEach(function(r){
+lines.push('・' + r.name + '：' + Math.round(r.per).toLocaleString('ja-JP') + '円 × ' + r.count + '名');
+});
+if (topAdjusted){
+lines.push('※' + rows[0].name + 'の会費には、端数調整 ' + residual.toLocaleString('ja-JP') + '円を含めています。');
+} else if (topNote){
+lines.push(topNote);
+}
+lines.push('集金合計 ' + sum.toLocaleString('ja-JP') + '円（総額と' + (diff === 0? '一致': 'の差額 ' + Math.abs(diff).toLocaleString('ja-JP') + '円は幹事が負担') + '）');
+lines.push('お手数ですが、開催日までに幹事までお支払いをお願いします。');
+msgBox.textContent = lines.join('\n');
+}
+
+// --- Preset buttons ---
+document.querySelectorAll('#presetRow.preset-btn').forEach(function(btn){
+btn.addEventListener('click', function(){
+document.querySelectorAll('#presetRow.preset-btn').forEach(function(b){ b.classList.remove('active');});
+btn.classList.add('active');
+currentPreset = btn.getAttribute('data-preset');
+var p = PRESETS[currentPreset];
+document.getElementById('presetDesc').textContent = p.desc;
+ROLES.forEach(function(r, i){
+document.getElementById('ratio-' + r.id).value = p.ratios[i];
+});
+calc();
+});
+});
+
+['totalInput','roundUnit','roundMode'].forEach(function(id){
+document.getElementById(id).addEventListener('input', calc);
+document.getElementById(id).addEventListener('change', calc);
+});
+adjustTopCheck.addEventListener('change', calc);
+ROLES.forEach(function(r){
+document.getElementById('count-' + r.id).addEventListener('input', calc);
+document.getElementById('ratio-' + r.id).addEventListener('input', calc);
+});
+
+// --- Copy button ---
+document.getElementById('copyBtn').addEventListener('click', function(){
+var text = document.getElementById('msgBox').textContent;
+var done = document.getElementById('copyDone');
+function ok(){ done.textContent = 'コピーしました'; setTimeout(function(){ done.textContent = '';}, 2500);}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(ok, function(){ fallback();});
+} else { fallback();}
+function fallback(){
+var ta = document.createElement('textarea');
+ta.value = text; document.body.appendChild(ta); ta.select();
+try { document.execCommand('copy'); ok();} catch(e){}
+document.body.removeChild(ta);
+}
+});
+
+calc();
+})();
+</script>
+</body>
+</html>
