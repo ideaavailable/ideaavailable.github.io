@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クリスマスケーキ予約シミュレーター 2026｜締切チェックと号数・予算計算</title>
+<meta name="description" content="クリスマスケーキの予約締切を、受取日別にチェック。セブン・ファミマ・ローソン・シャトレーゼ・コージーコーナーの締切一覧と残り時間、人数に合った号数と予算の目安がその場で分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/xmas-cake-yoyaku/">
+<meta property="og:title" content="クリスマスケーキ予約シミュレーター 2026｜締切チェックと号数・予算計算">
+<meta property="og:description" content="クリスマスケーキの予約締切を、受取日別にチェック。セブン・ファミマ・ローソン・シャトレーゼ・コージーコーナーの締切一覧と残り時間、人数に合った号数と予算の目安がその場で分かります。">
+<meta property="og:url" content="https://ideaavailable.github.io/xmas-cake-yoyaku/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+.countdown.next-deadline{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+table.plan td.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.badge.ok{background:#eef6f3;color:var(--accent-dark);border:1px solid var(--accent)}
+.badge.soon{background:#fdf6ec;color:#8a5a00;border:1px solid #e8d9bd}
+.badge.over{background:#f7f1f1;color:#b3261e;border:1px solid #e5c5c5}
+.badge.na{background:#f3f1ec;color:var(--muted);border:1px solid var(--line)}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+border-radius:10px;font-variant-numeric:tabular-nums}
+.calc.unit{font-size:14px;color:var(--muted);margin-left:6px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.preset-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:#eef6f3;color:var(--accent-dark)}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:24px;font-variant-numeric:tabular-nums}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.verdict{margin-top:16px;border-radius:10px;padding:16px 18px;font-size:16px;font-weight:800;line-height:1.6}
+.verdict.good{background:#eef6f3;border:1px solid var(--accent);color:var(--accent-dark)}
+.verdict.warn{background:#fdf6ec;border:1px solid var(--warn-line);color:#7a5200}
+.verdict.bad{background:#f7f1f1;border:1px solid #e5c5c5;color:#8c1d1d}
+.verdict small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.calc input[type=number]{width:150px}
+table.plan{font-size:13px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"クリスマスケーキ予約シミュレーター 2026","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">CHRISTMAS CAKE RESERVATION CHECKER 2026</div>
+<h1>クリスマスケーキ予約シミュレーター 2026</h1>
+<p class="lead">「まだ予約できる？」「何号を買えばいい？」を、その場で解決します。受取日を選ぶとセブン・ファミマ・ローソン・シャトレーゼ・コージーコーナーの締切が一覧で出ます。人数を入れると、おすすめの号数と予算の目安も分かります。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">クリスマスまであと</div>
+<div class="days"><span id="cd-days">--</span><small> 日</small></div>
+</div>
+<div class="next-deadline" id="nextDeadline">今日は <span id="todayLabel">12月9日（水）</span></div>
+</div>
+
+<section>
+<h2>受取日を選んで、締切をチェック</h2>
+<div class="card calc">
+<label>ケーキを受け取る日</label>
+<div class="preset-row" id="pickupRow">
+<button type="button" class="preset-btn" data-day="19">12/19（金）</button>
+<button type="button" class="preset-btn" data-day="20">12/20（土）</button>
+<button type="button" class="preset-btn" data-day="21">12/21（日）</button>
+<button type="button" class="preset-btn" data-day="22">12/22（月）</button>
+<button type="button" class="preset-btn" data-day="23">12/23（火）</button>
+<button type="button" class="preset-btn active" data-day="24">12/24（木）</button>
+<button type="button" class="preset-btn" data-day="25">12/25（金）</button>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:4px">コンビニ各社は、受取日によって締切が変わります（19〜23日受取と、24・25日受取で締切が別）。受け取る日を選ぶと、その日に受け取れる予約方法だけが表示されます。</p>
+
+<div class="result">
+<table class="plan" id="deadlineTable">
+<thead><tr><th>お店・予約方法</th><th>予約締切</th><th>状態</th></tr></thead>
+<tbody id="deadlineBody"></tbody>
+</table>
+<div class="verdict good" id="deadlineVerdict"></div>
+<p class="note" id="deadlineNote">締切は2026年12月6日時点の各社公式発表・報道まとめに基づきます。商品によって締切が異なる場合があります。予約前に、必ず各社の公式ページで最新の締切をご確認ください。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>人数から、号数と予算の目安</h2>
+<div class="card calc">
+<label for="peopleInput">一緒に食べる人数（大人・子どもあわせて）</label>
+<input type="number" id="peopleInput" min="1" max="12" value="4" inputmode="numeric"><span class="unit">人</span>
+
+<div class="result" id="sizeResult">
+<div class="row"><span>おすすめの号数</span><span class="val" id="sizeName">—</span></div>
+<div class="row"><span>直径の目安</span><span class="val" id="sizeDia">—</span></div>
+<div class="row"><span>1人あたりの予算目安</span><span class="val">650〜1,460円</span></div>
+<div class="total"><span>予算の目安（合計）</span><span class="val" id="sizeBudget">—</span></div>
+<div class="verdict good" id="sizeVerdict"></div>
+<p class="note">1人あたり650〜1,460円は、5号ケーキの実勢価格（2,600〜5,800円）を4人で割った目安です。号数・お店・苺などの材料で価格は大きく変わります。子どもが小さい場合は、ひと回り小さめでも十分なことが多いです。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>号数・人数・価格の目安表</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">「号」は直径の目安で、1号 ≒ 3cmです。人数は各社の表示を並べた目安で、お店によって書き方が少し違います。迷ったら、直径（cm）で見比べるのが確実です。</p>
+<table class="plan">
+<thead><tr><th>号数</th><th>直径</th><th>人数の目安</th><th>価格の目安（税込）</th></tr></thead>
+<tbody>
+<tr><td><strong>3号</strong></td><td>約9cm</td><td>1〜2人</td><td>1,620円〜（セブン‐イレブンは3号7種すべて1,620円）</td></tr>
+<tr><td><strong>4号</strong></td><td>約12cm</td><td>2〜4人</td><td>3,000円台〜5,400円程度</td></tr>
+<tr class="hl"><td><strong>5号</strong></td><td>約15cm</td><td>4〜6人</td><td>2,600〜5,800円</td></tr>
+<tr><td><strong>6号</strong></td><td>約18cm</td><td>6〜8人</td><td>5,000円台〜（店舗により大きく異なる）</td></tr>
+<tr><td><strong>7号</strong></td><td>約21cm</td><td>8〜10人</td><td>6,000円台〜（店舗により大きく異なる）</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">4人家族なら<strong>5号（直径約15cm）が目安</strong>です。同じ5号でも、飾りのないシンプルなショートケーキは2,600円、苺たっぷりのデコレーションケーキは5,800円台と、2倍以上の差があります。4号は5号の面積の約64％しかないので、「少し足りないかも」と思ったら5号にするのが無難です。</p>
+</div>
+</section>
+
+<section>
+<h2>店頭予約に間に合わなかったら — 通販の冷凍ケーキ</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">冷凍ケーキなら、店頭の締切を過ぎても注文できることがあります。ただし冷凍庫に20cm角・高さ10cmほどの空きが必要で、解凍に8〜14時間かかります。24日の夕食に出すなら、24日の朝までに冷蔵庫へ移す計算で届くものを選んでください。価格・在庫は変動します。購入前に商品ページで最新の価格とお届け日をご確認ください。</p>
+<div class="book">
+<div class="info">
+<div class="title">クリスマスドゥーブル 5号（直径15cm）冷凍ケーキ</div>
+<div class="meta">北海道の人気チーズケーキ「ドゥーブルフロマージュ」のクリスマス仕様。オーナメント・ロウソク付き。解凍時間10〜14時間。4〜6人向けの5号サイズです。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0G1JV2GX2?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<div class="book">
+<div class="info">
+<div class="title">パティスリー天使のおくりもの ホワイトベリー 5号 冷凍ケーキ（クリスマス柊付き）</div>
+<div class="meta">北海道産生クリームを使ったベリーのショートケーキ。クリスマス飾り付き。解凍時間12時間。4〜6人向けの5号サイズです。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B09LCPFB7X?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25AD%2F" target="_blank" rel="nofollow noopener">
+楽天市場でクリスマスケーキを探す
+<small>冷凍ケーキや地方の人気店のケーキも探せます</small>
+</a>
+<a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%25E3%2582%25B1%25E3%2583%25BC%25E3%2582%25AD%2520%25E5%2586%25B7%25E5%2587%258D%2F" target="_blank" rel="nofollow noopener">
+楽天市場で冷凍のクリスマスケーキを探す
+<small>お届け日の指定ができる商品を選ぶと安心です</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>予約の進め方 5ステップ</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>食べる日と人数を決める。</strong>24日か25日か、週末か。大人と子どもの人数も数えます。帰省先で食べるなら、帰省先の近くの店舗か宅配にします。</li>
+<li><strong>号数を決める。</strong>上のシミュレーターで人数を入れると、おすすめの号数が出ます。大人4人なら5号（約15cm）が目安です。</li>
+<li><strong>受取日を選んで、締切をチェックする。</strong>このページの一番上のチェッカーで、受取日ごとの締切を確認します。締切が近い方法から先に検討してください。</li>
+<li><strong>お店と予約方法を決めて、早めに予約する。</strong>人気のケーキは、締切の前に売り切れることがあります。支払い方法（店頭払い・事前決済）はお店によって違います。</li>
+<li><strong>受け取り日時と解凍時間を確認する。</strong>店頭受取は、指定の時間以降（セブン‐イレブンは14:00以降など）です。冷凍ケーキは解凍に8〜14時間かかるので、食べる日の前日までに冷蔵庫へ移します。</li>
+</ol>
+<div class="warn"><strong>早割はほぼ終了しています：</strong>コンビニ3社の早割は12月1日までに締め切られました。今から予約する場合は、通常価格での予約になります。シャトレーゼや不二家など、チェーン店のキャンペーン（予約特典など）は12月中旬まで続くものもあります。</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">クリスマスケーキの予約は、いつまで間に合いますか？</div>
+<div class="a">お店と受取日によって違います。2026年は、ローソンの店頭予約（19品）が12月10日18:00、シャトレーゼのWeb予約が12月14日21:00、セブン‐イレブンの店頭予約は12月19日まで（24・25日受取分）です。受取日をこのページのチェッカーで選ぶと、まだ間に合う方法が分かります。</div>
+</div>
+<div class="faq">
+<div class="q">4人家族なら何号のケーキがいいですか？</div>
+<div class="a">5号（直径約15cm）が目安です。4〜6人向けと表示されることが多いサイズです。子どもが小さい場合や、ほかにデザートがある場合は4号（約12cm）でも十分なことがあります。</div>
+</div>
+<div class="faq">
+<div class="q">コンビニのケーキとケーキ屋さんのケーキ、どちらがいいですか？</div>
+<div class="a">受け取りやすさと価格ではコンビニ、味や見た目の特別感ではケーキ屋さん・百貨店が有利です。同じ5号でも、コンビニのシンプルなショートケーキは2,600円、苺たっぷりのデコレーションケーキは5,800円台と価格差が大きいので、予算と好みで選んでください。</div>
+</div>
+<div class="faq">
+<div class="q">冷凍ケーキは当日食べられますか？</div>
+<div class="a">解凍に8〜14時間かかるので、届いたその日の夕食に出すのは難しいことがあります。24日の夕食に出すなら、24日の朝までに冷蔵庫へ移すか、前日に届くよう注文してください。解凍後は48時間以内に食べるのが目安です。</div>
+</div>
+<div class="faq">
+<div class="q">予約なしで当日買えますか？</div>
+<div class="a">当日販売があるお店もありますが、種類や数が限られ、売り切れることも多いです。確実に欲しいケーキがある場合は、締切までに予約するのがおすすめです。コンビニでは当日分のケーキを店頭で売ることもありますが、在庫は店舗次第です。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>このページの締切・価格は、2026年12月6日時点の各社公式発表と報道まとめに基づく目安です。商品・店舗・地域によって締切が異なる場合があります。予約前に、必ず各社の公式ページで最新の情報をご確認ください。</li>
+<li>価格は税込表示の目安です。店舗・地域・キャンペーンによって変わります。</li>
+<li>アレルギー表示（卵・乳・小麦など）は、商品ページや店頭で必ずご確認ください。ローソンには卵・乳・小麦を使わないケーキもあります。</li>
+<li>冷凍ケーキは、冷凍庫の空き（20cm角・高さ10cmほど）と解凍時間（8〜14時間）を事前に確認してください。</li>
+<li>商品の価格・在庫は変動します。購入前に商品ページで最新の価格をご確認ください。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの計算結果は目安であり、実際の予約可否・価格を保証するものではありません。締切の一覧は、汐塾「クリスマスケーキ2026の予約締切」（2026年12月6日更新、共同通信PRワイヤー掲載）および各社公式ページ、くらコツ「クリスマスケーキ予約 2026」に基づきます（2026年12月9日時点）。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/xmas-gift-sim/">クリスマスプレゼント予算シミュレーター</a> ／ <a href="https://ideaavailable.github.io/bonenkai-warikan/">忘年会割り勘シミュレーター</a> ／ <a href="https://ideaavailable.github.io/osechi-sim/">おせち予約シミュレーター 2027</a> ／ <a href="https://ideaavailable.github.io/fuyu-bonus-sim/">冬のボーナス 手取りシミュレーター</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to Christmas ---
+var T = new Date(2026, 11, 25, 23, 59, 59);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+document.getElementById('cd-days').textContent = d;
+}
+tick();
+
+// --- Today label ---
+var now = new Date();
+var wd = ['日','月','火','水','木','金','土'][now.getDay()];
+document.getElementById('todayLabel').textContent =
+(now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+
+// --- Deadlines (2026, JST) ---
+// early = deadline when pickup is 12/19-12/23, late = deadline when pickup is 12/24-12/25
+var METHODS = [
+{shop:'セブン‐イレブン', method:'店頭予約', early:new Date(2026,11,16,23,59), late:new Date(2026,11,19,23,59), earlyLabel:'12月16日（水）', lateLabel:'12月19日（土）', note:'19〜23日受取分は12/16まで、24・25日受取分は12/19まで。商品により締切が異なります。'},
+{shop:'セブン‐イレブン', method:'7NOW（アプリ予約）', early:new Date(2026,11,17,10,29), late:new Date(2026,11,20,10,29), earlyLabel:'12月17日（木）10:29', lateLabel:'12月20日（日）10:29', note:'19〜23日受取分は12/17 10:29、24・25日受取分は12/20 10:29まで。一部商品は対象外。'},
+{shop:'ファミリーマート', method:'店頭・オンライン', early:new Date(2026,11,16,9,0), late:new Date(2026,11,20,9,0), earlyLabel:'12月16日（水）9:00', lateLabel:'12月20日（日）9:00', note:'区分A（人気商品）の締切。区分Bは12/16 9:00、区分Cは12/14（月）9:00まで。'},
+{shop:'ローソン', method:'店頭予約（苺のショートケーキなど8品）', early:new Date(2026,11,15,18,0), late:new Date(2026,11,18,18,0), earlyLabel:'12月15日（火）18:00', lateLabel:'12月18日（金）18:00', note:'19〜22日受取分は12/15 18:00、23〜25日受取分は12/18 18:00まで。'},
+{shop:'ローソン', method:'店頭予約（その他19品）', single:new Date(2026,11,10,18,0), singleLabel:'12月10日（木）18:00', note:'受取日に関わらず12/10 18:00まで。'},
+{shop:'ローソン', method:'ローソンアプリ（苺のショートケーキなど8品）', single:new Date(2026,11,13,23,59), singleLabel:'12月13日（日）', note:'受取日に関わらず12/13まで。'},
+{shop:'ローソン', method:'ローソンアプリ（その他19品）', single:new Date(2026,11,8,23,59), singleLabel:'12月8日（火）', note:'受付は終了しました。店頭予約ならまだ間に合う場合があります。'},
+{shop:'ローソン', method:'Loppi（宅配・2品のみ）', single:new Date(2026,11,14,23,59), singleLabel:'12月14日（月）', note:'宅配は卵・乳・小麦を使わないケーキなど2品のみ。12/22〜24にお届け（日時指定不可）。'},
+{shop:'シャトレーゼ', method:'店頭予約', single:new Date(2026,11,15,23,59), singleLabel:'12月15日（火）', note:'最終受付は12/15。受取は12/25まで（開始日は商品別）。'},
+{shop:'シャトレーゼ', method:'Web予約', single:new Date(2026,11,14,21,0), singleLabel:'12月14日（月）21:00', note:'受取希望日の5日前の21:00まで。最終受付は12/14 21:00。'},
+{shop:'シャトレーゼ', method:'通販', single:new Date(2026,11,19,23,59), singleLabel:'12月19日（土）', note:'お届け日の5日前まで注文。最終受付は12/19。お届けは12/24まで。'},
+{shop:'銀座コージーコーナー', method:'ネット予約', single:new Date(2026,11,15,23,59), singleLabel:'12月15日（火）', note:'ネット予約は12/1〜15、お渡しは12/23〜25。', onlyLate:true}
+];
+
+var pickupDay = 24;
+
+function fmtRemain(ms){
+var totalMin = Math.floor(ms / 60000);
+if (totalMin < 60) return 'あと' + totalMin + '分';
+var h = Math.floor(totalMin / 60);
+var d = Math.floor(h / 24);
+if (d >= 1) return 'あと' + d + '日' + (h % 24) + '時間';
+return 'あと' + h + '時間';
+}
+
+function renderDeadlines(){
+var t = new Date();
+var body = document.getElementById('deadlineBody');
+var html = '';
+var openCount = 0, soonCount = 0;
+METHODS.forEach(function(m){
+var dl = m.single || (pickupDay >= 24? m.late: m.early);
+var label = m.singleLabel || (pickupDay >= 24? m.lateLabel: m.earlyLabel);
+var status, badge, remain;
+if (m.onlyLate && pickupDay <= 22){
+status = '対象外'; badge = 'na'; remain = 'お渡しは12/23〜25のみ';
+} else {
+var diff = dl - t;
+if (diff < 0){ status = '締切済み'; badge = 'over'; remain = '受付終了';}
+else if (diff < 48*3600*1000){ status = '締切間近'; badge = 'soon'; remain = fmtRemain(diff); soonCount++; openCount++;}
+else { status = '受付中'; badge = 'ok'; remain = fmtRemain(diff); openCount++;}
+}
+html += '<tr><td><strong>' + m.shop + '</strong><br>' + m.method +
+'<br><span style="font-size:12px;color:var(--muted)">' + m.note + '</span></td>' +
+'<td style="white-space:nowrap">' + label + '<br><span style="font-size:12px;color:var(--muted)">' + remain + '</span></td>' +
+'<td><span class="badge ' + badge + '">' + status + '</span></td></tr>';
+});
+body.innerHTML = html;
+
+var v = document.getElementById('deadlineVerdict');
+var dayLabel = '12月' + pickupDay + '日';
+if (openCount === 0){
+v.className = 'verdict bad';
+v.innerHTML = dayLabel + 'の受取は、店頭予約の締切を過ぎています。<small>通販の冷凍ケーキならまだ注文できる場合があります。下の「通販の冷凍ケーキ」をご覧ください。</small>';
+} else if (soonCount > 0){
+v.className = 'verdict warn';
+v.innerHTML = dayLabel + 'の受取で、まだ間に合う方法が ' + openCount + '件あります。<small>そのうち ' + soonCount + '件は48時間以内に締め切られます。早めの予約がおすすめです。</small>';
+} else {
+v.className = 'verdict good';
+v.innerHTML = dayLabel + 'の受取で、まだ間に合う方法が ' + openCount + '件あります。<small>人気のケーキは締切前に売り切れることもあるので、決まったら早めに予約してください。</small>';
+}
+}
+
+// --- Nearest deadline in header ---
+(function(){
+var t = new Date();
+var nearest = null, nearestLabel = '';
+METHODS.forEach(function(m){
+var cands = [];
+if (m.single) cands.push({d:m.single, l:m.singleLabel});
+else { cands.push({d:m.early, l:m.earlyLabel}); cands.push({d:m.late, l:m.lateLabel});}
+cands.forEach(function(c){
+if (c.d > t && (!nearest || c.d < nearest)){
+nearest = c.d; nearestLabel = m.shop + ' ' + m.method + 'は' + c.l + 'まで';
+}
+});
+});
+var el = document.getElementById('nextDeadline');
+if (nearest){
+el.innerHTML = '今日は <span id="todayLabel2">' + (now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）</span><br>いちばん近い締切：' + nearestLabel + '（' + fmtRemain(nearest - t) + '）';
+} else {
+el.innerHTML = '今日は ' + (now.getMonth()+1) + '月' + now.getDate() + '日（' + wd + '）';
+}
+})();
+
+// --- Pickup buttons ---
+document.querySelectorAll('#pickupRow.preset-btn').forEach(function(btn){
+btn.addEventListener('click', function(){
+document.querySelectorAll('#pickupRow.preset-btn').forEach(function(b){ b.classList.remove('active');});
+btn.classList.add('active');
+pickupDay = parseInt(btn.getAttribute('data-day'), 10);
+renderDeadlines();
+});
+});
+
+// --- Size simulator ---
+var SIZES = [
+{max:2, size:'3号', dia:'直径 約9cm', note:'1〜2人用。セブン‐イレブンの3号ケーキは7種すべて1,620円と、手頃な価格帯です。'},
+{max:4, size:'4号', dia:'直径 約12cm', note:'2〜4人用。子どもが小さい4人家族なら、4号でも十分なことが多いです。'},
+{max:6, size:'5号', dia:'直径 約15cm', note:'4〜6人用。4人家族の目安はこの5号です。同じ5号でも2,600円〜5,800円と価格差が大きいので、予算に合わせて選べます。'},
+{max:8, size:'6号', dia:'直径 約18cm', note:'6〜8人用。5号では足りない大人数の集まりに。ケーキ屋さんでは6号の扱いが少ない場合もあるので、早めに確認してください。'},
+{max:12, size:'7号', dia:'直径 約21cm', note:'8〜10人用。大人数のパーティー向けです。冷凍庫の空きも含め、置き場所を確認してから予約してください。'}
+];
+function fmtYen(n){ return Math.round(n).toLocaleString('ja-JP') + '円';}
+function calcSize(){
+var n = Math.max(1, Math.min(12, parseInt(document.getElementById('peopleInput').value, 10) || 1));
+var s = SIZES[SIZES.length-1];
+for (var i = 0; i < SIZES.length; i++){ if (n <= SIZES[i].max){ s = SIZES[i]; break; } }
+document.getElementById('sizeName').textContent = s.size + '（' + s.dia + '）';
+document.getElementById('sizeDia').textContent = s.dia;
+document.getElementById('sizeBudget').textContent = fmtYen(n*650) + ' 〜 ' + fmtYen(n*1460);
+var v = document.getElementById('sizeVerdict');
+v.className = 'verdict good';
+v.innerHTML = n + '人なら ' + s.size + ' が目安です。<small>' + s.note + '</small>';
+}
+document.getElementById('peopleInput').addEventListener('input', calcSize);
+renderDeadlines();
+calcSize();
+})();
+</script>
+</body>
+</html>
