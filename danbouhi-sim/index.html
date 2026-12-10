@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暖房費シミュレーター 2026冬｜エアコン・こたつ・電気毛布の月額を比較</title>
+<meta name="description" content="エアコン・こたつ・電気毛布・セラミックヒーターなど10種類の暖房器具の電気代を、あなたの使い方で月額・冬3ヶ月分まで計算。2026年冬の電気代支援（1月・2月は1kWhあたり4.5円値引き）も反映した実質額が分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/danbouhi-sim/">
+<meta property="og:title" content="暖房費シミュレーター 2026冬｜エアコン・こたつ・電気毛布の月額を比較">
+<meta property="og:description" content="エアコン・こたつ・電気毛布・セラミックヒーターなど10種類の暖房器具の電気代を、あなたの使い方で月額・冬3ヶ月分まで計算。2026年冬の電気代支援も反映した実質額が分かります。">
+<meta property="og:url" content="https://ideaavailable.github.io/danbouhi-sim/">
+<meta property="og:type" content="website">
+<style>
+:root{
+--bg:#faf9f6; --surface:#ffffff; --ink:#1b1e23; --muted:#6b7280;
+--line:#e4e1da; --accent:#0e7a66; --accent-dark:#0a5c4d;
+--warn-bg:#fdf6ec; --warn-line:#e8d9bd; --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);
+font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px;margin-bottom:8px}
+header.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+header p.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);
+padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown.days small{font-size:14px;font-weight:600;opacity:.85}
+.countdown.next-deadline{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table.plan{width:100%;border-collapse:collapse;font-size:14px}
+table.plan th,table.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.plan thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.plan tr.hl td{background:#eef6f3;font-weight:700}
+table.plan tr.hl td:first-child{color:var(--accent-dark)}
+table.plan td.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.badge.ok{background:#eef6f3;color:var(--accent-dark);border:1px solid var(--accent)}
+.badge.soon{background:#fdf6ec;color:#8a5a00;border:1px solid #e8d9bd}
+.badge.over{background:#f7f1f1;color:#b3261e;border:1px solid #e5c5c5}
+.badge.na{background:#f3f1ec;color:var(--muted);border:1px solid var(--line)}
+.calc label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.calc label:first-child{margin-top:0}
+.calc input[type=number]{width:170px;font-size:18px;padding:10px 12px;border:1px solid var(--line);
+border-radius:10px;font-variant-numeric:tabular-nums}
+.calc.unit{font-size:14px;color:var(--muted);margin-left:6px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.preset-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+.preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:#eef6f3;color:var(--accent-dark)}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:4px}
+.check-grid label{display:flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:400;
+margin:0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}
+.check-grid label.on{border-color:var(--accent);background:#eef6f3}
+.check-grid input{margin-top:3px;accent-color:var(--accent)}
+.check-grid.sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.result.row.val{font-variant-numeric:tabular-nums;font-weight:700}
+.result.total{display:flex;justify-content:space-between;align-items:baseline;
+font-size:20px;font-weight:800;color:var(--accent-dark);border-top:1px dashed var(--line);
+margin-top:8px;padding-top:10px}
+.result.total.val{font-size:24px;font-variant-numeric:tabular-nums}
+.result.note{font-size:13px;color:var(--muted);margin-top:8px}
+.verdict{margin-top:16px;border-radius:10px;padding:16px 18px;font-size:16px;font-weight:800;line-height:1.6}
+.verdict.good{background:#eef6f3;border:1px solid var(--accent);color:var(--accent-dark)}
+.verdict.warn{background:#fdf6ec;border:1px solid var(--warn-line);color:#7a5200}
+.verdict.bad{background:#f7f1f1;border:1px solid #e5c5c5;color:#8c1d1d}
+.verdict small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;
+padding:12px 14px;font-size:13px;margin-top:14px}
+.cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;
+padding:15px;border-radius:10px;font-weight:800;font-size:16px;margin-top:18px}
+.cta:hover{opacity:.88}
+.cta small{display:block;font-weight:400;font-size:12px;opacity:.8;margin-top:2px}
+.cta.teal{background:var(--accent)}
+.cta.teal:hover{background:var(--accent-dark)}
+.book{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.book:last-child{border-bottom:none}
+.book.info{flex:1}
+.book.title{font-weight:800;font-size:15px;line-height:1.5}
+.book.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.book a.btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;
+font-weight:700;font-size:13px;padding:8px 16px;border-radius:8px}
+.book a.btn:hover{background:var(--accent-dark)}
+ol.steps{padding-left:1.4em} ol.steps li{margin-bottom:8px}
+ul.notes{padding-left:1.2em;font-size:14px;color:#374151} ul.notes li{margin-bottom:6px}
+.faq{margin-bottom:14px}
+.faq.q{font-weight:800;font-size:15px}
+.faq.a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:20px 0 36px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+.pr{font-size:11px;color:var(--muted);text-align:right;margin-top:6px}
+@media (max-width:560px){
+h1{font-size:25px}
+.countdown.days{font-size:24px}
+.calc input[type=number]{width:150px}
+table.plan{font-size:13px}
+.check-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"暖房費シミュレーター 2026冬","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">WINTER HEATING COST SIMULATOR 2026</div>
+<h1>暖房費シミュレーター 2026冬</h1>
+<p class="lead">「エアコンとこたつ、結局どっちが安いの？」を、あなたの使い方で計算します。エアコン・こたつ・電気毛布・セラミックヒーターなど10種類の暖房器具の月額と冬3ヶ月分を比べられます。2026年冬の電気代支援（12月は1kWhあたり1円、1月・2月は4.5円の値引き）も反映した実質額で表示します。</p>
+</header>
+
+<div class="countdown">
+<div>
+<div class="label">冬の電気代支援（1月・2月分）まであと</div>
+<div class="days"><span id="cd-days">--</span><small> 日</small></div>
+</div>
+<div class="next-deadline" id="nextDeadline">2027年1月・2月使用分は、1kWhあたり4.5円の値引きがあります</div>
+</div>
+
+<section>
+<h2>使い方を入れて、暖房費を比べる</h2>
+<div class="card calc">
+<label for="hoursInput">1日に暖房を使う時間</label>
+<input type="number" id="hoursInput" min="1" max="24" value="8" inputmode="numeric"><span class="unit">時間／日</span>
+
+<label for="daysInput">1ヶ月に使う日数</label>
+<input type="number" id="daysInput" min="1" max="31" value="30" inputmode="numeric"><span class="unit">日／月</span>
+
+<label for="priceInput">電気料金の単価</label>
+<input type="number" id="priceInput" min="20" max="45" step="0.1" value="31" inputmode="decimal"><span class="unit">円／kWh（分からなければ31円のままでOK）</span>
+
+<label for="keroseneInput">灯油の単価（石油ファンヒーターを使う場合）</label>
+<input type="number" id="keroseneInput" min="80" max="250" value="140" inputmode="numeric"><span class="unit">円／L</span>
+
+<label>比べたい暖房器具（複数選択できます）</label>
+<div class="check-grid" id="deviceGrid"></div>
+
+<div class="result">
+<table class="plan" id="resultTable">
+<thead><tr><th>暖房器具</th><th>1時間</th><th>1ヶ月</th><th>冬3ヶ月（支援後）</th></tr></thead>
+<tbody id="resultBody"></tbody>
+</table>
+<div class="verdict good" id="verdict"></div>
+<p class="note">1ヶ月は、上の「1日の使用時間 × 1ヶ月の使用日数」で計算しています。冬3ヶ月は12月（31日）＋1月（31日）＋2月（28日）の90日分で、電気代支援（12月：1円/kWh、1月・2月：4.5円/kWh）を差し引いた実質額です。エアコンは部屋が暖まったあとの消費電力が目安です。つけはじめや外気温が低い日は、電気を多く使います。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>暖房器具ごとの電気代の目安表</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:10px">1日8時間・月30日使った場合の目安です（電気料金31円/kWh、灯油140円/Lで計算）。部屋全体を暖める器具のなかではエアコンが飛び抜けて安く、セラミックヒーターやオイルヒーターを同じように使うと、その4〜8倍かかります。</p>
+<table class="plan">
+<thead><tr><th>暖房器具</th><th>1時間</th><th>1ヶ月</th><th>暖める範囲</th></tr></thead>
+<tbody id="refTable"></tbody>
+</table>
+<p style="font-size:14px;color:#374151;margin-top:12px">こたつ・電気毛布・ホットカーペットは安いものの、温まるのは体のまわりだけです。エアコンを20℃くらいにして、足元をこたつや電気毛布で補う組み合わせが、暖かさと電気代のバランスがいちばんよさそうです。</p>
+</div>
+</section>
+
+<section>
+<h2>電気代を抑える、冬の使い方 5つ</h2>
+<div class="card">
+<ol class="steps">
+<li><strong>エアコンは「自動運転」にする。</strong>弱運転にすると、かえって電気代が上がることがあります。SNSでは「弱から自動に変えたら月1,000円ほど安くなった」という声もあります。風量は自動に任せるのが基本です。</li>
+<li><strong>短い時間のつけ消しはしない。</strong>ダイキンの実験では、30分ごとのつけ消しは24時間つけっぱなしより電気代が高くなりました。30分〜1時間の外出なら、つけっぱなしのほうが安いことが多いです。13時間以上あけるなら、消したほうが安くなります。</li>
+<li><strong>サーキュレーターで暖かい空気を回す。</strong>暖かい空気は天井にたまります。サーキュレーターや扇風機を上向きにして回すと、部屋全体が均一に暖まり、設定温度を1℃下げても同じ暖かさになることがあります。</li>
+<li><strong>フィルターを掃除する。</strong>エアコンのフィルターがホコリで詰まると、暖房効率が落ちます。2週間に1回ほどの掃除が目安です。冬の本格的な使用前に一度掃除しておくと安心です。</li>
+<li><strong>窓の断熱をする。</strong>部屋の熱の半分以上は窓から逃げるとされます。断熱シートや厚手のカーテン、すきまテープで窓をふさぐと、暖房の設定温度を下げても寒く感じにくくなります。</li>
+</ol>
+<div class="warn"><strong>石油ファンヒーター・石油ストーブを使うときは、必ず換気をしてください。</strong>灯油を燃やす暖房は一酸化炭素を出すため、締め切った部屋で使い続けると危険です。1時間に1〜2回、窓を少し開けて空気を入れ替えてください。給油は必ず火を消してから行ってください。</div>
+</div>
+</section>
+
+<section>
+<h2>買い足すなら — 暖かさと電気代のバランスが良いもの</h2>
+<div class="card">
+<p style="font-size:14px;color:#374151;margin-bottom:6px">「エアコン＋体のまわりを暖めるもの」の組み合わせが、電気代を抑える近道です。エアコンの設定温度を1℃下げて、足元を電気毛布やこたつで補うと、暖かさを保ったまま月額を下げられます。価格・在庫は変動します。購入前に商品ページで最新の価格をご確認ください。</p>
+<div class="book">
+<div class="info">
+<div class="title">[山善] 電気毛布 敷き 90×50cm シングル 洗える ダニ対策機能付き EMSS-90</div>
+<div class="meta">1時間あたり約1.7円と、暖房器具のなかでいちばん安い部類。布団の中だけを暖めるので、就寝時の補助暖房にぴったり。丸洗いできてダニ退治機能付き。電気代の目安は月400円ほど（1日8時間・月30日）。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0FHVNJRJL?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<div class="book">
+<div class="info">
+<div class="title">アイリスオーヤマ サーキュレーター 静音 8畳 PCF-HD15N-W</div>
+<div class="meta">天井にたまった暖かい空気を部屋全体に回し、エアコンの暖房効率を上げる定番アイテム。消費電力は約31Wで、1時間あたり約1円。冬は上向きにして使うのがコツです。レビュー2.7万件超のロングセラーです。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B01CY3SO4Y?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<div class="book">
+<div class="info">
+<div class="title">電気毛布 掛敷き兼用 140×80cm シングル 6段階温度調節・自動オフ付き</div>
+<div class="meta">掛けても敷いても使える兼用タイプ。6段階の温度調節と自動オフタイマー付きで、こたつの代わりにリビングで使うのにも向いています。1時間あたり約1.7円の省エネ設計です。</div>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0G6SWP9S5?tag=cupandsaucerh-22" target="_blank" rel="nofollow noopener">Amazonで見る</a>
+</div>
+</div>
+<a class="cta teal" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%259A%2596%25E6%2588%25BF%25E5%2599%25A8%25E5%2585%25B7%2F" target="_blank" rel="nofollow noopener">
+楽天市場で暖房器具を探す
+<small>こたつ・電気毛布・セラミックヒーターも探せます</small>
+</a>
+<a class="cta" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E9%259B%25BB%25E6%25B0%2597%25E6%25AF%25AF%25E5%25B8%2583%2F" target="_blank" rel="nofollow noopener">
+楽天市場で電気毛布を探す
+<small>敷き・掛け・ひざ掛けタイプを比べられます</small>
+</a>
+<div class="pr">PR（アフィリエイトリンクを含みます）</div>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq">
+<div class="q">エアコンとこたつ、どっちが安いですか？</div>
+<div class="a">1時間あたりの電気代だけなら、エアコン（6畳用・約4.6円）がこたつ（約7.5円）より安いです。ただし暖める範囲が違います。エアコンは部屋全体、こたつは布団の中だけです。一人で座って過ごすならこたつ、家族でリビングにいるならエアコン、という使い分けが現実的です。</div>
+</div>
+<div class="faq">
+<div class="q">セラミックヒーターはなぜこんなに高いのですか？</div>
+<div class="a">セラミックヒーターやオイルヒーターは、電気をそのまま熱に変える「抵抗加熱」です。電気1kWhで1kWh分の熱しか作れません。一方エアコンは「ヒートポンプ」で外の空気から熱を集めるため、電気1kWhで3〜7倍の熱を運べます。この仕組みの違いが、月額の4〜8倍の差になります。</div>
+</div>
+<div class="faq">
+<div class="q">1月・2月の電気代の値引きはいくらですか？</div>
+<div class="a">2026年10月29日の政府発表によると、2026年12月使用分は1kWhあたり1円、2027年1月・2月使用分は1kWhあたり4.5円の値引きがあります。エアコン（6畳用）を1日8時間・月30日使う場合、1月の値引きは約160円です。セラミックヒーター（強）なら約1,240円の値引きになりますが、それでも月額は約7,300円ほどかかります。</div>
+</div>
+<div class="faq">
+<div class="q">石油ファンヒーターとエアコン、どっちが安いですか？</div>
+<div class="a">灯油140円/Lの場合、石油ファンヒーター（9畳用・強）は1時間あたり約46円で、エアコン（6畳用・約4.6円）の約10倍です。灯油の値段は週ごとに変わるので、店頭の価格も見ておきましょう。石油ファンヒーターはすぐに暖まるのが強みで、朝の立ち上がりだけ使って、日中はエアコンに切り替える使い方が向いています。</div>
+</div>
+<div class="faq">
+<div class="q">電気毛布は本当に1時間1.7円なのですか？</div>
+<div class="a">パナソニックの公表値をもとにした目安です。消費電力が約55Wと小さいため、31円/kWhで計算すると1時間あたり約1.7円になります。ただし布団の中だけを暖める器具なので、部屋全体を暖めることはできません。エアコンと組み合わせて使うのがおすすめです。</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>使うときの注意点</h2>
+<div class="card">
+<ul class="notes">
+<li>このページの計算結果は目安です。実際の電気代は、部屋の広さ・断熱性能・外気温・設定温度・機種によって大きく変わります。請求額を保証するものではありません。</li>
+<li>エアコンの消費電力は、部屋が暖まったあとの目安です。つけはじめや外気温が低い日は、表示の数倍の電気を使うことがあります。</li>
+<li>石油ファンヒーターの灯油代は、灯油の店頭価格で変わります。灯油1Lあたりの価格は地域や時期によって変動します。</li>
+<li>電気代支援の値引き単価は、2026年10月29日の首相官邸の発表と資源エネルギー庁の案内に基づきます。対象は家庭の電気（低圧）です。お使いの電力会社や契約によって適用が異なる場合があります。</li>
+<li>電気毛布・ホットカーペット・こたつは、低温やけどのおそれがあります。同じ部位に長時間あてない、就寝時は切るか低温にするなど、取扱説明書の注意を守ってください。</li>
+<li>石油を燃やす暖房器具は、使用中も定期的に換気してください。締め切った部屋での使用は一酸化炭素中毒のおそれがあります。</li>
+</ul>
+</div>
+</section>
+
+<footer>
+<p>本サイトの計算結果は目安であり、実際の電気代を保証するものではありません。器具別の消費電力・1時間あたりの電気代は、パナソニックの公表値（2026年9月）および匠本舗情報局「エアコンとヒーターの電気代を比較」（2026年11月14日）に基づきます。電気代支援の単価は、首相官邸の発表（2026年10月29日）および資源エネルギー庁の案内に基づきます（2026年12月10日時点）。</p>
+<p style="margin-top:6px">ほかのツール：<a href="https://ideaavailable.github.io/fuyu-bonus-sim/">冬のボーナス 手取りシミュレーター</a> ／ <a href="https://ideaavailable.github.io/oosouji-check/">年末大掃除チェックリスト</a> ／ <a href="https://ideaavailable.github.io/xmas-cake-yoyaku/">クリスマスケーキ予約シミュレーター</a> ／ <a href="https://ideaavailable.github.io/furusato-sim/">ふるさと納税 上限シミュレーター</a> ／ <a href="https://ideaavailable.github.io/">今日の1本ニュース</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+// --- Countdown to Jan subsidy ---
+var T = new Date(2027, 0, 1, 0, 0, 0);
+function tick(){
+var diff = T - new Date();
+if (diff < 0) diff = 0;
+var d = Math.floor(diff/86400000);
+document.getElementById('cd-days').textContent = d;
+}
+tick();
+
+// --- Devices ---
+// watts: electric consumption (W). For kerosene: litersPerHour + fanWatts.
+var DEVICES = [
+{id:'blanket', name:'電気毛布', watts:55, range:'体まわり', def:true, note:'就寝時に布団の中だけ暖める'},
+{id:'carpet1', name:'ホットカーペット（1畳）', watts:120, range:'床面', def:false, note:'足元だけ暖める'},
+{id:'ac', name:'エアコン（6畳用）', watts:148, range:'部屋全体', def:true, note:'部屋全体を暖めるなら最安'},
+{id:'carpet2', name:'ホットカーペット（2畳）', watts:230, range:'床面', def:false, note:'広めの床面を暖める'},
+{id:'kotatsu', name:'こたつ', watts:240, range:'体まわり', def:true, note:'布団の中だけ効率よく暖める'},
+{id:'ceramicWeak', name:'セラミックヒーター（弱）', watts:640, range:'部屋の一部', def:false, note:'640W。脱衣所などの補助暖房に'},
+{id:'keroseneWeak', name:'石油ファンヒーター（弱）', kerosene:0.065, fanWatts:20, range:'部屋全体', def:false, note:'灯油代込み。弱運転なら意外と安い'},
+{id:'ceramicStrong', name:'セラミックヒーター（強）', watts:1150, range:'部屋の一部', def:true, note:'1,150W。つけっぱなしは要注意'},
+{id:'oil', name:'オイルヒーター（最大）', watts:1200, range:'部屋全体', def:false, note:'1,200W。音が静かだが電気代は高め'},
+{id:'keroseneStrong', name:'石油ファンヒーター（強）', kerosene:0.33, fanWatts:20, range:'部屋全体', def:true, note:'灯油代込み。すぐ暖まるが月額は高め'}
+];
+var SUB = {dec:1.0, jan:4.5, feb:4.5}; // yen per kWh
+var WINTER_DAYS = 31 + 31 + 28; // Dec + Jan + Feb
+var SUB_PER_DAILY_KWH = 31*SUB.dec + 31*SUB.jan + 28*SUB.feb; // 296.5
+
+function fmtYen(n){ return Math.round(n).toLocaleString('ja-JP') + '円';}
+
+function getInputs(){
+return {
+hours: clampNum(document.getElementById('hoursInput').value, 1, 24, 8),
+days: clampNum(document.getElementById('daysInput').value, 1, 31, 30),
+price: clampNum(document.getElementById('priceInput').value, 20, 45, 31),
+kerosene: clampNum(document.getElementById('keroseneInput').value, 80, 250, 140)
+};
+}
+function clampNum(v, min, max, def){
+var n = parseFloat(v);
+if (isNaN(n)) return def;
+return Math.max(min, Math.min(max, n));
+}
+
+function calcDevice(d, inp){
+var perHour, kwhPerHour;
+if (d.kerosene){
+perHour = d.kerosene * inp.kerosene + (d.fanWatts/1000) * inp.price;
+kwhPerHour = d.fanWatts/1000;
+} else {
+perHour = (d.watts/1000) * inp.price;
+kwhPerHour = d.watts/1000;
+}
+var perDay = perHour * inp.hours;
+var perMonth = perDay * inp.days;
+var kwhPerDay = kwhPerHour * inp.hours;
+var winter = perDay * WINTER_DAYS - kwhPerDay * SUB_PER_DAILY_KWH;
+return {perHour:perHour, perMonth:perMonth, winter:winter, kwhPerDay:kwhPerDay};
+}
+
+function buildGrid(){
+var g = document.getElementById('deviceGrid');
+var html = '';
+DEVICES.forEach(function(d){
+html += '<label class="' + (d.def? 'on': '') + '"><input type="checkbox" data-id="' + d.id + '"' + (d.def? ' checked': '') + '><span><strong>' + d.name + '</strong><span class="sub">' + d.note + '</span></span></label>';
+});
+g.innerHTML = html;
+g.querySelectorAll('input').forEach(function(cb){
+cb.addEventListener('change', function(){
+cb.parentElement.classList.toggle('on', cb.checked);
+render();
+});
+});
+}
+
+function render(){
+var inp = getInputs();
+var sel = [];
+document.querySelectorAll('#deviceGrid input:checked').forEach(function(cb){
+var d = DEVICES.filter(function(x){ return x.id === cb.getAttribute('data-id');})[0];
+if (d) sel.push(d);
+});
+if (sel.length === 0){
+document.getElementById('resultBody').innerHTML = '<tr><td colspan="4">比べたい暖房器具を1つ以上選んでください。</td></tr>';
+document.getElementById('verdict').textContent = '';
+renderRef(inp);
+return;
+}
+var rows = sel.map(function(d){
+var c = calcDevice(d, inp);
+return {d:d, c:c};
+});
+rows.sort(function(a, b){ return a.c.perMonth - b.c.perMonth;});
+var acRow = rows.filter(function(r){ return r.d.id === 'ac';})[0];
+var html = '';
+rows.forEach(function(r, i){
+var ratio = acRow && r.d.id!== 'ac'? (r.c.perMonth / acRow.c.perMonth): 1;
+var ratioTxt = r.d.id === 'ac'? '基準': 'エアコンの' + (ratio >= 1? ratio.toFixed(1) + '倍': (1/ratio).toFixed(1) + '分の1');
+html += '<tr' + (i === 0? ' class="hl"': '') + '><td><strong>' + r.d.name + '</strong><br><span style="font-size:12px;color:var(--muted)">' + r.d.range + 'を暖める</span></td>' +
+'<td class="num">' + fmtYen(r.c.perHour) + '</td>' +
+'<td class="num"><strong>' + fmtYen(r.c.perMonth) + '</strong><br><span style="font-size:12px;color:var(--muted)">' + ratioTxt + '</span></td>' +
+'<td class="num"><strong>' + fmtYen(r.c.winter) + '</strong></td></tr>';
+});
+document.getElementById('resultBody').innerHTML = html;
+
+var cheapest = rows[0], priciest = rows[rows.length-1];
+var v = document.getElementById('verdict');
+if (rows.length >= 2 && priciest.c.perMonth > cheapest.c.perMonth){
+var saveMonth = priciest.c.perMonth - cheapest.c.perMonth;
+var saveWinter = priciest.c.winter - cheapest.c.winter;
+v.className = 'verdict good';
+v.innerHTML = 'いちばん安いのは「' + cheapest.d.name + '」（月 ' + fmtYen(cheapest.c.perMonth) + '）。<small>「' + priciest.d.name + '」（月 ' + fmtYen(priciest.c.perMonth) + '）から切り替えると、月 ' + fmtYen(saveMonth) + '、冬3ヶ月で ' + fmtYen(saveWinter) + ' の差になります。ただし暖める範囲が違うので、部屋全体を暖めたいならエアコン、体まわりだけなら電気毛布・こたつ、という使い分けがポイントです。</small>';
+} else {
+v.className = 'verdict good';
+v.innerHTML = '「' + cheapest.d.name + '」は月 ' + fmtYen(cheapest.c.perMonth) + '、冬3ヶ月で ' + fmtYen(cheapest.c.winter) + ' の目安です。<small>ほかの器具も選ぶと、月額の差が分かります。</small>';
+}
+renderRef(inp);
+}
+
+function renderRef(inp){
+var rows = DEVICES.map(function(d){
+return {d:d, c:calcDevice(d, Object.assign({}, inp, {hours:8, days:30}))};
+});
+rows.sort(function(a, b){ return a.c.perMonth - b.c.perMonth;});
+var html = '';
+rows.forEach(function(r, i){
+html += '<tr' + (i === 0? ' class="hl"': '') + '><td><strong>' + r.d.name + '</strong></td>' +
+'<td class="num">' + fmtYen(r.c.perHour) + '</td>' +
+'<td class="num"><strong>' + fmtYen(r.c.perMonth) + '</strong></td>' +
+'<td>' + r.d.range + '</td></tr>';
+});
+document.getElementById('refTable').innerHTML = html;
+}
+
+['hoursInput','daysInput','priceInput','keroseneInput'].forEach(function(id){
+document.getElementById(id).addEventListener('input', render);
+});
+buildGrid();
+render();
+})();
+</script>
+</body>
+</html>
