@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お歳暮シミュレーター 2026｜いつまで・相手別の相場と総額・注文締切をチェック</title>
+<meta name="description" content="お歳暮はいつまでに贈る？相手別の相場（3,000〜5,000円が中心）から総額を計算し、2026年の百貨店オンライン注文締切と年内に届く目安（12月15日ごろまで）を一覧で確認できる無料ツールです。">
+<link rel="canonical" href="https://ideaavailable.github.io/oseibo-sim/">
+<meta property="og:title" content="お歳暮シミュレーター 2026｜いつまで・相手別の相場と総額・注文締切">
+<meta property="og:description" content="相手別の相場からお歳暮の総額を計算。2026年の注文締切と、年内に届けるための目安日も一覧で確認できます。">
+<meta property="og:url" content="https://ideaavailable.github.io/oseibo-sim/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#1b1e23;--muted:#6b7280;--line:#e4e1da;--accent:#0e7a66;--accent-dark:#0a5c4d;--warn-bg:#fdf6ec;--warn-line:#e8d9bd;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown .days{font-size:30px;font-weight:800}
+.countdown .days small{font-size:14px;font-weight:600;opacity:.85}
+.countdown .next{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+input[type=number]{width:72px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;text-align:right;background:#fff;color:var(--ink)}
+select{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--ink)}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.result .total{font-size:32px;font-weight:800;color:var(--accent-dark)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:14px}
+ul.check{list-style:none}
+ul.check li{padding:8px 0;border-bottom:1px solid var(--line)}
+ul.check label{display:flex;gap:10px;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.product h3{font-size:15px;line-height:1.5;margin-bottom:6px}
+.product p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700}
+.btn.sub{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.pr{font-size:12px;color:var(--muted);margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:8px 4px;font-size:13px}input[type=number]{width:58px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">OSEIBO SIMULATOR 2026</p>
+<h1>お歳暮シミュレーター 2026</h1>
+<p class="lead">「いつまでに」「いくらくらい」が毎年あいまいなお歳暮。相手別の相場から総額を計算して、2026年の注文締切も一緒に確認できます。</p>
+</header>
+
+<div class="countdown">
+<div><div class="label">年内に届ける注文の目安（12月15日）まで</div><div class="days" id="cd">—</div></div>
+<div class="next">贈る時期の目安は12月上旬〜20日ごろ。<br>百貨店オンラインの承りは12月24日ごろまででも、<br>年内到着の締切はそれより早い店があります。</div>
+</div>
+
+<section>
+<h2>1. 相手別の相場で総額を計算</h2>
+<div class="card">
+<table>
+<thead><tr><th>贈る相手</th><th>相場の目安</th><th>人数</th><th>1人あたり</th><th>小計</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="result"><span>合計（<span id="people">0</span>件）</span><span class="total" id="total">0円</span></div>
+<p class="note">相場は郵便局のネットショップ「お歳暮の相場」などをもとにした目安です。一般的には3,000〜5,000円が中心で、郵便局の調査（2026年1月、回答359件）でも3,000〜4,000円未満が50.1％と最多でした。1人あたりの金額は自由に変えられます。送料は含みません。</p>
+</div>
+</section>
+
+<section>
+<h2>2. 地域で違う「贈る時期」</h2>
+<div class="card">
+<label for="region"><strong>贈り先の地域：</strong></label>
+<select id="region">
+<option value="east">東日本・関東</option>
+<option value="west">西日本・関西</option>
+<option value="other">その他の地域</option>
+</select>
+<p id="regionText" style="margin-top:12px"></p>
+<p class="note">百貨店各社の案内を重ねた目安です。関東・東日本は12月初め〜20日ごろ、関西・西日本は12月13日〜20日ごろが、どの案内でも時期の中に入ります。12月25日を過ぎたら「御年賀」として贈るのが一般的です。</p>
+</div>
+</section>
+
+<section>
+<h2>3. 2026年の注文締切カレンダー</h2>
+<div class="card">
+<table>
+<thead><tr><th>店</th><th>承りの締切</th><th>年内に届けるなら</th></tr></thead>
+<tbody>
+<tr><td>三越伊勢丹オンライン</td><td>届く時期の枠ごと</td><td>「12月20日頃〜12月末頃」の枠は<strong>12月15日締切</strong></td></tr>
+<tr><td>高島屋オンライン</td><td>12月24日 午前10時</td><td>届け日指定は<strong>12月18日 午前10時</strong>まで。以降は入金確認後7〜10日前後</td></tr>
+<tr><td>大丸松坂屋オンライン</td><td>12月24日 午前10時</td><td>届く時期を上旬・中旬・下旬で指定</td></tr>
+<tr><td>イオンショップ</td><td>12月25日 午前1時</td><td>お届け日時は指定不可</td></tr>
+<tr><td>シャディ</td><td>2027年1月19日 17時</td><td>12月25日までに発送できない分は「お年賀」ののしで1月5日から発送</td></tr>
+</tbody>
+</table>
+<p class="note">各店の公式案内をもとにしたまとめ（2026年11月13日確認時点の情報）。商品によって締切が違う場合があるので、注文前に必ず公式ページでご確認ください。</p>
+</div>
+</section>
+
+<section>
+<h2>4. 注文前のチェックリスト</h2>
+<div class="card">
+<ul class="check">
+<li><label><input type="checkbox"> のしは「御歳暮」、名前の入れ方を確認した</label></li>
+<li><label><input type="checkbox"> 送り主の表示（ギフト設定）を確認した</label></li>
+<li><label><input type="checkbox"> 相手の在宅しやすい届け日・時間帯を選んだ</label></li>
+<li><label><input type="checkbox"> 冷蔵・冷凍品は相手の冷蔵庫事情を考えた（常温品が無難な場合も）</label></li>
+<li><label><input type="checkbox"> 喪中の相手には贈らない／時期をずらす判断をした</label></li>
+<li><label><input type="checkbox"> 社内・取引先の贈答規定（禁止の会社もあります）を確認した</label></li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>5. 定番のお歳暮ギフト</h2>
+<p class="pr">PR：以下にはアフィリエイトリンクが含まれます。価格・在庫・のし対応はリンク先でご確認ください。</p>
+<div class="products">
+<div class="product"><h3>日本ハム 北海道プレミアム 美ノ国（UKH-36）</h3><p>定番のハムギフト。好みが分からない相手にも贈りやすい王道です。</p><a class="btn" href="https://www.amazon.co.jp/dp/B07ZCPBPQD?tag=cupandsaucerh-22" rel="nofollow sponsored">Amazonで見る</a></div>
+<div class="product"><h3>とらや 小形羊羹 10本入</h3><p>常温で日持ちする和菓子。少人数のおうちや目上の方にも失礼のない定番です。</p><a class="btn" href="https://www.amazon.co.jp/dp/B016U23NLY?tag=cupandsaucerh-22" rel="nofollow sponsored">Amazonで見る</a></div>
+<div class="product"><h3>AGF ちょっと贅沢な珈琲店 プレミアムドリップ 42袋</h3><p>1杯ずつ使えるドリップコーヒー。会社宛てや来客の多いおうち向けです。</p><a class="btn" href="https://www.amazon.co.jp/dp/B0DBKWLWWV?tag=cupandsaucerh-22" rel="nofollow sponsored">Amazonで見る</a></div>
+</div>
+<p style="margin-top:16px"><a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%258A%25E6%25AD%25B3%25E6%259A%25AE%2520%25E3%2582%25AE%25E3%2583%2595%25E3%2583%2588%2F" rel="nofollow sponsored">楽天市場でお歳暮ギフトを探す</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%258A%25E6%25AD%25B3%25E6%259A%25AE%2520%25E3%2583%258F%25E3%2583%25A0%2F" rel="nofollow sponsored">楽天市場でお歳暮ハムを探す</a></p>
+</section>
+
+<div class="warn">このページの相場・時期・締切は一般的な目安です。金額に厳密な決まりはなく、相手との関係や地域の慣習で変わります。締切は商品・店ごとに異なるため、注文前に公式情報をご確認ください。</div>
+
+<footer>
+<p>お歳暮シミュレーター 2026｜相手別の相場・総額計算と注文締切チェック</p>
+<p style="margin-top:6px">関連ツール：<a href="https://ideaavailable.github.io/xmas-gift-sim/">クリスマスプレゼント予算シミュレーター</a>／<a href="https://ideaavailable.github.io/osechi-sim/">おせち予約シミュレーター</a>／<a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター</a></p>
+</footer>
+</div>
+<script>
+const types=[
+{name:"親・親戚",range:"3,000〜5,000円",price:4000,count:2},
+{name:"友人・知人",range:"3,000円程度",price:3000,count:1},
+{name:"上司・お得意様",range:"5,000円程度",price:5000,count:1},
+{name:"取引先",range:"3,000円程度",price:3000,count:0},
+{name:"恩師・お世話になった人",range:"3,000〜5,000円",price:5000,count:0},
+{name:"特にお礼を伝えたい人",range:"10,000円程度まで",price:10000,count:0}
+];
+const rows=document.getElementById('rows');
+types.forEach((t,i)=>{
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td><strong>${t.name}</strong></td><td>${t.range}</td>
+ <td><input type="number" min="0" max="99" value="${t.count}" data-i="${i}" data-k="count" aria-label="${t.name}の人数"></td>
+ <td><input type="number" min="0" step="500" value="${t.price}" data-i="${i}" data-k="price" aria-label="${t.name}の1人あたり金額">円</td>
+ <td id="sub${i}"></td>`;
+ rows.appendChild(tr);
+});
+const fmt=n=>n.toLocaleString('ja-JP')+'円';
+function calc(){
+ let total=0,people=0;
+ types.forEach((t,i)=>{const s=t.count*t.price;total+=s;people+=t.count;document.getElementById('sub'+i).textContent=fmt(s);});
+ document.getElementById('total').textContent=fmt(total);
+ document.getElementById('people').textContent=people;
+}
+rows.addEventListener('input',e=>{
+ const i=+e.target.dataset.i,k=e.target.dataset.k;
+ types[i][k]=Math.max(0,+e.target.value||0);calc();
+});
+calc();
+const regionTexts={
+east:"<strong>東日本・関東：11月下旬〜12月20日前後</strong>に届くよう手配するのが目安です。最近は11月下旬から早めに贈る人も増えています。",
+west:"<strong>西日本・関西：12月13日〜20日前後</strong>に届くよう手配するのが目安です。12月13日の「事始め」から贈るならわしが残っています。",
+other:"<strong>その他の地域：12月上旬〜25日ごろ</strong>が全体の目安です。沖縄は12月1日〜25日ごろと案内されることがあります。"
+};
+const region=document.getElementById('region');
+function setRegion(){document.getElementById('regionText').innerHTML=regionTexts[region.value];}
+region.addEventListener('change',setRegion);setRegion();
+(function(){
+ const now=new Date();const target=new Date(2026,11,15,23,59,59);
+ const diff=Math.ceil((target-now)/86400000);
+ document.getElementById('cd').innerHTML=diff>0?`あと ${diff} <small>日</small>`:(diff===0?'今日まで':'目安日を過ぎました');
+})();
+</script>
+</body>
+</html>
