@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>福袋2027 まだ間に合う一覧｜予約締切カレンダーと予算シミュレーター</title>
+<meta name="description" content="福袋2027で今から間に合うものを締切順に一覧化。タリーズ店頭販売、ミスド予約券12月18日、エクセルシオール・猿田彦12月22日、ドトール12月25日、サーティワン12月30日まで。気になる福袋を選ぶと合計予算も計算できます。">
+<link rel="canonical" href="https://ideaavailable.github.io/fukubukuro-2027/">
+<meta property="og:title" content="福袋2027 まだ間に合う一覧｜予約締切カレンダーと予算シミュレーター">
+<meta property="og:description" content="今から間に合う福袋2027を締切順にチェック。選んだ福袋の合計予算もその場で計算できます。">
+<meta property="og:url" content="https://ideaavailable.github.io/fukubukuro-2027/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#1b1e23;--muted:#6b7280;--line:#e4e1da;--accent:#0e7a66;--accent-dark:#0a5c4d;--warn-bg:#fdf6ec;--warn-line:#e8d9bd;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown .days{font-size:28px;font-weight:800}
+.countdown .next{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--accent);color:var(--accent-dark);white-space:nowrap}
+.badge.soon{border-color:#b45309;color:#b45309}
+.badge.done{border-color:var(--line);color:var(--muted)}
+input[type=number]{width:64px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:15px;text-align:right;background:#fff;color:var(--ink)}
+select{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);max-width:150px}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.result .total{font-size:32px;font-weight:800;color:var(--accent-dark)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700}
+.btn.sub{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.pr{font-size:12px;color:var(--muted);margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:8px 4px;font-size:13px}select{max-width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">FUKUBUKURO 2027</p>
+<h1>福袋2027 まだ間に合う一覧</h1>
+<p class="lead">人気福袋の抽選は次々と締め切られましたが、まだ間に合うものも残っています。締切が近い順に並べたので、気になるものを選んで合計予算を計算してみてください。</p>
+</header>
+
+<div class="countdown">
+<div><div class="label">次の節目</div><div class="days" id="cd">—</div></div>
+<div class="next" id="cdNext">締切・開始日を読み込んでいます。</div>
+</div>
+
+<section>
+<h2>1. まだ間に合う福袋と合計予算</h2>
+<div class="card">
+<table>
+<thead><tr><th>福袋</th><th>締切・節目</th><th>価格を選ぶ</th><th>個数</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="result"><span>合計（<span id="count">0</span>個）</span><span class="total" id="total">0円</span></div>
+<p class="note">価格は各社の公式発表（税込）をもとにしたまとめです。数量限定のため、締切前でも売り切れて終わる場合があります。申し込む前に必ず公式ページで最新情報をご確認ください。</p>
+</div>
+</section>
+
+<section>
+<h2>2. 買い方の注意（今年の変更点）</h2>
+<div class="card">
+<p><strong>ミスタードーナツはネット先行予約が中止になりました。</strong>当初12月11日から予定されていたミスドネットオーダーでの先行予約は実施されず、代わりに一部店舗で12月18日から店頭予約券を配布し、店頭販売は12月26日から順次始まります（店舗により開始日が異なります）。古いまとめ記事の「ネットで予約」と書かれた情報に注意してください。</p>
+<p style="margin-top:10px">タリーズのWeb予約は12月10日で終了し、12月11日から店頭販売が始まっています。予約済みの人の受け取りは12月17日までで、過ぎるとキャンセルになります。</p>
+</div>
+</section>
+
+<section>
+<h2>3. すでに締め切られた人気福袋</h2>
+<div class="card">
+<table>
+<thead><tr><th>福袋</th><th>価格</th><th>締切</th></tr></thead>
+<tbody>
+<tr><td>スターバックス 福袋2027</td><td>9,500円</td><td>11月15日 抽選受付終了</td></tr>
+<tr><td>カルディ 食品福袋</td><td>6,000円</td><td>12月8日 23:59 公式アプリ抽選終了</td></tr>
+<tr><td>マクドナルドの福袋2027</td><td>4,200円</td><td>12月9日 23:59 抽選受付終了（当選発表12月16日14時）</td></tr>
+</tbody>
+</table>
+<p class="note">抽選型は締切を過ぎると申し込めません。来年狙うなら11月中のチェックがおすすめです。</p>
+</div>
+</section>
+
+<section>
+<h2>4. ネットで買える福袋も探す</h2>
+<p class="pr">PR：以下にはアフィリエイトリンクが含まれます。価格・在庫・販売期間はリンク先でご確認ください。</p>
+<p><a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%25A6%258F%25E8%25A2%258B%25202027%2F" rel="nofollow sponsored">楽天市場で福袋2027を探す</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%25B3%25E3%2583%25BC%25E3%2583%2592%25E3%2583%25BC%2520%25E7%25A6%258F%25E8%25A2%258B%2F" rel="nofollow sponsored">楽天市場でコーヒー福袋を探す</a></p>
+</section>
+
+<div class="warn">このページの日程・価格は2026年12月12日時点で確認できた各社の公式発表などをもとにした目安です。数量限定の福袋は締切前に終了する場合があり、店舗によって取り扱いが異なります。購入前に公式情報をご確認ください。</div>
+
+<footer>
+<p>福袋2027 まだ間に合う一覧｜予約締切カレンダーと予算シミュレーター</p>
+<p style="margin-top:6px">関連ツール：<a href="https://ideaavailable.github.io/oseibo-sim/">お歳暮シミュレーター</a>／<a href="https://ideaavailable.github.io/xmas-gift-sim/">クリスマスプレゼント予算シミュレーター</a>／<a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター</a></p>
+</footer>
+</div>
+<script>
+const bags=[
+{name:"タリーズ「2027 HAPPY BAG」",how:"店頭販売中（予約分の受取は12/17まで）",date:"2026-12-17",label:"12/17 受取期限",prices:[5500,10000]},
+{name:"ミスタードーナツ「ミスド福袋2027」",how:"12/18から一部店舗で予約券配布・12/26から店頭販売",date:"2026-12-18",label:"12/18 予約券開始",prices:[3900,6800]},
+{name:"東急百貨店オンラインストア 福袋",how:"オンライン先着予約・1/2以降順次配送",date:"2026-12-20",label:"12/20 24時 締切",prices:[5000,10000,30000]},
+{name:"エクセルシオール カフェ「2027 HAPPY BAG」",how:"店頭予約（予約時に支払い）・12/23から受渡し",date:"2026-12-22",label:"12/22 予約締切",prices:[3900,5900,7900]},
+{name:"猿田彦珈琲「福袋2027」",how:"オンライン予約・12/25から順次配送（店舗販売12/26〜）",date:"2026-12-22",label:"12/22 予約締切",prices:[6300,6800]},
+{name:"大丸松坂屋オンラインストア 福袋",how:"オンライン先着予約（一部商品は別締切）",date:"2026-12-25",label:"12/25 10時 締切",prices:[5000,10000,30000]},
+{name:"ドトール「福袋2027」",how:"店頭予約（予約時に支払い）・12/26から受渡し",date:"2026-12-25",label:"12/25 予約締切",prices:[2400,2900,5300,7500,12000]},
+{name:"サーティワン「福袋2027」",how:"モバイルオーダー予約・1/1〜7に店頭受取",date:"2026-12-30",label:"12/30 20時 締切",prices:[3000,4000]}
+];
+const fmt=n=>n.toLocaleString('ja-JP')+'円';
+const rows=document.getElementById('rows');
+const now=new Date();
+bags.forEach((b,i)=>{
+ const d=new Date(b.date+'T23:59:59');
+ const days=Math.ceil((d-now)/86400000);
+ const badge=days<0?'<span class="badge done">終了</span>':(days<=3?`<span class="badge soon">あと${days}日</span>`:`<span class="badge">あと${days}日</span>`);
+ const opts=b.prices.map(p=>`<option value="${p}">${fmt(p)}</option>`).join('');
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td><strong>${b.name}</strong><br><span style="color:var(--muted);font-size:13px">${b.how}</span></td>
+ <td>${b.label}<br>${badge}</td>
+ <td><select data-i="${i}" data-k="price" aria-label="${b.name}の価格">${opts}</select></td>
+ <td><input type="number" min="0" max="9" value="0" data-i="${i}" data-k="count" aria-label="${b.name}の個数"></td>`;
+ rows.appendChild(tr);
+ b.price=b.prices[0];b.count=0;
+});
+function calc(){
+ let total=0,count=0;
+ bags.forEach(b=>{total+=b.price*b.count;count+=b.count;});
+ document.getElementById('total').textContent=fmt(total);
+ document.getElementById('count').textContent=count;
+}
+rows.addEventListener('input',e=>{
+ const i=+e.target.dataset.i,k=e.target.dataset.k;
+ bags[i][k]=Math.max(0,+e.target.value||0);calc();
+});
+calc();
+(function(){
+ const upcoming=bags.map(b=>({b,d:new Date(b.date+'T23:59:59')})).filter(x=>x.d>=now).sort((a,b)=>a.d-b.d);
+ if(upcoming.length){
+  const x=upcoming[0];const days=Math.ceil((x.d-now)/86400000);
+  document.getElementById('cd').textContent=days===0?'今日':`あと ${days} 日`;
+  document.getElementById('cdNext').innerHTML=`${x.b.label}：${x.b.name}<br>数量限定のため、締切前でも売り切れる場合があります。`;
+ }else{
+  document.getElementById('cd').textContent='受付終了';
+  document.getElementById('cdNext').textContent='このページに載せた福袋の受付はすべて終了しました。';
+ }
+})();
+</script>
+</body>
+</html>
