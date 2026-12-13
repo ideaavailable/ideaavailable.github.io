@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年末年始 帰省渋滞ピーク判定 2026-2027｜何日に出れば空いている？</title>
+<meta name="description" content="2026年12月25日〜2027年1月4日の高速道路渋滞予測（NEXCO等12月1日発表）を日別・方向別に判定。下りは12月30日と1月2日、上りは1月2日・3日がピーク。出発日を選ぶだけで混雑度と狙い目の代替日が分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/nenmatsu-jutai-2026/">
+<meta property="og:title" content="年末年始 帰省渋滞ピーク判定 2026-2027｜何日に出れば空いている？">
+<meta property="og:description" content="出発日と方向を選ぶだけで、10km以上渋滞の予測回数と混雑度を判定。ETC休日割引が使える日も確認できます。">
+<meta property="og:url" content="https://ideaavailable.github.io/nenmatsu-jutai-2026/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#1b1e23;--muted:#6b7280;--line:#e4e1da;--accent:#0e7a66;--accent-dark:#0a5c4d;--warn-bg:#fdf6ec;--warn-line:#e8d9bd;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown.label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown.days{font-size:28px;font-weight:800}
+.countdown.next{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+.toggle{display:flex;gap:8px;margin-bottom:16px}
+.toggle button{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:var(--muted)}
+.toggle button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.days-grid button{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer;color:var(--ink);line-height:1.4}
+.days-grid button small{display:block;font-size:11px;color:var(--muted)}
+.days-grid button.on{border-color:var(--accent);background:#eef6f3;font-weight:700}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result.big{font-size:32px;font-weight:800;color:var(--accent-dark)}
+.result.big.hot{color:#b45309}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px;border:1px solid var(--accent);color:var(--accent-dark);white-space:nowrap;vertical-align:middle}
+.badge.hot{border-color:#b45309;color:#b45309}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.bar{height:10px;background:#eef6f3;border-radius:99px;position:relative;min-width:60px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:99px}
+.bar i.hot{background:#b45309}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700;margin:4px 4px 4px 0}
+.btn.sub{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.pr{font-size:12px;color:var(--muted);margin-bottom:10px}
+ul{padding-left:1.2em}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:8px 4px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">NENMATSU JUTAI 2026-2027</p>
+<h1>年末年始 帰省渋滞ピーク判定</h1>
+<p class="lead">2026年12月25日〜2027年1月4日の11日間、10km以上の渋滞は全国で248回予測されています（NEXCO東日本・中日本・西日本ほか、12月1日発表）。出発日と方向を選ぶだけで、その日の混雑度と「ずらすなら何日か」が分かります。</p>
+</header>
+
+<div class="countdown">
+<div><div class="label">渋滞予測期間の開始（12月25日）まで</div><div class="days" id="cd">—</div></div>
+<div class="next">下り（帰省）のピーク：12月30日・1月2日<br>上り（Uターン）のピーク：1月2日・3日（2日で84回）</div>
+</div>
+
+<section>
+<h2>1. 出発日を選んで混雑度を判定</h2>
+<div class="card">
+<div class="toggle">
+<button id="btnDown" class="on" onclick="setDir('down')">下り（帰省・行楽方向）</button>
+<button id="btnUp" onclick="setDir('up')">上り（Uターン方向）</button>
+</div>
+<div class="days-grid" id="grid"></div>
+<div class="result" id="result"></div>
+<p class="note">回数は全国の高速道路で予測される「10km以上の渋滞」の発生回数です。自分の使う路線が必ず渋滞するわけではありませんが、日ごとの混み具合の比較には使えます。予測には事故による渋滞は含まれていません。</p>
+</div>
+</section>
+
+<section>
+<h2>2. 日別・方向別の渋滞予測 一覧</h2>
+<div class="card">
+<table>
+<thead><tr><th>日付</th><th>下り</th><th></th><th>上り</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="note">合計は下り94回・上り154回で248回。昨年度の実績222回より26回多い予測です。30km以上の長い渋滞は5回すべて上りで、最長は1月2日18時ごろ関越道上り・坂戸西スマートIC付近の最大40kmです。</p>
+</div>
+</section>
+
+<section>
+<h2>3. 特に長い渋滞と、避けやすい時間帯</h2>
+<div class="card">
+<table>
+<thead><tr><th>区間</th><th>ピーク</th><th>避けやすい通過時刻</th></tr></thead>
+<tbody>
+<tr><td>12月30日 関越道 下り<br>大泉JCT→東松山IC（最大25km）</td><td>8〜10時<br>約1時間</td><td><strong>5時より前か13時以降</strong><br>約25分</td></tr>
+<tr><td>12月30日 東名 下り<br>東京IC→綾瀬スマートIC（最大25km）</td><td>9〜14時<br>約1時間</td><td><strong>6時より前か18時以降</strong><br>約15分</td></tr>
+<tr><td>1月2日 関越道 上り<br>藤岡JCT→鶴ヶ島IC（最大40km）</td><td>18〜20時<br>約1時間30分</td><td><strong>14時より前か翌0時以降</strong><br>約30分</td></tr>
+<tr><td>1月2日 中央道 上り<br>大月IC→八王子JCT（最大30km）</td><td>14〜21時<br>約2時間</td><td><strong>11時より前か23時以降</strong><br>約25分</td></tr>
+</tbody>
+</table>
+<p class="note">原則は「下りは早朝、上りは昼より前」にピーク区間を通過すること。Uターンは夕方出発が多いので、午前中に出るだけでも所要時間が大きく変わります（NEXCO等の回避例より）。</p>
+</div>
+</section>
+
+<section>
+<h2>4. ETC休日割引は使える？</h2>
+<div class="warn">
+<strong>この期間、休日割引を使える日はありません。</strong>12月26日・27日と1月1日〜3日は土日祝日ですが休日割引の適用除外日で、12月28日〜31日と1月4日は平日のため対象外です。「土日に出れば割引」と考えて日程を決めると損をするので注意してください。深夜割引を使う場合は、出発前にその時点の条件をご確認ください。
+</div>
+</section>
+
+<section>
+<h2>5. 出発前のチェック</h2>
+<div class="card">
+<ul>
+<li>ガソリンは満タンに（渋滞中のガス欠は高速道路では違反になります）</li>
+<li>トイレは早めに。PAが近づいたら「まだ大丈夫」でも寄っておく</li>
+<li>雪の多い地域へ向かうなら冬用タイヤ規制・チェーン規制の確認を</li>
+<li>九州道は熊本地震の復旧工事で宇城氷川スマートIC〜八代IC間が対面通行。1月2日・3日の上りは最大20km予測</li>
+<li>出発前に最新の交通情報（ドラぷら・JARTIC等）を確認する</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>6. 長距離ドライブの備え</h2>
+<div class="card">
+<p class="pr">PR（広告リンクを含みます）</p>
+<p>渋滞に巻き込まれても困らないよう、車載ホルダーや非常用トイレを積んでおくと安心です。</p>
+<p style="margin-top:12px">
+<a class="btn" href="https://www.amazon.co.jp/dp/B0FYYPPWYX?tag=cupandsaucerh-22" rel="nofollow sponsored" target="_blank">Amazon：車載スマホホルダーを見る</a>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0CKDLC6B9?tag=cupandsaucerh-22" rel="nofollow sponsored" target="_blank">Amazon：携帯トイレ（Qbit）を見る</a>
+</p>
+<p>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E8%25BB%258A%25E8%25BC%2589%25E5%2585%2585%25E9%259B%25BB%25E5%2599%2588%2520%25E3%2582%25B7%25E3%2582%25AC%25E3%2583%25BC%25E3%2583%2582%25E3%2582%25B1%25E3%2583%2583%25E3%2583%2588%2F" rel="nofollow sponsored" target="_blank">楽天市場：車載充電器を探す</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25B8%25B0%25E7%259C%2581%2520%25E5%259C%259F%25E7%2594%259F%2520%25E3%2582%258E%25E3%2583%2585%25E3%2583%2588%2F" rel="nofollow sponsored" target="_blank">楽天市場：帰省土産を探す</a>
+</p>
+<p class="note">価格・在庫はリンク先でご確認ください。</p>
+</div>
+</section>
+
+<footer>
+<p>出典：NEXCO東日本・NEXCO中日本・NEXCO西日本・JB本四高速・日本道路交通情報センター「年末年始期間の高速道路における渋滞予測について」（2026年12月1日発表）および休日割引適用日の発表（2026年3月17日）。</p>
+<p style="margin-top:8px">このページは発表された予測をもとにした目安です。事故や天候で実際の渋滞は変わります。出発前・移動中は最新の道路交通情報をご確認ください。</p>
+</footer>
+</div>
+
+<script>
+var DATA=[
+{d:"12月25日",w:"金",down:10,up:24,noteUp:"圏央道 狭山PA付近で最大30km（17時ごろ）の予測あり"},
+{d:"12月26日",w:"土",down:11,up:5},
+{d:"12月27日",w:"日",down:11,up:5},
+{d:"12月28日",w:"月",down:9,up:10},
+{d:"12月29日",w:"火",down:8,up:9},
+{d:"12月30日",w:"水",down:14,up:8,noteDown:"年末の下りピーク。関越道・東名で最大25kmの予測"},
+{d:"12月31日",w:"木",down:2,up:0},
+{d:"1月1日",w:"金・祝",down:2,up:4},
+{d:"1月2日",w:"土",down:19,up:45,noteDown:"下りも期間中最多。京葉道路で最大25kmの予測",noteUp:"期間中最大のピーク。関越道上りで最大40kmの予測"},
+{d:"1月3日",w:"日",down:8,up:39,noteUp:"関越道上りで最大30kmの予測"},
+{d:"1月4日",w:"月",down:0,up:5}
+];
+var dir="down", sel=5;
+function rating(n){
+if(n<=2)return["狙い目",false,"渋滞予測がとても少ない日です。日程に余裕があるならこの日がおすすめです。"];
+if(n<=9)return["比較的空いている",false,"ピーク日に比べれば落ち着いた予測です。時間帯をずらせばさらに楽になります。"];
+if(n<=14)return["混雑",true,"10km以上の渋滞が各地で予測される日です。出発を早朝（下り）／午前中（上り）に寄せるのがおすすめです。"];
+if(n<=29)return["かなり混雑",true,"ピーク級の混雑が予測される日です。可能なら前後の日にずらすか、ピーク時間帯を大きく外してください。"];
+return["ピーク級",true,"期間中でも特に混む日です。1日ずらすだけで予測回数が大きく減ります。ずらせない場合は午前中の通過を狙ってください。"];
+}
+function render(){
+var grid=document.getElementById("grid");grid.innerHTML="";
+DATA.forEach(function(x,i){
+var b=document.createElement("button");
+b.innerHTML=x.d+"<small>("+x.w+") "+x[dir]+"回</small>";
+if(i===sel)b.className="on";
+b.onclick=function(){sel=i;render();};
+grid.appendChild(b);
+});
+var x=DATA[sel],n=x[dir],r=rating(n);
+var sorted=DATA.map(function(y,i){return{i:i,n:y[dir]};}).sort(function(a,b){return a.n-b.n;});
+var best=sorted.slice(0,3).map(function(s){return DATA[s.i].d+"（"+s.n+"回）";}).join("、");
+var note=dir==="down"?x.noteDown:x.noteUp;
+document.getElementById("result").innerHTML=
+"<div>"+x.d+"（"+x.w+"）・"+(dir==="down"?"下り":"上り")+"の10km以上渋滞予測</div>"+
+"<div><span class='big"+(r[1]?" hot":"")+"'>"+n+"回</span> <span class='badge"+(r[1]?" hot":"")+"'>"+r[0]+"</span></div>"+
+"<p style='margin-top:8px'>"+r[2]+"</p>"+
+(note?"<p style='margin-top:6px'><strong>注意：</strong>"+note+"</p>":"")+
+"<p class='note'>この方向で空いている日ベスト3："+best+"。ETC休日割引はこの期間どの日も使えません。</p>";
+var rows=document.getElementById("rows");rows.innerHTML="";
+DATA.forEach(function(y){
+var tr=document.createElement("tr");
+tr.innerHTML="<td>"+y.d+"（"+y.w+"）</td><td>"+y.down+"回</td><td><div class='bar'><i class='"+(y.down>=14?"hot":"")+"' style='width:"+Math.round(y.down/45*100)+"%'></i></div></td>"+
+"<td>"+y.up+"回</td><td><div class='bar'><i class='"+(y.up>=24?"hot":"")+"' style='width:"+Math.round(y.up/45*100)+"%'></i></div></td>";
+rows.appendChild(tr);
+});
+}
+function setDir(d){
+dir=d;
+document.getElementById("btnDown").className=d==="down"?"on":"";
+document.getElementById("btnUp").className=d==="up"?"on":"";
+render();
+}
+(function(){
+var start=new Date("2026-12-25T00:00:00+09:00"),now=new Date();
+var diff=Math.ceil((start-now)/86400000);
+document.getElementById("cd").textContent=diff>0?("あと"+diff+"日"):(diff===0?"今日から":"期間中です");
+})();
+render();
+</script>
+</body>
+</html>
