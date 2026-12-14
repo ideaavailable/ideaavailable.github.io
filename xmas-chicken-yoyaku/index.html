@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クリスマスチキン予約チェッカー 2026｜締切と人数・予算の目安</title>
+<meta name="description" content="クリスマスチキンの予約締切を、受取日別にチェック。ケンタッキー・モス・セブン・ローソン・ファミマの締切と残り状況、人数に合った本数と予算の目安がその場で分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/xmas-chicken-yoyaku/">
+<meta property="og:title" content="クリスマスチキン予約チェッカー 2026｜締切と人数・予算の目安">
+<meta property="og:description" content="受取日を選ぶと、ケンタッキー・モス・コンビニ3社の予約締切と「まだ間に合うか」が一覧で出ます。人数に合った本数と予算の目安つき。">
+<meta property="og:url" content="https://ideaavailable.github.io/xmas-chicken-yoyaku/">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#1b1e23;--muted:#6b7280;--line:#e4e1da;--accent:#0e7a66;--accent-dark:#0a5c4d;--warn-bg:#fdf6ec;--warn-line:#e8d9bd;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.countdown{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.countdown .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.countdown .days{font-size:28px;font-weight:800}
+.countdown .next{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+.days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:6px}
+.days-grid button{padding:10px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer;color:var(--ink);line-height:1.4}
+.days-grid button small{display:block;font-size:11px;color:var(--muted)}
+.days-grid button.on{border-color:var(--accent);background:#eef6f3;font-weight:700}
+label.f{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+input[type=number]{width:150px;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums}
+.unit{font-size:14px;color:var(--muted);margin-left:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:1px 10px;white-space:nowrap}
+.badge.ok{background:#eef6f3;color:var(--accent-dark);border:1px solid var(--accent)}
+.badge.soon{background:#fdf6ec;color:#8a5a00;border:1px solid var(--warn-line)}
+.badge.over{background:#f7f1f1;color:#b3261e;border:1px solid #e5c5c5}
+.badge.na{background:#f3f1ec;color:var(--muted);border:1px solid var(--line)}
+.result{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+.result .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
+.result .val{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700;margin:4px 4px 4px 0}
+.btn.sub{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.pr{font-size:12px;color:var(--muted);margin-bottom:10px}
+ul{padding-left:1.2em}ul li{margin-bottom:6px;font-size:14px}
+.faq{margin-bottom:14px}.faq .q{font-weight:800;font-size:15px}.faq .a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:8px 4px;font-size:13px}.card{padding:16px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"クリスマスチキン予約チェッカー 2026","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">CHRISTMAS CHICKEN RESERVATION CHECKER 2026</p>
+<h1>クリスマスチキン予約チェッカー 2026</h1>
+<p class="lead">「まだ予約できる？」「何本買えばいい？」を、その場で解決します。受取日を選ぶと、ケンタッキー・モスバーガー・セブン‐イレブン・ローソン・ファミリーマートの予約締切と「まだ間に合うか」が一覧で出ます。</p>
+</header>
+
+<div class="countdown">
+<div><div class="label">クリスマス（12月25日）まで</div><div class="days" id="cd">—</div></div>
+<div class="next">直近の締切：ローソン店頭 12月15日（火）18:00（12月19〜22日受取分）<br>ケンタッキー・モスの早割とローソンアプリ予約は12月13日で終了</div>
+</div>
+
+<section>
+<h2>1. 受取日を選んで締切をチェック</h2>
+<div class="card">
+<div class="days-grid" id="grid"></div>
+<table>
+<thead><tr><th>お店</th><th>この受取日の予約締切</th><th>状態</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="note">状態はこのページを開いた時刻で判定しています。どのお店も数量・店舗により、締切前に受付を終える場合があります。最終確認は各社の公式ページ・店舗でお願いします。</p>
+</div>
+</section>
+
+<section>
+<h2>2. 人数に合った本数と予算の目安</h2>
+<div class="card">
+<label class="f" for="people">食べる人数</label>
+<input type="number" id="people" value="4" min="1" max="30" inputmode="numeric"><span class="unit">人</span>
+<div class="result" id="calc"></div>
+<p class="note">骨付きレッグは「1人1本」、骨なしフライドチキンは「1人2個」を目安にした計算です。他の料理（サラダ・ピザ・ケーキなど）もある前提なので、チキンが主役なら多めにどうぞ。予算は下のセット価格からの目安です。</p>
+</div>
+</section>
+
+<section>
+<h2>3. 主なセットと価格（2026年・税込）</h2>
+<div class="card">
+<table>
+<thead><tr><th>お店・商品</th><th>人数の目安</th><th style="text-align:right">価格</th></tr></thead>
+<tbody>
+<tr><td>ローソン 炭火焼チキンBOX 4個入</td><td>2〜3人</td><td class="num">886円</td></tr>
+<tr><td>ファミマ ファミチキ×クリスピーチキンセット（6個）</td><td>2〜3人</td><td class="num">1,218円</td></tr>
+<tr><td>ローソン クリスマスバラエティBOX（からあげクン15個入り）</td><td>3〜4人</td><td class="num">1,456円</td></tr>
+<tr><td>モス モスチキンパック 5本入り</td><td>3〜5人</td><td class="num">1,600円</td></tr>
+<tr><td>ファミマ プレチキ×ファミチキセット（6個）</td><td>2〜3人</td><td class="num">1,704円</td></tr>
+<tr><td>ファミマ プレチキ×チキンレッグセット（6本）</td><td>2〜3人</td><td class="num">2,490円</td></tr>
+<tr><td>ローソン 3種のチキンBOX 12個入</td><td>4〜6人</td><td class="num">2,609円</td></tr>
+<tr><td>ケンタッキー クリスマスパック ペア</td><td>2人</td><td class="num">3,090円〜</td></tr>
+<tr><td>ファミマ 3種チキンのパーティーセット（9個）</td><td>3〜4人</td><td class="num">3,144円</td></tr>
+<tr><td>ケンタッキー パーティバーレル</td><td>4〜6人</td><td class="num">5,990円</td></tr>
+</tbody>
+</table>
+<p class="note">セブン‐イレブンはローストチキンレッグ単品が約650円、チキンセットが約1,125円〜2,705円です。ケンタッキーの早割（パーティバーレル500円引き）とモスの早割（5本入り100円引き）はどちらも12月13日で終了しています。価格・取扱いは店舗により異なります。</p>
+</div>
+</section>
+
+<section>
+<h2>4. 締切を逃したときの逃げ道</h2>
+<div class="card">
+<ul>
+<li><strong>いちばん遅くまで予約できるのはセブン‐イレブン</strong>（原則、受取日の2日前まで。最終12月23日）。25日受取なら23日まで申し込めます。</li>
+<li>ファミマは受取日の3日前午前9時まで。25日受取なら12月22日午前9時が締切です。ファミマオンライン予約なら150円相当のファミマポイントも付きます。</li>
+<li>ケンタッキーは固定の締切がなく、予定数量に達し次第終了。24日・25日受取は混むので、早めの予約が安心です。</li>
+<li>店頭予約も当日販売も難しい場合は、冷凍のローストチキンを取り寄せておく手もあります（下のリンク参照）。解凍・温め方だけ先に確認しておくと当日慌てません。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>5. 家に届く冷凍チキンという選択肢</h2>
+<div class="card">
+<p class="pr">PR（広告リンクを含みます）</p>
+<p>受け取りに行く時間が取れない場合は、冷凍の骨付きローストチキンを人数分そろえておくと安心です。注文前に「お届け日を指定できるか」「送料」を商品ページで確認してください。</p>
+<p style="margin-top:12px">
+<a class="btn" href="https://www.amazon.co.jp/dp/B0BL3HQ5MP?tag=cupandsaucerh-22" rel="nofollow sponsored" target="_blank">Amazon：スターゼン ローストチキンレッグ 6本を見る</a>
+</p>
+<p>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25B9%25E3%2583%2588%25E3%2583%2581%25E3%2582%25AD%25E3%2583%25B3%2F" rel="nofollow sponsored" target="_blank">楽天市場：ローストチキンを探す</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25AF%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%259E%25E3%2582%25B9%2520%25E3%2583%2581%25E3%2582%25AD%25E3%2583%25B3%2F" rel="nofollow sponsored" target="_blank">楽天市場：クリスマスチキンを探す</a>
+</p>
+<p class="note">価格・在庫・お届け日はリンク先でご確認ください。ケーキの締切も気になる方は、<a href="https://ideaavailable.github.io/xmas-cake-yoyaku/">クリスマスケーキ予約シミュレーター</a>もどうぞ。</p>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq"><p class="q">Q. 12月24日・25日に受け取るなら、いつまでに予約すればいい？</p>
+<p class="a">ローソン店頭は12月18日（金）18:00、モスは12月20日（日）26時、ファミマは受取日の3日前午前9時（25日受取なら22日午前9時）、セブンは受取日の2日前（25日受取なら23日）までです。ケンタッキーは数量限定で固定の締切がありません。</p></div>
+<div class="faq"><p class="q">Q. 早割はまだ使える？</p>
+<p class="a">ケンタッキーのXmas早割とモスの早割は、どちらも12月13日で終了しました。ローソンのアプリ予約も同日で終了し、今は店頭予約のみです。コンビニのセット価格そのものは、単品合計より安い設定が続いています。</p></div>
+<div class="faq"><p class="q">Q. 何本買えば足りる？</p>
+<p class="a">骨付きレッグなら1人1本、骨なしのフライドチキンなら1人2個が目安です。上の計算に人数を入れると、目安の本数と予算が出ます。</p></div>
+</div>
+</section>
+
+<footer>
+<p>出典：各社の2026年クリスマスチキン公式案内をもとに、2026年12月14日時点で確認した締切・価格を整理したものです。モスバーガー公式ニュースリリース（2026年10月6日）ほか。</p>
+<p style="margin-top:8px">このページの締切・価格・本数は目安です。数量や店舗により受付が早く終わる場合があるため、予約前に各社の公式ページ・店舗で最新情報をご確認ください。</p>
+</footer>
+</div>
+
+<script>
+var DAYS=[
+{d:19,w:"土"},{d:20,w:"日"},{d:21,w:"月"},{d:22,w:"火"},
+{d:23,w:"水"},{d:24,w:"木"},{d:25,w:"金"}
+];
+var sel=6;
+function fmt(dt){return "12月"+dt.getDate()+"日（"+"日月火水木金土"[dt.getDay()]+"）"+dt.getHours()+":"+("0"+dt.getMinutes()).slice(-2);}
+function shops(pickup){
+var p=new Date(2026,11,pickup);
+var seven=new Date(2026,11,pickup-2,23,59);
+var famima=new Date(2026,11,pickup-3,9,0);
+var lawson=new Date(2026,11,pickup<=22?15:18,18,0);
+var mos=new Date(2026,11,21,2,0);
+return [
+{name:"ケンタッキー",pickupOk:true,deadline:null,
+ text:"固定の締切なし（予定数量に達し次第終了）<br><small>受取 12月19〜25日／早割は12月13日で終了</small>"},
+{name:"モスバーガー",pickupOk:pickup>=23,deadline:mos,
+ text:(pickup>=23?fmt(mos)+"まで（12月20日26時）":"受取は12月23〜25日のみ")+"<br><small>ネット特別予約／早割は12月13日で終了</small>"},
+{name:"セブン‐イレブン",pickupOk:true,deadline:seven,
+ text:"12月"+(pickup-2)+"日まで（原則、受取日の2日前）<br><small>受取 12月19〜25日／店頭申込</small>"},
+{name:"ローソン（店頭）",pickupOk:true,deadline:lawson,
+ text:fmt(lawson)+"まで<br><small>受取 12月19〜25日 各日14:00以降／アプリ予約は12月13日で終了</small>"},
+{name:"ファミリーマート",pickupOk:pickup>=20,deadline:famima,
+ text:(pickup>=20?fmt(famima)+"まで（受取日の3日前）":"受取は12月20〜25日のみ")+"<br><small>店頭・ファミマオンライン</small>"}
+];
+}
+function render(){
+var grid=document.getElementById("grid");grid.innerHTML="";
+DAYS.forEach(function(x,i){
+var b=document.createElement("button");
+b.innerHTML="12月"+x.d+"日<small>（"+x.w+"）受取</small>";
+if(i===sel)b.className="on";
+b.onclick=function(){sel=i;render();};
+grid.appendChild(b);
+});
+var now=new Date(),rows=document.getElementById("rows");rows.innerHTML="";
+shops(DAYS[sel].d).forEach(function(s){
+var badge;
+if(!s.pickupOk)badge='<span class="badge na">対象外</span>';
+else if(!s.deadline)badge='<span class="badge soon">数量限定</span>';
+else if(now>s.deadline)badge='<span class="badge over">締切済み</span>';
+else if(s.deadline-now<48*3600*1000)badge='<span class="badge soon">締切間近</span>';
+else badge='<span class="badge ok">受付中</span>';
+var tr=document.createElement("tr");
+tr.innerHTML="<td><strong>"+s.name+"</strong></td><td>"+s.text+"</td><td>"+badge+"</td>";
+rows.appendChild(tr);
+});
+calc();
+}
+function yen(n){return n.toLocaleString("ja-JP")+"円";}
+function calc(){
+var n=parseInt(document.getElementById("people").value,10);
+if(!n||n<1)n=1;if(n>30)n=30;
+var legs=n,pieces=n*2;
+var mosPacks=Math.ceil(legs/5),mosCost=mosPacks*1600;
+var convLow=Math.round(n*300),convHigh=Math.round(n*650);
+document.getElementById("calc").innerHTML=
+'<div class="row"><span>骨付きレッグの目安（1人1本）</span><span class="val">'+legs+'本</span></div>'+
+'<div class="row"><span>骨なしフライドチキンの目安（1人2個）</span><span class="val">'+pieces+'個</span></div>'+
+'<div class="row"><span>モスチキンパック5本入りなら</span><span class="val">'+mosPacks+'パック・'+yen(mosCost)+'</span></div>'+
+'<div class="row"><span>コンビニセット中心の予算目安（1人300〜650円）</span><span class="val">'+yen(convLow)+'〜'+yen(convHigh)+'</span></div>';
+}
+document.getElementById("people").addEventListener("input",calc);
+(function(){
+var xmas=new Date(2026,11,25),now=new Date();
+var diff=Math.ceil((xmas-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+document.getElementById("cd").textContent=diff>0?("あと"+diff+"日"):(diff===0?"今日です":"終了しました");
+})();
+render();
+</script>
+</body>
+</html>
