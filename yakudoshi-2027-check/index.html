@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年 厄年チェッカー｜生まれ年で前厄・本厄・後厄を判定</title>
+<meta name="description" content="2027年（令和9年）の厄年を、生まれ年と性別を入れるだけで判定。数え年、前厄・本厄（大厄）・後厄の別、2026〜2028年の流れ、初詣・厄払いの時期と初穂料の目安まで分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/yakudoshi-2027-check/">
+<meta property="og:title" content="2027年 厄年チェッカー｜生まれ年で前厄・本厄・後厄を判定">
+<meta property="og:description" content="生まれ年と性別を入れるだけ。2027年の数え年と前厄・本厄・後厄、家族分まとめての確認、初詣・厄払いの準備まで。">
+<meta property="og:url" content="https://ideaavailable.github.io/yakudoshi-2027-check/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ideaavailable.github.io/yakudoshi-2027-check/eyecatch.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ideaavailable.github.io/yakudoshi-2027-check/eyecatch.png">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#1b1e23;--muted:#6b7280;--line:#e4e1da;--accent:#0e7a66;--accent-dark:#0a5c4d;--warn-bg:#fdf6ec;--warn-line:#e8d9bd;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.hero{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.hero .days{font-size:26px;font-weight:800}
+.hero .next{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+label.f{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+input[type=number],select{font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink)}
+input[type=number]{width:160px}
+.seg{display:flex;gap:8px}
+.seg button{padding:9px 22px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;cursor:pointer;color:var(--ink)}
+.seg button.on{border-color:var(--accent);background:#eef6f3;font-weight:700}
+.verdict{margin-top:20px;border-top:2px solid var(--ink);padding-top:16px;text-align:center}
+.verdict .big{font-size:30px;font-weight:800;line-height:1.3}
+.verdict .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:1px 10px;white-space:nowrap}
+.badge.hon{background:#f7f1f1;color:#b3261e;border:1px solid #e5c5c5}
+.badge.mae{background:#fdf6ec;color:#8a5a00;border:1px solid var(--warn-line)}
+.badge.ato{background:#eef6f3;color:var(--accent-dark);border:1px solid var(--accent)}
+.badge.na{background:#f3f1ec;color:var(--muted);border:1px solid var(--line)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.timeline div{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:13px}
+.timeline div.cur{border-color:var(--accent);background:#eef6f3;font-weight:700}
+.timeline .y{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700;margin:4px 4px 4px 0;border:none;cursor:pointer}
+.btn.sub{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.pr{font-size:12px;color:var(--muted);margin-bottom:10px}
+ul{padding-left:1.2em}ul li{margin-bottom:6px;font-size:14px}
+.fam-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.fam-row input{width:130px}
+.faq{margin-bottom:14px}.faq .q{font-weight:800;font-size:15px}.faq .a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:8px 4px;font-size:13px}.card{padding:16px}.verdict .big{font-size:25px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027年 厄年チェッカー","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">YAKUDOSHI CHECKER 2027</p>
+<h1>2027年 厄年チェッカー</h1>
+<p class="lead">「来年、自分は厄年？」を生まれ年だけで判定します。厄年は満年齢ではなく<strong>数え年</strong>で数えるため、1年ずれやすいのが落とし穴です。前厄・本厄（大厄）・後厄の別と、初詣・厄払いの準備までまとめて確認できます。</p>
+</header>
+
+<div class="hero">
+<div><div class="label">2027年の元日（1月1日・金曜）まで</div><div class="days" id="cd">—</div></div>
+<div class="next">2027年の本厄（数え年）：男性 25歳・42歳（大厄）・61歳<br>女性 19歳・33歳（大厄）・37歳・61歳</div>
+</div>
+
+<section>
+<h2>1. 生まれ年で判定する</h2>
+<div class="card">
+<label class="f" for="birth">生まれた年（西暦）</label>
+<input type="number" id="birth" value="1986" min="1930" max="2027" inputmode="numeric">
+<span class="note" id="wareki"></span>
+<label class="f">性別</label>
+<div class="seg" id="sexSeg">
+<button type="button" data-sex="m" class="on">男性</button>
+<button type="button" data-sex="f">女性</button>
+</div>
+<div class="verdict" id="verdict"></div>
+<div class="timeline" id="timeline"></div>
+<p class="note">数え年は「2027 − 生まれた年 ＋ 1」で計算しています。満年齢で数える寺社では生まれ年が1年早くなるため、お参りする寺社の案内もあわせてご確認ください。</p>
+</div>
+</section>
+
+<section>
+<h2>2. 家族分まとめてチェック</h2>
+<div class="card">
+<div id="fam"></div>
+<button type="button" class="btn sub" id="addFam">＋ 家族を追加</button>
+<p class="note">パートナーや親の生まれ年も入れると、2027年に誰が厄年に当たるか一覧で分かります。入力内容はこのページの中だけで計算し、どこにも送信されません。</p>
+</div>
+</section>
+
+<section>
+<h2>3. 2027年 厄年早見表</h2>
+<div class="card">
+<table>
+<thead><tr><th>区分</th><th>男性（数え年・生まれ年）</th><th>女性（数え年・生まれ年）</th></tr></thead>
+<tbody>
+<tr><td><span class="badge mae">前厄</span></td><td>24歳・2004年（平成16年）<br>41歳・1987年（昭和62年）<br>60歳・1968年（昭和43年）</td><td>18歳・2010年（平成22年）<br>32歳・1996年（平成8年）<br>36歳・1992年（平成4年）<br>60歳・1968年（昭和43年）</td></tr>
+<tr><td><span class="badge hon">本厄</span></td><td>25歳・2003年（平成15年）<br><strong>42歳・1986年（昭和61年）＝大厄</strong><br>61歳・1967年（昭和42年）</td><td>19歳・2009年（平成21年）<br><strong>33歳・1995年（平成7年）＝大厄</strong><br>37歳・1991年（平成3年）<br>61歳・1967年（昭和42年）</td></tr>
+<tr><td><span class="badge ato">後厄</span></td><td>26歳・2002年（平成14年）<br>43歳・1985年（昭和60年）<br>62歳・1966年（昭和41年）</td><td>20歳・2008年（平成20年）<br>34歳・1994年（平成6年）<br>38歳・1990年（平成2年）<br>62歳・1966年（昭和41年）</td></tr>
+</tbody>
+</table>
+<p class="note">男性42歳・女性33歳は「大厄」と呼ばれ、特に意識されることが多い年です。女性61歳は寺社により扱いが分かれる場合があります。</p>
+</div>
+</section>
+
+<section>
+<h2>4. 初詣・厄払いの段取り（2027年正月）</h2>
+<div class="card">
+<ul>
+<li><strong>混雑の山は三が日の昼</strong>：2027年の元日は金曜日で、三が日がそのまま週末に重なります。大きな社寺では元日0時前後と、三が日の10時以降（特に11〜13時）が混みやすい時間帯です。</li>
+<li><strong>空きやすいのは早朝と1月4日以降</strong>：三が日なら元日の3〜8時ごろ、2日・3日は開門直後〜9時ごろ。三が日にこだわらなければ、1月4日（月）〜8日（金）の平日の朝がいちばん落ち着いています。</li>
+<li><strong>厄払いの初穂料は5,000〜10,000円が目安</strong>：寺社ごとに「5,000円・7,000円・10,000円」の段階制や「10,000円より」の最低額制があります。家族で受ける場合は1人ずつ申し込むのが基本です。</li>
+<li><strong>のし袋の表書き</strong>：神社は「初穂料」、お寺は「御祈祷料」などが一般的で、下段には本人の氏名を書きます。紅白蝶結びののし袋か、白封筒で失礼にはあたりません。</li>
+<li><strong>予約は不要な寺社が多い</strong>ものの、受付時間や金額は変わることがあるため、行く前に公式案内を確認してください。古いお守り・お札は初詣のときに古札納所へ納められます。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>5. 厄年の年の小さな備え</h2>
+<div class="card">
+<p class="pr">PR（広告リンクを含みます）</p>
+<p>厄払いに行く日が決まったら、のし袋や白封筒は先に用意しておくと当日慌てません。家で心を落ち着けたい人には、厄除けをうたうお香のような小さな習慣も選択肢です。価格・在庫はリンク先でご確認ください。</p>
+<p style="margin-top:12px">
+<a class="btn" href="https://www.amazon.co.jp/dp/B00CQWFPMS?tag=cupandsaucerh-22" rel="nofollow sponsored" target="_blank">Amazon：淡路梅薫堂 厄除開運あまちゃ香を見る</a>
+</p>
+<p>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%2588%259D%25E7%25A9%2582%25E6%2596%2599%2520%25E3%2581%25AE%25E3%2581%2597%25E8%25A2%258B%2F" rel="nofollow sponsored" target="_blank">楽天市場：初穂料用のし袋を探す</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258E%2584%25E9%2599%25A4%25E3%2581%2591%2520%25E3%2581%258A%25E5%25AE%2588%25E3%2582%258A%2F" rel="nofollow sponsored" target="_blank">楽天市場：厄除けお守りを探す</a>
+</p>
+<p class="note">お正月の準備は、<a href="https://ideaavailable.github.io/otoshidama-sim/">お年玉シミュレーター</a>や<a href="https://ideaavailable.github.io/nenmatsu-jutai-2026/">年末年始 帰省渋滞ピーク判定</a>もあわせてどうぞ。</p>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq"><p class="q">Q. 2027年に本厄なのは何年生まれ？</p>
+<p class="a">男性は2003年・1986年（大厄）・1967年生まれ、女性は2009年・1995年（大厄）・1991年・1967年生まれです。いずれも数え年での判定です。</p></div>
+<div class="faq"><p class="q">Q. 満年齢で数えるとどう変わる？</p>
+<p class="a">満年齢で数える寺社では、対象の生まれ年が1年早くなります。たとえば男性42歳の本厄は、数え年では1986年生まれ、満年齢では1985年生まれが中心になります。お参り先の案内を確認してください。</p></div>
+<div class="faq"><p class="q">Q. 厄払いはいつ行けばいい？</p>
+<p class="a">年明けの初詣に合わせて受ける人が多い一方、節分までを目安とする考え方もあります。混雑を避けるなら三が日の早朝か、1月4日以降の平日の朝がおすすめです。</p></div>
+</div>
+</section>
+
+<div class="warn">厄年は地域や寺社によって数え方・年齢の扱いが異なる場合があります。このページは一般的な数え年の早見表をもとにした目安です。実際の厄払いの申込み前には、お参りする寺社の公式案内でご確認ください。</div>
+
+<footer>
+<p>出典：2027年（令和9年）の厄年早見表を掲載する寺社・解説ページ（2026年11〜12月確認）、明治神宮・成田山新勝寺の初詣混雑案内（前回分）、主要寺社の厄払い初穂料案内（2026年11月確認）をもとに整理しました。</p>
+<p style="margin-top:8px">このページの判定・金額・混雑時間帯は目安です。最新の案内は各寺社の公式ページでご確認ください。</p>
+</footer>
+</div>
+
+<script>
+var HON={m:[25,42,61],f:[19,33,37,61]};
+var DAI={m:42,f:33};
+var sex="m";
+function statusOf(kazoe,s){
+  var hon=HON[s];
+  for(var i=0;i<hon.length;i++){
+    if(kazoe===hon[i])return{label:kazoe===DAI[s]?"本厄（大厄）":"本厄",cls:"hon",honAge:hon[i]};
+    if(kazoe===hon[i]-1)return{label:"前厄",cls:"mae",honAge:hon[i]};
+    if(kazoe===hon[i]+1)return{label:"後厄",cls:"ato",honAge:hon[i]};
+  }
+  return{label:"厄年ではありません",cls:"na",honAge:null};
+}
+function wareki(y){
+  if(y>=2019)return"令和"+(y-2018)+"年";
+  if(y>=1989)return"平成"+(y-1988)+"年";
+  if(y>=1926)return"昭和"+(y-1925)+"年";
+  return"";
+}
+function nextHon(kazoe,s,birth){
+  var hon=HON[s];
+  for(var i=0;i<hon.length;i++){
+    if(hon[i]>kazoe)return{age:hon[i],year:birth+hon[i]-1};
+  }
+  return null;
+}
+function render(){
+  var birth=parseInt(document.getElementById("birth").value,10);
+  var v=document.getElementById("verdict"),tl=document.getElementById("timeline");
+  document.getElementById("wareki").textContent=birth?("（"+wareki(birth)+"生まれ）"):"";
+  if(!birth||birth<1930||birth>2027){v.innerHTML='<p class="sub">生まれた年を西暦で入れてください（1930〜2027年）</p>';tl.innerHTML="";return;}
+  var kazoe=2027-birth+1;
+  var st=statusOf(kazoe,sex);
+  var msg="";
+  if(st.cls==="hon")msg="2027年は本厄の年です。初詣に合わせて厄払いを計画すると安心です。";
+  else if(st.cls==="mae")msg="2027年は前厄です。翌2028年が本厄（数え"+st.honAge+"歳）になります。";
+  else if(st.cls==="ato")msg="2027年は後厄です。本厄の翌年として、区切りのお参りをする人もいます。";
+  else{
+    var nx=nextHon(kazoe,sex,birth);
+    msg=nx?("次の本厄は"+nx.year+"年（数え"+nx.age+"歳）です。"):"今後の本厄の対象年齢はありません。";
+  }
+  v.innerHTML='<div class="big">2027年は <span class="badge '+st.cls+'" style="font-size:16px;padding:3px 14px">'+st.label+'</span></div>'+
+    '<p class="sub">'+birth+'年（'+wareki(birth)+'）生まれ・'+(sex==="m"?"男性":"女性")+'／2027年の数え年は'+kazoe+'歳（満年齢は誕生日前'+(kazoe-2)+'歳・誕生日後'+(kazoe-1)+'歳）</p>'+
+    '<p class="sub">'+msg+'</p>';
+  tl.innerHTML=[2026,2027,2028].map(function(y){
+    var k=y-birth+1,s2=statusOf(k,sex);
+    return '<div class="'+(y===2027?"cur":"")+'"><div class="y">'+y+'年・数え'+k+'歳</div>'+s2.label+'</div>';
+  }).join("");
+}
+document.getElementById("birth").addEventListener("input",render);
+document.getElementById("sexSeg").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  sex=e.target.getAttribute("data-sex");
+  var bs=this.querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].className=bs[i].getAttribute("data-sex")===sex?"on":"";
+  render();
+});
+var famCount=0;
+function addFamRow(birth,s){
+  if(famCount>=6)return;
+  famCount++;
+  var row=document.createElement("div");row.className="fam-row";
+  row.innerHTML='<input type="number" class="fam-birth" value="'+birth+'" min="1930" max="2027" inputmode="numeric" aria-label="家族の生まれた年">'+
+    '<select class="fam-sex" aria-label="家族の性別"><option value="m"'+(s==="m"?" selected":"")+'>男性</option><option value="f"'+(s==="f"?" selected":"")+'>女性</option></select>'+
+    '<span class="fam-out"></span>';
+  document.getElementById("fam").appendChild(row);
+  function upd(){
+    var b=parseInt(row.querySelector(".fam-birth").value,10);
+    var sx=row.querySelector(".fam-sex").value;
+    var out=row.querySelector(".fam-out");
+    if(!b||b<1930||b>2027){out.textContent="生まれ年を入れてください";return;}
+    var k=2027-b+1,st=statusOf(k,sx);
+    out.innerHTML=b+'年生まれ・数え'+k+'歳 → <span class="badge '+st.cls+'">'+st.label+'</span>';
+  }
+  row.querySelector(".fam-birth").addEventListener("input",upd);
+  row.querySelector(".fam-sex").addEventListener("change",upd);
+  upd();
+}
+document.getElementById("addFam").addEventListener("click",function(){addFamRow(1995,"f");});
+addFamRow(1995,"f");
+addFamRow(1967,"m");
+(function(){
+  var target=new Date(2027,0,1),now=new Date();
+  var diff=Math.ceil((target-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+  document.getElementById("cd").textContent=diff>0?("あと"+diff+"日"):(diff===0?"今日です":"2027年に入りました");
+})();
+render();
+</script>
+</body>
+</html>
