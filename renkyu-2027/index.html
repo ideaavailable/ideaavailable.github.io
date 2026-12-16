@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年 連休・有給シミュレーター｜祝日一覧と最大7連休の取り方</title>
+<meta name="description" content="2027年（令和9年）の祝日16日と振替休日、3連休以上7回の一覧。有給を0〜3日使った場合の最長連休をシミュレーションでき、4月30日に1日休むと7連休、3日で11連休になる狙い目が分かります。">
+<link rel="canonical" href="https://ideaavailable.github.io/renkyu-2027/">
+<meta property="og:title" content="2027年 連休・有給シミュレーター｜祝日一覧と最大7連休の取り方">
+<meta property="og:description" content="2027年の祝日・3連休一覧と、有給0〜3日で作れる最長連休。4月30日の1日で7連休になる狙い目をチェック。">
+<meta property="og:url" content="https://ideaavailable.github.io/renkyu-2027/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ideaavailable.github.io/renkyu-2027/eyecatch.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ideaavailable.github.io/renkyu-2027/eyecatch.png">
+<style>
+:root{--bg:#faf9f6;--surface:#fff;--ink:#1b1e23;--muted:#6b7280;--line:#e4e1da;--accent:#0e7a66;--accent-dark:#0a5c4d;--warn-bg:#fdf6ec;--warn-line:#e8d9bd;--radius:14px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:30px;line-height:1.35;font-weight:800;margin-top:6px}
+.lead{color:var(--muted);margin-top:8px;font-size:15px}
+.hero{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero .label{font-size:13px;letter-spacing:.08em;opacity:.85}
+.hero .days{font-size:26px;font-weight:800}
+.hero .next{font-size:13px;opacity:.9;line-height:1.6}
+section{margin:30px 0}
+h2{font-size:19px;font-weight:800;border-left:4px solid var(--accent);padding-left:10px;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(27,30,35,.05)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:9px 18px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px;cursor:pointer;color:var(--ink)}
+.seg button.on{border-color:var(--accent);background:#eef6f3;font-weight:700}
+.plan{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
+.plan.best{border-color:var(--accent);background:#eef6f3}
+.plan .t{font-weight:800;font-size:16px}
+.plan .d{font-size:14px;color:#374151}
+.badge{display:inline-block;font-size:12px;font-weight:800;border-radius:20px;padding:1px 10px;white-space:nowrap;background:#eef6f3;color:var(--accent-dark);border:1px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px;font-weight:700;margin:4px 4px 4px 0;border:none;cursor:pointer}
+.btn.sub{background:#fff;color:var(--accent-dark);border:1px solid var(--accent)}
+.pr{font-size:12px;color:var(--muted);margin-bottom:10px}
+ul{padding-left:1.2em}ul li{margin-bottom:6px;font-size:14px}
+.faq{margin-bottom:14px}.faq .q{font-weight:800;font-size:15px}.faq .a{font-size:14px;color:#374151;margin-top:2px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+@media(max-width:560px){h1{font-size:24px}th,td{padding:8px 4px;font-size:13px}.card{padding:16px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"2027年 連休・有給シミュレーター","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">RENKYU PLANNER 2027</p>
+<h1>2027年 連休・有給シミュレーター</h1>
+<p class="lead">2027年は祝日が土曜日に1日も重ならない「当たり年」です。土日休みなら<strong>3連休以上が7回</strong>、最長はゴールデンウィークの5連休。有給をどこに入れると何連休になるかを、使う日数別にシミュレーションできます。</p>
+</header>
+
+<div class="hero">
+<div><div class="label">2027年で一番効く有給</div><div class="days">4月30日（金）</div></div>
+<div class="next">有給1日で 4月29日〜5月5日の<strong>7連休</strong><br>有給3日（4/30・5/6・5/7）なら<strong>11連休</strong></div>
+</div>
+
+<section>
+<h2>1. 有給を何日使う？ 連休シミュレーション</h2>
+<div class="card">
+<div class="seg" id="seg">
+<button type="button" data-k="0">有給0日</button>
+<button type="button" data-k="1" class="on">有給1日</button>
+<button type="button" data-k="2">有給2日</button>
+<button type="button" data-k="3">有給3日</button>
+</div>
+<div id="plans"></div>
+<button type="button" class="btn sub" id="copyBtn">表示中のプランをコピー</button>
+<p class="note" id="copyMsg"></p>
+<p class="note">土曜・日曜・国民の祝日・振替休日だけで数えた連休です。年末年始・お盆など会社独自の休業日は含みません。実際の休みは勤務先・学校のカレンダーでご確認ください。</p>
+</div>
+</section>
+
+<section>
+<h2>2. 2027年 祝日・振替休日 一覧（全17日）</h2>
+<div class="card">
+<table>
+<thead><tr><th>日付</th><th>曜日</th><th>祝日・休日</th><th>連休の形</th></tr></thead>
+<tbody>
+<tr><td>1月1日</td><td>金</td><td>元日</td><td>1/1〜3の3連休</td></tr>
+<tr><td>1月11日</td><td>月</td><td>成人の日</td><td>1/9〜11の3連休</td></tr>
+<tr><td>2月11日</td><td>木</td><td>建国記念の日</td><td>2/12（金）を休むと4連休</td></tr>
+<tr><td>2月23日</td><td>火</td><td>天皇誕生日</td><td>2/22（月）を休むと4連休</td></tr>
+<tr><td>3月21日</td><td>日</td><td>春分の日</td><td>日曜のため翌日が振替</td></tr>
+<tr><td>3月22日</td><td>月</td><td>振替休日</td><td>3/20〜22の3連休</td></tr>
+<tr><td>4月29日</td><td>木</td><td>昭和の日</td><td>4/30（金）を休むと7連休へ</td></tr>
+<tr><td>5月3日</td><td>月</td><td>憲法記念日</td><td rowspan="3">5/1〜5の5連休（GW）</td></tr>
+<tr><td>5月4日</td><td>火</td><td>みどりの日</td></tr>
+<tr><td>5月5日</td><td>水</td><td>こどもの日</td></tr>
+<tr><td>7月19日</td><td>月</td><td>海の日</td><td>7/17〜19の3連休</td></tr>
+<tr><td>8月11日</td><td>水</td><td>山の日</td><td>週の真ん中。8/12・13で5連休</td></tr>
+<tr><td>9月20日</td><td>月</td><td>敬老の日</td><td>9/18〜20の3連休</td></tr>
+<tr><td>9月23日</td><td>木</td><td>秋分の日</td><td>9/21・22を休むと6連休</td></tr>
+<tr><td>10月11日</td><td>月</td><td>スポーツの日</td><td>10/9〜11の3連休</td></tr>
+<tr><td>11月3日</td><td>水</td><td>文化の日</td><td>週の真ん中</td></tr>
+<tr><td>11月23日</td><td>火</td><td>勤労感謝の日</td><td>11/22（月）を休むと4連休</td></tr>
+</tbody>
+</table>
+<p class="note">国民の祝日16日に、春分の日（3月21日・日曜）の振替休日3月22日を合わせた17日です。国民の休日はありません。6月と12月は祝日のない月で、5月5日から7月19日までは75日間祝日が空きます。</p>
+</div>
+</section>
+
+<section>
+<h2>3. 狙い目の読み方</h2>
+<div class="card">
+<ul>
+<li><strong>有給1日なら4月30日（金）が唯一の7連休。</strong>昭和の日（4/29・木）とGWの5連休（5/1〜5）の間にある平日はこの1日だけです。</li>
+<li><strong>有給2日なら5月6日・7日で9連休</strong>（5/1〜9）。秋は9月21日・22日で敬老の日と秋分の日をつなぐ6連休（9/18〜23）が次点です。</li>
+<li><strong>有給3日なら4月30日・5月6日・7日で11連休</strong>（4/29〜5/9）。海外旅行を狙うなら、まずこの枠を押さえるのが定石です。</li>
+<li>3連休の前後に1日足す「4連休化」は年内に何度もできます。1月4日、2月12日・22日、3月19日・23日、7月16日・20日、9月17日・21日・24日、10月8日・12日、11月22日が候補です。</li>
+<li>祝日の空白が長いのは5月下旬〜7月中旬と12月。ここに有給を置くと、連休の山場と重ならない旅行がしやすくなります。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>4. 決めたら準備するもの</h2>
+<div class="card">
+<p class="pr">PR（アフィリエイトリンクを含みます）</p>
+<p style="font-size:14px">来年の手帳に連休の山場を書き込んでおくと、有給の申請も旅行の予約も早めに動けます。</p>
+<a class="btn" href="https://www.amazon.co.jp/dp/B0HBVMK7L5?tag=cupandsaucerh-22" target="_blank" rel="noopener sponsored">コクヨ ジブン手帳 DIARY 2027 をAmazonで見る</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F2027%25E5%25B9%25B4%2520%25E6%2589%258B%25E5%25B8%25B3%2F" target="_blank" rel="noopener sponsored">楽天で2027年手帳を探す</a>
+<a class="btn sub" href="https://hb.afl.rakuten.co.jp/hgc/51890dab.b82f6cbc.51890dac.6a102d06/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2F" target="_blank" rel="noopener sponsored">楽天トラベルで連休の宿を探す</a>
+<p class="note">価格・在庫はリンク先でご確認ください。連休の宿・交通は早いほど選択肢が残ります。</p>
+</div>
+</section>
+
+<section>
+<h2>よくある質問</h2>
+<div class="card">
+<div class="faq"><p class="q">Q. 2027年のゴールデンウィークは何連休ですか？</p><p class="a">土日と祝日だけなら5月1日（土）〜5日（水）の5連休です。4月30日（金）に有給を1日取ると、4月29日（木・昭和の日）からつながって7連休になります。</p></div>
+<div class="faq"><p class="q">Q. 2027年に振替休日はありますか？</p><p class="a">3月22日（月）の1日だけです。春分の日が3月21日の日曜日に当たるため、翌月曜が振替休日になります。土曜日に祝日が重なる日はありません。</p></div>
+<div class="faq"><p class="q">Q. シルバーウィークはありますか？</p><p class="a">2027年は敬老の日（9月20日・月）と秋分の日（9月23日・木）の間に平日が2日あるため、国民の休日は生まれません。9月21日・22日に有給を2日取ると9月18日〜23日の6連休にできます。</p></div>
+<div class="faq"><p class="q">Q. 年末年始やお盆は含まれていますか？</p><p class="a">含まれていません。会社・学校ごとに違うため、このページは土日と祝日・振替休日だけで数えています。勤務先のカレンダーと重ねてご覧ください。</p></div>
+</div>
+</section>
+
+<div class="warn">このページの連休は、内閣府公表の国民の祝日（令和9年）と土日をもとに計算した目安です。祝日が休みになるかどうか、年末年始・お盆の休業日は勤務先・学校により異なります。</div>
+
+<footer>
+<p>2027年 連休・有給シミュレーター｜祝日は内閣府「国民の祝日について」の令和9年一覧に基づきます。</p>
+<p style="margin-top:6px">関連：<a href="https://ideaavailable.github.io/yakudoshi-2027-check/">2027年 厄年チェッカー</a>／<a href="https://ideaavailable.github.io/nenmatsu-jutai-2026/">年末年始 帰省渋滞ピーク判定</a></p>
+</footer>
+</div>
+<script>
+var PLANS={
+0:[
+ {t:"5月1日（土）〜5月5日（水）",d:5,note:"ゴールデンウィーク。2027年最長の5連休。昭和の日（4/29・木）は単独の休み。"},
+ {t:"1月1日（金）〜1月3日（日）",d:3,note:"元日からの3連休。年末年始の会社休業と重なればさらに長くなります。"},
+ {t:"1月9日（土）〜1月11日（月）",d:3,note:"成人の日の3連休。"},
+ {t:"3月20日（土）〜3月22日（月）",d:3,note:"春分の日（日曜）の振替休日による3連休。"},
+ {t:"7月17日（土）〜7月19日（月）",d:3,note:"海の日の3連休。祝日の空白75日間を抜けた直後。"},
+ {t:"9月18日（土）〜9月20日（月）",d:3,note:"敬老の日の3連休。"},
+ {t:"10月9日（土）〜10月11日（月）",d:3,note:"スポーツの日の3連休。"}
+],
+1:[
+ {t:"4月30日（金）を休む → 4月29日〜5月5日",d:7,note:"2027年で有給1日が最も効く日。昭和の日とGWがつながる唯一の7連休。"},
+ {t:"5月6日（木）を休む → 5月1日〜5月6日",d:6,note:"GWの後ろを伸ばす形。4月29日の昭和の日は別に残ります。"},
+ {t:"1月4日（月）／2月12日（金）／2月22日（月）／3月19日（金）・23日（火）",d:4,note:"前半の4連休化候補。元日・建国記念の日・天皇誕生日・春分の振替まわり。"},
+ {t:"7月16日（金）・20日（火）／9月17日（金）・21日（火）・24日（金）／10月8日（金）・12日（火）／11月22日（月）",d:4,note:"後半の4連休化候補。3連休の前後に1日足す形です。"}
+],
+2:[
+ {t:"5月6日（木）・7日（金）を休む → 5月1日〜5月9日",d:9,note:"有給2日で最長の9連休。昭和の日（4/29）も別に休めます。"},
+ {t:"4月30日（金）・5月6日（木）を休む → 4月29日〜5月6日",d:8,note:"GWを前後から挟む8連休。"},
+ {t:"9月21日（火）・22日（水）を休む → 9月18日〜9月23日",d:6,note:"敬老の日と秋分の日をつなぐ秋の6連休。"},
+ {t:"8月12日（木）・13日（金）を休む → 8月11日〜8月15日",d:5,note:"山の日（水曜）から週末へつなぐ5連休。お盆休業と重なる会社も多い時期。"}
+],
+3:[
+ {t:"4月30日（金）・5月6日（木）・7日（金）を休む → 4月29日〜5月9日",d:11,note:"有給3日で11連休。2027年最大の山場で、海外旅行の本命枠。"},
+ {t:"9月21日（火）・22日（水）・24日（金）を休む → 9月18日〜9月26日",d:9,note:"秋に作る9連休。GWを避けたい場合の次点。"},
+ {t:"12月27日（月）〜29日（水）を休む → 12月25日〜12月29日",d:5,note:"年末年始の会社休業とつながる場合はさらに伸びます（会社により異なります）。"}
+]
+};
+var cur=1;
+function render(){
+ var box=document.getElementById('plans'); box.innerHTML='';
+ PLANS[cur].forEach(function(p,i){
+  var div=document.createElement('div'); div.className='plan'+(i===0?' best':'');
+  div.innerHTML='<span class="badge">'+p.d+'連休</span> <span class="t">'+p.t+'</span><div class="d">'+p.note+'</div>';
+  box.appendChild(div);
+ });
+ document.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',+b.dataset.k===cur);});
+}
+document.getElementById('seg').addEventListener('click',function(e){
+ if(e.target.tagName==='BUTTON'){cur=+e.target.dataset.k;render();document.getElementById('copyMsg').textContent='';}
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+ var lines=['2027年 連休プラン（有給'+cur+'日）'];
+ PLANS[cur].forEach(function(p){lines.push('・'+p.d+'連休：'+p.t);});
+ lines.push('https://ideaavailable.github.io/renkyu-2027/');
+ var txt=lines.join('\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(function(){document.getElementById('copyMsg').textContent='コピーしました。手帳やメモに貼って使えます。';});
+ }else{document.getElementById('copyMsg').textContent=txt;}
+});
+render();
+</script>
+</body>
+</html>
